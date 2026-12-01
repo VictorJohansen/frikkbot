@@ -1,0 +1,27 @@
+{
+  "axis": "R",
+  "drive_revision": "r-01",
+  "accepted_calibration": null,
+  "inputs": {
+    "motor_steps_per_revolution": {
+      "value": null,
+      "basis": "unknown",
+      "source": "ACT-STP-001-002 is a FLSUN 42SHDC4047Z-23B. Its full-step angle is unconfirmed."
+    },
+    "microsteps": {
+      "value": null,
+      "basis": "unknown",
+      "source": "X driver socket. The installed driver IC, jumper configuration and effective microstep setting are unconfirmed."
+    },
+    "belt_pitch_mm": {
+      "value": 2,
+      "basis": "design-only",
+      "source": "TRN-BLT-001 and TRN-PUL-003 specify a nominal GT2 drive."
+    },
+    "motor_pulley_teeth": {
+      "value": 20,
+      "basis": "design-only",
+      "source": "TRN-PUL-003 nominal motor pulley. The fitted tooth count is unknown."
+    }
+  }
+}

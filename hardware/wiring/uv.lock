@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+
+[[package]]
+name = "frikkbot-wiring-docs"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "wiring-atlas" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "wiring-atlas", git = "ssh://git@github.com/VictorJohansen/wiring-atlas.git?rev=v0.6.3" }]
+
+[[package]]
+name = "wiring-atlas"
+version = "0.6.3"
+source = { git = "ssh://git@github.com/VictorJohansen/wiring-atlas.git?rev=v0.6.3#17b1e792be68785ab5881e933ae05e6ab5d21480" }

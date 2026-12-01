@@ -1,0 +1,14 @@
+{
+  "Darwin-arm64": {
+    "packages/framework-arduino-avr": "c025038f2ecc6906f0e55f0c405931a06ccd0afaef311041bf8e8421b8c0827c",
+    "packages/tool-scons": "f36b6c764e42bde48b4eb8071480300175d3aa52d05d2be7e4d89ede77f0c61f",
+    "packages/toolchain-atmelavr": "ba3d654f89f43cfee1867e2b05f184d3e5fe868c4b97ffcbdf2d75f5112d59fe",
+    "platforms/atmelavr": "d34b7c7819f5eaf5b86d44bf4a6b2d9e5b099ec69baab445633ab26cd618f2c2"
+  },
+  "Linux-aarch64": {
+    "packages/framework-arduino-avr": "c025038f2ecc6906f0e55f0c405931a06ccd0afaef311041bf8e8421b8c0827c",
+    "packages/tool-scons": "f36b6c764e42bde48b4eb8071480300175d3aa52d05d2be7e4d89ede77f0c61f",
+    "packages/toolchain-atmelavr": "c171612bcd5956b75482d0337b6cf0e33cb005aed2070e8bf6cd28af048b62ac",
+    "platforms/atmelavr": "d34b7c7819f5eaf5b86d44bf4a6b2d9e5b099ec69baab445633ab26cd618f2c2"
+  }
+}

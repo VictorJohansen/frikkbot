@@ -1,0 +1,35 @@
+[Unit]
+Description=rig-motion: shared owner of the rig's Marlin board
+After=network.target
+
+[Service]
+Type=simple
+User=rig-motion
+Group=rig-motion
+# The board's tty belongs to this group (udev rule 99-frikkbot-controller.rules).
+SupplementaryGroups=frikkbot-controller
+ExecStart=/opt/rig-motion/.venv/bin/rig-motion serve --config /etc/rig-motion/rig-motion.toml
+# /run/rig-motion holds the socket; members of group rig-motion can reach it.
+RuntimeDirectory=rig-motion
+RuntimeDirectoryMode=0750
+StateDirectory=rig-motion
+StateDirectoryMode=0750
+Restart=on-failure
+RestartSec=3
+# Stopping closes the port without resetting the board (rig-motion clears HUPCL).
+TimeoutStopSec=10
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+DevicePolicy=closed
+DeviceAllow=char-ttyUSB rw
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

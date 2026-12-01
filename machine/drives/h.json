@@ -1,0 +1,32 @@
+{
+  "axis": "H",
+  "drive_revision": "h-01",
+  "accepted_calibration": null,
+  "inputs": {
+    "motor_steps_per_revolution": {
+      "value": null,
+      "basis": "unknown",
+      "source": "ACT-STP-001-001 is a FLSUN 42SHDC4047Z-23B. Its full-step angle is unconfirmed."
+    },
+    "microsteps": {
+      "value": null,
+      "basis": "unknown",
+      "source": "Z driver socket. The driver IC and effective microstep setting are unconfirmed."
+    },
+    "motor_pulley_teeth": {
+      "value": 20,
+      "basis": "design-only",
+      "source": "TRN-PUL-001 nominal motor pulley. The fitted tooth count is unknown."
+    },
+    "screw_pulley_teeth": {
+      "value": 20,
+      "basis": "design-only",
+      "source": "TRN-PUL-002 nominal screw pulley. The fitted tooth count is unknown."
+    },
+    "screw_lead_mm_per_revolution": {
+      "value": null,
+      "basis": "unknown",
+      "source": "Axial travel per revolution of the fitted TRN-SCR-001 lead screw is unknown."
+    }
+  }
+}

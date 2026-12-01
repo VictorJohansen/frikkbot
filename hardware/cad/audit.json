@@ -1,0 +1,148 @@
+{
+  "review_date": "2026-11-29",
+  "fusion": {
+    "document": "FrikkBot",
+    "document_id": "urn:adsk.wipprod:dm.lineage:72ykUHxGQbKNEZ99pcq5IA",
+    "source_version": 38,
+    "saved_and_reopened_version": 39,
+    "named_selection_sets": 590,
+    "missing_sets": 0,
+    "conflicts": [],
+    "membership_verification": "After saving and reopening v39, compared all 590 named sets with the tagged body map and the two retained motor aliases. Both aliases select the same bodies as their canonical positions.",
+    "geometry_verification": "Compared the six linked document revisions, occurrence paths, source component IDs, visibility, transforms, body identities, solidity and volumes, timeline health and machine user parameters before and after.",
+    "matching_snapshot": {
+      "source_revisions": [
+        [
+          "urn:adsk.wipprod:dm.lineage:Dk6SmkkLTh2JqWBCnQEVKA",
+          23,
+          "FrikkBot - H axis - two carriage study:1"
+        ],
+        [
+          "urn:adsk.wipprod:dm.lineage:G09-G2TtSmKB1QcQThuFKg",
+          12,
+          "FrikkBot - Electronics:1"
+        ],
+        [
+          "urn:adsk.wipprod:dm.lineage:MTdddCLKSfyFjK_tdArisw",
+          3,
+          "FrikkBot - Tool interface - rounded CUT-001 M5:1"
+        ],
+        [
+          "urn:adsk.wipprod:dm.lineage:fVtwfu63TYOR7GXxyiniig",
+          10,
+          "FrikkBot - R axis - shortened rail study:1"
+        ],
+        [
+          "urn:adsk.wipprod:dm.lineage:fl9TMctpR4-eaWybsa5YoA",
+          11,
+          "FrikkBot - Theta axis:1"
+        ],
+        [
+          "urn:adsk.wipprod:dm.lineage:vCiKIZkZSz-wsa2WGWDlSQ",
+          7,
+          "FrikkBot - Frame - editable source:1"
+        ]
+      ],
+      "body_count": 788,
+      "body_signature": "0ea0ffa9a551d9402cc9b29f0dafaa8837edfdcda83fa712ad839e325f81b9e0",
+      "occurrence_count": 395,
+      "occurrence_signature": "e2888b1ad9d0f02de5c0a057fae9b090a008e3d8cf89d7e13f45e3306c9d09fb",
+      "timeline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ]
+      ],
+      "parameters": []
+    },
+    "canonical_placement_sets": 525,
+    "reference_sets": 63,
+    "legacy_selection_aliases": {
+      "ACT-STP-002-001": "ACT-STP-001-002",
+      "ACT-STP-003-001": "ACT-STP-001-003"
+    },
+    "body_map_sha256": "136ec42bfce5586f40347a926664028c80a51318cb3857d65ea140f757b3f5e1",
+    "selection_members_sha256": "94ebaabd87793e04ccf236468b962251e6d83db93ae41d635bf53118f1521f65",
+    "selection_members_digest_format": "UTF-8 compact JSON object with selection-set names as sorted keys and sorted [occurrence path, body name] pairs as values. No trailing newline."
+  },
+  "coverage": {
+    "parts_inventory_rows": 163,
+    "assembly_models": 126,
+    "tagged_part_placements": 525,
+    "part_placement_body_occurrences": 642,
+    "hidden_or_clearance_groups": 63,
+    "hidden_or_clearance_body_occurrences": 146,
+    "bom_rows_with_standalone_geometry": 145,
+    "bom_rows_requiring_geometry_or_identification": 18,
+    "current_printable_stl": 32,
+    "off_assembly_assets": 26,
+    "separate_library_source_assets": 31
+  },
+  "local_files": {
+    "model_export_index": "model-files.csv",
+    "method": "One representative body group per model. Copy the selected bodies in assembly space, translate to local origin, compare native solid count and volume, then export. Read each STEP back using Open CASCADE and compare solids separately to the archived reference. Source precision and trimmed geometry can affect general bounding boxes.",
+    "tool_handle_check": {
+      "tag": "TLS-CUT-001",
+      "finding": "The OCCT general bounding box includes the full cylinder below the handle flat. An exact distance-to-plane check reproduces the trimmed native width.",
+      "exact_handle_width_mm": 11.89333090862992,
+      "independent_step_surface_check": "A single rigid translation aligned all three solids to the archived R5 tool. Bidirectional surface samples differed by at most 0.00255 mm on the loop and less than 0.000000000001 mm on the collar and handle."
+    },
+    "print_verification": "../parts/print-files/print-index.json"
+  }
+}

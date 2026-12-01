@@ -1,0 +1,325 @@
+"""Generate frikkbot's wiring diagram and evidence-linked connection tables."""
+
+import argparse
+import csv
+from copy import deepcopy
+from dataclasses import replace
+from itertools import count
+from html import escape
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+
+from wiring_atlas import Circuit, ComponentEndpoint, PortEndpoint, SpliceEndpoint, cable_rows, connection_rows, render_svg
+
+from validate import PLACEMENT_TAG, ROOT, cable_memberships, ordered_cable_ends, repository_inputs
+
+
+def possible_terminal_label(ids):
+    return "One of " + ", ".join(ids)
+
+
+def untraced_landing(components, references, source):
+    """Draw the open end at a diagram reference, leaving the device's real screws intact."""
+    device = source["component"]
+    if device not in references:
+        reference = f"{device} (terminal unspecified)"
+        while reference in components:
+            reference += "?"
+        components[reference] = {
+            "label": f"Terminal unspecified · {components[device]['label']}",
+            "kind": "external", "terminals": {},
+        }
+        references[device] = reference
+    reference = references[device]
+    terminals = components[reference]["terminals"]
+    marker = f"?{len(terminals) + 1}"
+    terminals[marker] = {"label": possible_terminal_label(source["possible_terminals"])}
+    return {"component": reference, "terminal": marker}
+
+
+def atlas_circuit(wiring, interfaces, placements):
+    components = deepcopy(wiring.get("boundaries", {}))
+    for device in wiring["devices"]:
+        if isinstance(device, str):
+            tag = device
+            placement = placements[tag]
+            model, label = placement["model_tag"], placement.get("part") or tag
+        else:
+            tag, model, label = device["id"], device["model"], device["label"]
+        interface = interfaces["models"][model]
+        components[tag] = {"label": label, **deepcopy({k: v for k, v in interface.items() if k != "sources"})}
+    topology = {}
+    for kind in ("cables", "wires"):
+        topology[kind] = {
+            key: {k: v for k, v in record.items() if k not in ("model", "evidence", "note")}
+            for key, record in wiring.get(kind, {}).items()
+        }
+    # A core can stop at a declared cable end. Other port-level wire ends
+    # still need distinct drawing anchors to render their individual paths.
+    wires = topology["wires"]
+    memberships = cable_memberships(wiring, components)
+    sequences = {}
+    references = {}
+    for key in sorted(wires):
+        wire = wires[key]
+        cable = topology["cables"].get(wire.get("cable"), {})
+        # Inference describes our evidence for a landing; Atlas needs only its topology.
+        ends = [{k: v for k, v in end.items() if k != "inferred"} for end in wire["ends"]]
+        landings = None
+        if "ends" in cable and any("possible_terminals" in end for end in ends):
+            landings = ordered_cable_ends(ends, cable["ends"], components, f"wires.{key}.ends", wire["cable"])
+        for index, end in enumerate(ends):
+            if "possible_terminals" in end:
+                if landings is None:
+                    ends[index] = untraced_landing(components, references, end)
+                else:
+                    ends[index] = landings[index]
+                continue
+            if "port" not in end or end in cable.get("ends", ()):
+                continue
+            component, port = end["component"], end["port"]
+            interface = components[component]
+            terminals = interface.setdefault("terminals", {})
+            members = interface["ports"][port].setdefault("terminals", [])
+            if not members:
+                # The first drawing anchor makes membership explicit in Atlas. Retain
+                # real contacts that existing cables already associate with this port.
+                members.extend(sorted(pin for (device, pin), owner in memberships.items()
+                                      if device == component and owner == port))
+            numbers = sequences.setdefault(component, count(1))
+            anchor = f"?{next(numbers)}"
+            while anchor in terminals:
+                anchor = f"?{next(numbers)}"
+            terminals[anchor] = {}
+            members.append(anchor)
+            ends[index] = {"component": component, "terminal": anchor}
+        wires[key]["ends"] = ends
+    return Circuit.from_dict({
+        "schema_version": 1, "components": components, "splices": wiring.get("splices", {}), **topology
+    })
+
+
+def show_plug_ins(circuit, plug_ins):
+    """Draw a directly fitted module at its host socket. Keep separately wired modules visible."""
+    if not plug_ins:
+        return circuit
+    components = dict(circuit.components)
+    keep_boxes = {record["socket"]["component"] for record in plug_ins.values()}
+    for link in (*circuit.cables.values(), *circuit.wires.values()):
+        keep_boxes.update(end.component for end in link.ends or () if not isinstance(end, SpliceEndpoint))
+    for module, record in plug_ins.items():
+        socket = record["socket"]
+        host = components[socket["component"]]
+        port = host.ports[socket["port"]]
+        ports = dict(host.ports)
+        ports[port.id] = replace(port, label=f"{module} fitted")
+        components[host.id] = replace(host, ports=ports)
+        if module not in keep_boxes:
+            del components[module]
+    return replace(circuit, components=components)
+
+
+MARKDOWN_PUNCTUATION = str.maketrans({char: f"&#{ord(char)};" for char in r"\|`*~[]!"})
+
+
+def cell(value):
+    """Preserve labels literally inside a Markdown table."""
+    return "<br>".join(escape(value, quote=False).translate(MARKDOWN_PUNCTUATION).splitlines())
+
+
+def named(contact):
+    return cell(contact.id + (f" ({contact.label})" if contact.label else ""))
+
+
+def endpoint(circuit, end):
+    if isinstance(end, SpliceEndpoint):
+        splice = circuit.splices[end.splice]
+        return cell(f"Splice {splice.id}" + (f" ({splice.label})" if splice.label else ""))
+    component = circuit.components[end.component]
+    device = cell(f"{component.label} ({component.id})")
+    if isinstance(end, ComponentEndpoint):
+        return device + "<br>Direct entry"
+    if isinstance(end, PortEndpoint):
+        return device + "<br>" + named(component.ports[end.port])
+    side = end.side.upper() if end.side else ""
+    return device + "<br>" + side + named(component.terminals[end.terminal])
+
+
+def connection_note(record, observations):
+    refs = []
+    for observation in record.get("evidence", []):
+        key = (observation["scope"], observation["source"])
+        number = observations.setdefault(key, len(observations) + 1)
+        refs.append(f"[{number}](#evidence-{number})")
+    return " ".join(filter(None, (cell(record.get("note", "")), ", ".join(refs)))) or "—"
+
+
+def source_link(source):
+    # Evidence uses public URLs or repository-root paths. Explicit ./ or ../
+    # paths already start from hardware/wiring/ where the table is published.
+    if not urlsplit(source).scheme and not source.startswith(("../", "./", "#")):
+        source = "../../" + source
+    return "[Source](<" + quote(source, safe="/:?#@!$&'()*+,;=~%") + ">)"
+
+
+def interface_table(circuit, drawing_anchors, drawing_references):
+    lines = [
+        "## Component interfaces", "",
+        "This inventory includes the documented ports and terminals on each device. "
+        "The cable and wire tables above identify which connections have been recorded.", "",
+        "| Component | Ports and their contacts | Other terminals |",
+        "| --- | --- | --- |",
+    ]
+    for key, component in sorted(circuit.components.items()):
+        if key in drawing_references:
+            continue
+        assigned = set()
+        ports = []
+        for port in component.ports.values():
+            label = named(port)
+            if port.connector_type:
+                label += " · " + cell(port.connector_type)
+            contacts = [named(component.terminals[contact]) for contact in port.terminals
+                        if (key, contact) not in drawing_anchors]
+            if contacts:
+                label += " — " + ", ".join(contacts)
+            assigned.update(port.terminals)
+            ports.append(label)
+        other = []
+        for terminal, contact in component.terminals.items():
+            if terminal in assigned:
+                continue
+            if component.kind == "rack":
+                other.append("A" + cell(terminal) + " ↔ B" + named(contact))
+            else:
+                other.append(named(contact))
+        name = cell(f"{component.label} ({key})")
+        if PLACEMENT_TAG.fullmatch(key):
+            name = f'<a id="{key.lower()}"></a>' + name
+        values = [name, "<br>".join(ports) or "—", "<br>".join(other) or "—"]
+        lines.append("| " + " | ".join(values) + " |")
+    return lines
+
+
+def connection_guide(circuit, wiring):
+    observations = {}
+    drawing_anchors = set()
+    drawing_references = set()
+    lines = [
+        "# frikkbot wiring connections", "",
+        "![frikkbot wiring diagram](diagram.svg)", "",
+        "The diagram shows the configured wiring. Individual conductors run to their assigned terminals. "
+        "Where only a plug is identified, the cable jacket ends at the plug.", "",
+        "[Schematic IDs for rear blade terminals](README.md#rear-terminal-labels) · "
+        "[Connector views and wiring baseline](README.md#connector-views)", "",
+        "## Cables", "",
+        "Each row identifies a cable or a jacketed section. Individual conductor landings appear in the wire table.", "",
+        "| Cable | Endpoints | Jacket color | Part model | Notes |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    port_pairs = {row.cable_id: row.ends for row in cable_rows(circuit)}
+    members = {wire.cable for wire in circuit.wires.values() if wire.cable}
+    for key, cable in sorted(circuit.cables.items()):
+        record = wiring["cables"][key]
+        if key in port_pairs:
+            ends = "<br>↔<br>".join(endpoint(circuit, end) for end in port_pairs[key])
+        elif key in members:
+            ends = "See individual wire segments below"
+        else:
+            ends = "Cable endpoints unrecorded"
+        values = [cell(key), ends, cell("/".join(cable.colors)) or "—",
+                  cell(record.get("model", "")) or "—", connection_note(record, observations)]
+        lines.append("| " + " | ".join(values) + " |")
+    lines.extend(["", "## Individual wire segments", ""])
+    rows = connection_rows(circuit)
+    if rows:
+        lines.extend([
+            "| Wire | End A | End B | Cable | Core | Color | Notes |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ])
+        for row in rows:
+            record = wiring["wires"][row.wire_id]
+            ends = []
+            for end, source in zip(row.ends, record["ends"]):
+                if "possible_terminals" in source:
+                    device = circuit.components[source["component"]]
+                    landings = possible_terminal_label(source["possible_terminals"])
+                    ends.append(cell(f"{device.label} ({device.id})") + "<br>" + cell(landings))
+                    if end.component != device.id:
+                        drawing_references.add(end.component)
+                elif isinstance(end, (PortEndpoint, ComponentEndpoint)):
+                    ends.append(endpoint(circuit, end) + " · contact unspecified")
+                elif "port" in source:
+                    drawing_anchors.add((end.component, end.terminal))
+                    port = PortEndpoint(end.component, source["port"])
+                    ends.append(endpoint(circuit, port) + " · contact unspecified")
+                else:
+                    ends.append(endpoint(circuit, end))
+            values = [cell(row.wire_id), *ends,
+                      cell(row.cable or "—"), cell(row.core_id or "—"),
+                      cell("/".join(row.colors)) or "—", connection_note(record, observations)]
+            lines.append("| " + " | ".join(values) + " |")
+    else:
+        lines.append("No individual conductor connections are specified.")
+    if drawing_anchors:
+        lines.extend(["", "When a wire reaches a port with no contact assigned outside a declared cable end, "
+                      "the diagram uses a separate `?` marker for that landing. "
+                      "The number is a drawing reference. Two wires could share a physical contact."])
+    if drawing_references:
+        lines.extend(["", "A “Terminal unspecified” label lists the possible terminals for a loose "
+                      "wire. The corresponding table row names the physical device."])
+    if wiring.get("plug_ins"):
+        lines.extend(["", "## Plug-in modules", "",
+                      "| Module and plug | Host socket | Notes |", "| --- | --- | --- |"])
+        for module, record in sorted(wiring["plug_ins"].items()):
+            plug = PortEndpoint(module, record["plug"])
+            socket = PortEndpoint(**record["socket"])
+            cells = [endpoint(circuit, plug), endpoint(circuit, socket), connection_note(record, observations)]
+            lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", *interface_table(circuit, drawing_anchors, drawing_references)])
+    if observations:
+        lines.extend(["", "## Evidence", ""])
+        for (scope, source), number in observations.items():
+            lines.append(f'- <a id="evidence-{number}"></a>**{number}.** {cell(scope)} {source_link(source)}')
+    lines.extend(["", "Generated with `just wiring` from [the wiring record](wiring.json) "
+                  "and [model interfaces](../parts/interfaces.json).", ""])
+    return "\n".join(lines)
+
+
+def render(root, *, check=False):
+    wiring, interfaces, placements = repository_inputs(root)
+    circuit = atlas_circuit(wiring, interfaces, placements)
+    drawing = show_plug_ins(circuit, wiring.get("plug_ins", {}))
+    diagram = render_svg(drawing, title="frikkbot wiring diagram")
+    outputs = {
+        "diagram.svg": diagram + "\n",
+        "connections.md": connection_guide(circuit, wiring),
+    }
+    folder = Path(root) / "hardware/wiring"
+    stale = []
+    for name, content in outputs.items():
+        path = folder / name
+        content = content.encode("utf-8")
+        if path.is_file() and path.read_bytes() == content:
+            continue
+        if check:
+            stale.append(name)
+        else:
+            path.write_bytes(content)
+    if stale:
+        raise ValueError(f"Run 'just wiring' to refresh {', '.join(stale)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT, help="repository checkout root")
+    parser.add_argument("--check", action="store_true", help="report missing or stale outputs")
+    args = parser.parse_args()
+    try:
+        render(args.root, check=args.check)
+    except (OSError, ValueError, csv.Error) as error:
+        parser.exit(1, f"Wiring documentation: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

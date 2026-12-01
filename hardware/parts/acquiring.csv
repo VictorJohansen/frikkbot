@@ -1,0 +1,40 @@
+model_tags,item,supplier_sku,detail
+STR-EXT-001,750 mm upright,T4040-C-750,"40 × 40 mm, 750 mm finished length, 6 mm slots."
+STR-EXT-002,420 mm frame rail,T4040-C-420,"40 × 40 mm, 420 mm finished length."
+STR-EXT-006,Front-panel support rail,T2040-C-420,"20 × 40 mm, 420 mm finished length."
+STR-EXT-004,Radial moving rail,T2020-C-500,20 × 20 mm. Cut the 500 mm stock to the design length of 420 mm.
+STR-EXT-005,420 mm theta motor-support rails,T2020-C-420,"20 × 20 mm, 420 mm finished length."
+STR-BRK-001 STR-BRK-004,External 90-degree extrusion angle,A1001,6 mm slots. The H-support variant uses the same angle with the ledge filed.
+FST-NUT-003,M5 drop-in profile nut,A5002,M5 drop-in nut for a 6 mm slot.
+FST-NUT-007,M4 roll-in profile nut,A5046,M4 roll-in profile nut for a 6 mm slot.
+TRN-PUL-003,R drive pulley,GT2-P-10-20-5,20 teeth and 5 mm bore for the 9/10 mm belt.
+TRN-IDL-001,R smooth idler,GT2-I-10-0-5,5 mm axle. Compare the replacement width with the installed idler.
+TRN-PUL-004,"Theta drive pulley, specified model",GT2-P-6-20-5,20-tooth design selection. Fitted tooth count unknown.
+WIR-CHN-001,H-axis cable carrier,DC10X10,DC10X10 is a possible match for the measured carrier. Dimensions are in the part profile.
+STR-BRK-002,Concealed 20-series corner connector,VA5002,20-series connector kit for 6 mm slots.
+STR-BRK-002,M4×5 grub screw,,Two M4 × 5 grub screws come with each VA5002 connector.
+TRN-SUP-001,H lower support bearing inserts,,"Ø12 mm bearing inserts. The width, retention and quantity are unknown."
+STR-PLT-002 TRN-PLT-001,Plywood for deck and platter,,15 mm plywood stock for the stationary deck and round platter.
+STR-PLT-002 TRN-PLT-001,Plate finish,,Black Bengalack finish. Exact product and gloss are unknown.
+TLS-CUT-001 TLS-CUT-002 TLS-CUT-003,Double-ended pottery ribbon tool,,One double-ended tool yields a rounded and an angled half. Use the rounded half for the baseline assembly.
+WIR-HAR-001,Five-wire camera donor lead,,Five-wire camera-end lead with the keyed plug from the Z18 donor camera. Four cores connect to USB.
+WIR-HAR-001,USB donor lead for MakerBot camera adapter,,Retain the Type-A end of a shielded USB 2.0 A-to-B lead marked 28AWG/2C+24AWG/2C.
+FST-SCR-027,PSU bracket wood screws,,"Four wood screws hold the PSU angles to plywood. The CAD wood-screw envelope is Ø4 × 12 mm. Fitted size, head and penetration are unknown."
+FST-SCR-028 FST-NUT-004,Controller carrier board bolts,,Four nominal M3 × 12 screws and four ordinary M3 nuts at the board.
+FST-SCR-029 FST-NUT-008,Pi carrier board bolts,,Four nominal M2.5 × 12 screws and four ordinary M2.5 nuts at the board.
+FST-SCR-022,Board carrier plywood screws,,"Four nominal wood screws per carrier, Ø4 × 16 mm pan head with 0.8–1 mm washers."
+FST-SCR-006 FST-SCR-008,H bridge attachment bolts,,Nominal set of seven M5 × 20 and one M5 × 16 carriage bolts.
+FST-SCR-016,Low-head upper-guide bolt,,"One M5 × 45 upper-guide bolt, head Ø9.5 × 2.75 mm."
+FST-SCR-007,Long H/R gantry fasteners,,Two M5 × 70 long cap bolts in the modeled gantry.
+FST-SCR-005 FST-WSH-005,H stepper motor screws,,M3 × 8 motor screws with a 1 mm washer stack at each fixing (two 0.5 mm washers).
+FST-SCR-014 FST-NUT-005,H switch bolts and nuts,,Two switch-fixing positions. The model uses M2 × 16 and M2 × 20 screws with M2 nuts and washers.
+FST-SCR-018 FST-WSH-011 FST-NUT-003,R cam M5 button-head fixing,,"One M5 × 10 fixing, Ø10 × 0.8 washer and hidden M5 profile nut."
+FST-SCR-024,M4×80 platter stack bolt,,"Three M4 × 80 bolts through the platter gear, hub and inner ring."
+FST-SCR-019,Tool-head retention bolts,,Two M5 × 40 retention bolts per interchangeable head.
+FST-SCR-011,Tool-head cap fastening bolts,,Two M5 × 35 cap bolts per interchangeable head.
+FST-NUT-002,Tool head & receiver hex nuts,,"Two ordinary M5 nuts per cap and two shared receiver nuts, 8 mm across flats and 4 mm thick."
+FST-WSH-011,Tool head washers,,Four Ø10 × 0.8 washers per interchangeable head.
+FST-SCR-030,MakerBot camera fitting screws,,Four proposed M1.6 × 16 fixings for the MakerBot camera on CAM-M02. Fitted hardware is unknown.
+FST-SCR-002 FST-WSH-006 FST-NUT-003,H 500 mm rail mounting screws,,"16 modeled fixing positions, each with an M5 × 8 screw, 1 mm washer and T6 M5 profile nut."
+WIR-HAR-002,Motor header plug housings,,One four-position controller housing per motor lead. XH is a candidate series. Pitch and keying are unconfirmed.
+WIR-HAR-003,Home sensor plug housings,,"One three-position controller housing per home-switch harness, with two contacts populated. Series and pin order are unconfirmed."

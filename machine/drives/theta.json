@@ -1,0 +1,27 @@
+{
+  "axis": "theta",
+  "drive_revision": "theta-01",
+  "accepted_calibration": null,
+  "inputs": {
+    "motor_steps_per_revolution": {
+      "value": null,
+      "basis": "unknown",
+      "source": "ACT-STP-001-003 is a FLSUN 42SHDC4047Z-23B. Its full-step angle is unconfirmed."
+    },
+    "microsteps": {
+      "value": null,
+      "basis": "unknown",
+      "source": "E0 driver socket. Three shunts are documented. The driver IC and effective microstep setting are unconfirmed."
+    },
+    "motor_pulley_teeth": {
+      "value": 20,
+      "basis": "design-only",
+      "source": "TRN-PUL-004 nominal motor pulley. The fitted tooth count is unknown."
+    },
+    "platter_gear_teeth": {
+      "value": 160,
+      "basis": "installed-confirmed",
+      "source": "TRN-PUL-005. The builder identified the installed platter pulley as the 160-tooth print."
+    }
+  }
+}

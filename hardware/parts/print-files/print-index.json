@@ -1,0 +1,1910 @@
+{
+  "scope": "Manufacturing files for tagged models. Assembly printables and separately catalogued alternatives have distinct scopes. Quantities on a printer plate describe that job. Use the parts list for quantities per build.",
+  "tagged_models": {
+    "STR-CAP-001": {
+      "name": "EC-P01 reinforced 40 × 40 end cap",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-CAP-001.stl",
+      "revision_note": "Reinforced 40 × 40 mm frame cap.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-CAP-001-001",
+        "source_solid_volume_mm3": 5339.89,
+        "exported_stl_volume_mm3": 5339.1,
+        "exported_stl_volume_difference_percent": -0.015,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "EC-P01",
+          "meshes": [
+            "files/meshes/EC-P01-reinforced-PETG-face-down.stl"
+          ],
+          "plates": {
+            "sep24": 8
+          },
+          "revision": "Frame v2",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 8176,
+            "p99_distance_mm": 0.0086,
+            "max_sampled_distance_mm": 0.0091
+          }
+        }
+      ]
+    },
+    "STR-CAP-002": {
+      "name": "EC-P02 reinforced 20 × 40 end cap",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-CAP-002.stl",
+      "revision_note": "20 × 40 mm crossrail cap. An exact sliced job for this mesh has yet to be identified.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-CAP-002-001",
+        "source_solid_volume_mm3": 2667.05,
+        "exported_stl_volume_mm3": 2666.71,
+        "exported_stl_volume_difference_percent": -0.013,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "EC-P02",
+          "meshes": [
+            "files/meshes/EC-P02.stl"
+          ],
+          "plates": {},
+          "revision": "H v11",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 5620,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-GRD-001": {
+      "name": "Removable platter splash skirt",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-GRD-001.stl",
+      "revision_note": "Rotating splash skirt from the completed five-part plate. The optional stationary belt guard is separate.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-GRD-001-001",
+        "source_solid_volume_mm3": 40665.79,
+        "exported_stl_volume_mm3": 40665.96,
+        "exported_stl_volume_difference_percent": 0.0,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-S17",
+          "meshes": [
+            "files/meshes/ROT-S17-splash-skirt-print.stl"
+          ],
+          "plates": {
+            "sept-plate-03": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 8346,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-GRD-002": {
+      "name": "ROT-G17 optional belt guard",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-GRD-002.step",
+      "revision_note": "Optional belt guard. Retained STL, no confirmed printed installation.",
+      "print_inputs": [
+        {
+          "part_revision": "ROT-G17",
+          "meshes": [
+            "files/meshes/ROT-G17-guard-print.stl"
+          ],
+          "plates": {}
+        }
+      ]
+    },
+    "STR-MNT-001": {
+      "name": "HR5-T13 H upper guide and switch mount",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-001.stl",
+      "revision_note": "Upper guide for M2 × 20 fixings and 140 mm rod spacing.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-001-001",
+        "source_solid_volume_mm3": 241415.14,
+        "exported_stl_volume_mm3": 241448.22,
+        "exported_stl_volume_difference_percent": 0.014,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "HR5-T13",
+          "meshes": [
+            "files/meshes/HR5-T13-v15-M2x20-top-down.stl"
+          ],
+          "plates": {
+            "oct11b": 1
+          },
+          "revision": "source v15",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 11240,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-002": {
+      "name": "HR5-C lower bridge cradle",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-002.stl",
+      "revision_note": "H v11 switch saddle. Fitted revision unknown.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-002-001",
+        "source_solid_volume_mm3": 173751.37,
+        "exported_stl_volume_mm3": 173769.45,
+        "exported_stl_volume_difference_percent": 0.01,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "HR5-C",
+          "meshes": [
+            "files/meshes/HR5-C.stl"
+          ],
+          "plates": {
+            "oct09": 1
+          },
+          "revision": "h-axis v11",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 13656,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-003": {
+      "name": "HR5-D upper saddle and home cam",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-003.stl",
+      "revision_note": "The tagged assembly matches H v11. A later H cam revision exists; the fitted revision is unknown.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-003-001",
+        "source_solid_volume_mm3": 211276.35,
+        "exported_stl_volume_mm3": 211290.4,
+        "exported_stl_volume_difference_percent": 0.007,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "HR5-D",
+          "meshes": [
+            "files/meshes/HR5-D.stl"
+          ],
+          "plates": {
+            "oct09": 1
+          },
+          "revision": "h-axis v11",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 6232,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-004": {
+      "name": "HR5-B far bridge cheek",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-004.stl",
+      "revision_note": "Far cheek of the H bridge.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-004-001",
+        "source_solid_volume_mm3": 84083.2,
+        "exported_stl_volume_mm3": 84085.86,
+        "exported_stl_volume_difference_percent": 0.003,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "HR5-B",
+          "meshes": [
+            "files/meshes/HR5-B.stl"
+          ],
+          "plates": {
+            "oct08": 1
+          },
+          "revision": "h-axis v11",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 2350,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-005": {
+      "name": "HR5-A near bridge cheek with long-bolt cap",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-005.stl",
+      "revision_note": "The assembly uses the solid-cap H v11 shape. The ribbed cheek and the later underside relief are different revisions.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-005-001",
+        "source_solid_volume_mm3": 131981.83,
+        "exported_stl_volume_mm3": 131985.32,
+        "exported_stl_volume_difference_percent": 0.003,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "HR5-A",
+          "meshes": [
+            "files/meshes/HR5-A.stl"
+          ],
+          "plates": {
+            "oct08": 1
+          },
+          "revision": "h-axis v11",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 4766,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-006": {
+      "name": "HR5 H fixed chain mount",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-006.stl",
+      "revision_note": "Fixed chain mount for H. Fitted revision unknown.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-006-001",
+        "source_solid_volume_mm3": 24857.17,
+        "exported_stl_volume_mm3": 24859.05,
+        "exported_stl_volume_difference_percent": 0.008,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "HR5-CC",
+          "meshes": [
+            "files/meshes/HR5-CC.stl"
+          ],
+          "plates": {
+            "oct09": 1
+          },
+          "revision": "h-axis v11",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 8488,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-007": {
+      "name": "R-P01 gantry base",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-007.stl",
+      "revision_note": "The assembly matches the Leondex P01 geometry. The separate R v10 base adds front fixing holes.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-007-001",
+        "source_solid_volume_mm3": 35268.96,
+        "exported_stl_volume_mm3": 35277.31,
+        "exported_stl_volume_difference_percent": 0.024,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P01",
+          "meshes": [
+            "files/meshes/P01-Resources-gantry-base-through-bolt-revision.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.4-support-free-candidates",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 27968,
+            "p99_distance_mm": 0.015,
+            "max_sampled_distance_mm": 0.0175
+          }
+        }
+      ]
+    },
+    "STR-MNT-008": {
+      "name": "R-P02 passive gantry side",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-008.stl",
+      "revision_note": "Upstream Leondex r2 geometry. See the sampled mesh comparison for the reviewed assembly in the JSON index.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-008-001",
+        "source_solid_volume_mm3": 48247.27,
+        "exported_stl_volume_mm3": 48252.08,
+        "exported_stl_volume_difference_percent": 0.01,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P02",
+          "meshes": [
+            "files/meshes/P02-Restored-Resources-passive-side.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.4-support-free-candidates",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 23184,
+            "p99_distance_mm": 0.0125,
+            "max_sampled_distance_mm": 0.0184
+          }
+        }
+      ]
+    },
+    "STR-MNT-009": {
+      "name": "R-P03 motor and idler gantry side",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-009.stl",
+      "revision_note": "Both the current tagged STL and the Leondex project use millimetres.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-009-001",
+        "source_solid_volume_mm3": 47909.36,
+        "exported_stl_volume_mm3": 47919.58,
+        "exported_stl_volume_difference_percent": 0.021,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P03",
+          "meshes": [
+            "files/meshes/P03-Integral-motor-and-idler-gantry-side.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.4-supported-structure",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 27932,
+            "p99_distance_mm": 0.0131,
+            "max_sampled_distance_mm": 0.0197
+          }
+        }
+      ]
+    },
+    "STR-MNT-010": {
+      "name": "R-P04 stationary four-hole adapter",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-010.stl",
+      "revision_note": "Upstream Leondex r2 geometry. See the sampled mesh comparison for the reviewed assembly in the JSON index.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-010-001",
+        "source_solid_volume_mm3": 46644.27,
+        "exported_stl_volume_mm3": 46646.81,
+        "exported_stl_volume_difference_percent": 0.005,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P04",
+          "meshes": [
+            "files/meshes/P04-Stationary-four-hole-adapter.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.4-support-free-candidates",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 3352,
+            "p99_distance_mm": 0.0071,
+            "max_sampled_distance_mm": 0.0071
+          }
+        }
+      ]
+    },
+    "STR-MNT-011": {
+      "name": "R-P06 upper belt anchor",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-011.stl",
+      "revision_note": "Upstream Leondex r2 geometry. See the sampled mesh comparison for the reviewed assembly in the JSON index.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-011-001",
+        "source_solid_volume_mm3": 32532.72,
+        "exported_stl_volume_mm3": 32533.89,
+        "exported_stl_volume_difference_percent": 0.004,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P06",
+          "meshes": [
+            "files/meshes/P06-Upper-reinforced-T-slot-belt-anchor.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.4-support-free-candidates",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 4528,
+            "p99_distance_mm": 0.0093,
+            "max_sampled_distance_mm": 0.0109
+          }
+        }
+      ]
+    },
+    "STR-MNT-012": {
+      "name": "R-P08 upper toothed belt cap",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-012.stl",
+      "revision_note": "Upper cap only. The lower cap has different geometry and a separate model tag.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-012-001",
+        "source_solid_volume_mm3": 6741.55,
+        "exported_stl_volume_mm3": 6742.38,
+        "exported_stl_volume_difference_percent": 0.012,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P08-upper",
+          "meshes": [
+            "files/meshes/P08-Toothed-belt-cap-upper.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.2-toothed-caps",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 9485,
+            "p99_distance_mm": 0.0059,
+            "max_sampled_distance_mm": 0.0074
+          }
+        }
+      ]
+    },
+    "STR-MNT-013": {
+      "name": "R-P10 radial home trigger",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-013.stl",
+      "revision_note": "R v10 single-bolt trigger. Its original plate also contains a different revision of the H cheek.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-013-001",
+        "source_solid_volume_mm3": 1928.41,
+        "exported_stl_volume_mm3": 1928.52,
+        "exported_stl_volume_difference_percent": 0.006,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "R-P10",
+          "meshes": [
+            "files/meshes/R-P10-single-bolt-Rv10-PLA-bed.stl"
+          ],
+          "plates": {
+            "oct11a": 1
+          },
+          "revision": "source v10",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 1590,
+            "p99_distance_mm": 0.006,
+            "max_sampled_distance_mm": 0.0069
+          }
+        }
+      ]
+    },
+    "STR-MNT-014": {
+      "name": "Theta Hall sensor bracket, design option",
+      "scope": "assembly option",
+      "part_geometry": "../../cad/models/STR-MNT-014.stl",
+      "revision_note": "The Hall bracket appears in CAD as a design option. Sensor installation is unknown.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-014-001",
+        "source_solid_volume_mm3": 3301.03,
+        "exported_stl_volume_mm3": 3301.38,
+        "exported_stl_volume_difference_percent": 0.011,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-H17",
+          "meshes": [
+            "files/meshes/ROT-H17-Hall-bracket-print.stl"
+          ],
+          "plates": {
+            "sept-plate-01": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 5278,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-MNT-015": {
+      "name": "UD-M removable MKS controller carrier",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-015.stl",
+      "revision_note": "Electronics v3 ordinary-nut carrier for the MKS PCB. The PCB is a separate purchased part.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-015-001",
+        "source_solid_volume_mm3": 54764.79,
+        "exported_stl_volume_mm3": 54762.59,
+        "exported_stl_volume_difference_percent": -0.004,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "UD-M-MKS",
+          "meshes": [
+            "files/meshes/UD-M-MKS-print.stl"
+          ],
+          "plates": {
+            "sep26": 1
+          },
+          "revision": "electronics v3",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 8096,
+            "p99_distance_mm": 0.0166,
+            "max_sampled_distance_mm": 0.019
+          }
+        }
+      ]
+    },
+    "STR-MNT-016": {
+      "name": "UD-M removable Raspberry Pi carrier",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-016.stl",
+      "revision_note": "Electronics v3 ordinary-nut carrier for the host. The Pi is a separate purchased part.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-016-001",
+        "source_solid_volume_mm3": 32775.66,
+        "exported_stl_volume_mm3": 32773.91,
+        "exported_stl_volume_difference_percent": -0.005,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "UD-M-Pi",
+          "meshes": [
+            "files/meshes/UD-M-Pi-print.stl"
+          ],
+          "plates": {
+            "sep26": 1
+          },
+          "revision": "electronics v3",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 9416,
+            "p99_distance_mm": 0.0169,
+            "max_sampled_distance_mm": 0.0204
+          }
+        }
+      ]
+    },
+    "STR-MNT-017": {
+      "name": "CAM-M01 OAK-D Pro corner mount",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-017.stl",
+      "revision_note": "Corner mount for the OAK-D, based on the v3 study.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-017-001",
+        "source_solid_volume_mm3": 72205.49,
+        "exported_stl_volume_mm3": 72207.6,
+        "exported_stl_volume_difference_percent": 0.003,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "CAM-M01",
+          "meshes": [
+            "files/meshes/CAM-M01-print.stl"
+          ],
+          "plates": {
+            "oct11b": 1
+          },
+          "revision": "source v3",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 5351,
+            "p99_distance_mm": 0.0164,
+            "max_sampled_distance_mm": 0.0201
+          }
+        }
+      ]
+    },
+    "STR-MNT-018": {
+      "name": "R-P08 lower toothed belt cap",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-018.stl",
+      "revision_note": "Lower cap only. The upper cap has different geometry and a separate model tag.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-018-001",
+        "source_solid_volume_mm3": 5744.25,
+        "exported_stl_volume_mm3": 5744.99,
+        "exported_stl_volume_difference_percent": 0.013,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "Leondex-P08-lower",
+          "meshes": [
+            "files/meshes/P08-Toothed-belt-cap-lower.stl"
+          ],
+          "plates": {},
+          "revision": "Leondex r2",
+          "editable_project": "P1S-0.2-toothed-caps",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 9146,
+            "p99_distance_mm": 0.0053,
+            "max_sampled_distance_mm": 0.007
+          }
+        }
+      ]
+    },
+    "STR-MNT-019": {
+      "name": "HR-S13 removable radial-axis saddle",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-019.step",
+      "revision_note": "Earlier outboard saddle, predating the bridge assembly.",
+      "print_inputs": [
+        {
+          "part_revision": "HR-S13",
+          "meshes": [
+            "files/meshes/HR-S13-outboard-print.stl"
+          ],
+          "plates": {
+            "sept-plate-01": 1
+          }
+        }
+      ]
+    },
+    "STR-MNT-020": {
+      "name": "Blank DC equipment carrier",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-020.step",
+      "revision_note": "September PETG blank carrier. Distinct from the provisional PD converter carrier and the DC seat.",
+      "print_inputs": [
+        {
+          "part_revision": "UD-M-DC-blank",
+          "meshes": [
+            "files/meshes/UD-M-DC-blank-print.stl"
+          ],
+          "plates": {
+            "sep26": 1
+          },
+          "revision": "electronics v3"
+        }
+      ]
+    },
+    "STR-MNT-021": {
+      "name": "CAM-M02 MakerBot camera rail adapter",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-021.step",
+      "revision_note": "V2 MakerBot camera adapter with added connector clearance. The available v1 print has different geometry.",
+      "print_inputs": []
+    },
+    "STR-MNT-022": {
+      "name": "UD-M PD converter provisional carrier",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-022.step",
+      "revision_note": "Provisional alternate converter carrier. No matching historical plate located.",
+      "print_inputs": []
+    },
+    "STR-MNT-023": {
+      "name": "UD DC distribution seat",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-023.step",
+      "revision_note": "Provisional distribution seat, separate from the blank carrier. No matching historical plate located.",
+      "print_inputs": []
+    },
+    "STR-MNT-024": {
+      "name": "UD-M2F front PSU end bracket",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-024.stl",
+      "revision_note": "Superseded front PSU bracket. STL export only.",
+      "print_inputs": [
+        {
+          "part_revision": "UD-M2F",
+          "meshes": [
+            "files/meshes/UD-M2F-flat-mm.stl"
+          ],
+          "plates": {}
+        }
+      ]
+    },
+    "STR-MNT-025": {
+      "name": "UD-M2R rear PSU end bracket",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/STR-MNT-025.stl",
+      "revision_note": "Superseded rear PSU bracket. STL export only.",
+      "print_inputs": [
+        {
+          "part_revision": "UD-M2R",
+          "meshes": [
+            "files/meshes/UD-M2R-flat-mm.stl"
+          ],
+          "plates": {}
+        }
+      ]
+    },
+    "STR-PAD-001": {
+      "name": "Theta deck flat ledge pad",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-PAD-001.stl",
+      "revision_note": "Six copies of the same ledge-pad STL are identified on the original H/rotary plate.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-PAD-001-001",
+        "source_solid_volume_mm3": 1620.48,
+        "exported_stl_volume_mm3": 1620.53,
+        "exported_stl_volume_difference_percent": 0.003,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-P17",
+          "meshes": [
+            "files/meshes/ROT-P17-ledge-pad-print.stl"
+          ],
+          "plates": {
+            "sept-plate-01": 6
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 1698,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-PLT-003": {
+      "name": "Theta pulley clamp plate, 40 × 4 mm aluminium",
+      "scope": "fabricated design with print alternative",
+      "part_geometry": "../../cad/models/STR-PLT-003.step",
+      "revision_note": "The build specifies an aluminium clamp. The PETG fit prototype uses the nominal plate geometry.",
+      "print_inputs": [
+        {
+          "part_revision": "ROT-clamp-PETG-prototype",
+          "meshes": [
+            "files/meshes/ROT-clamp-PETG-prototype-print.stl"
+          ],
+          "plates": {
+            "sep26": 1
+          },
+          "revision": "theta-axis v2"
+        }
+      ]
+    },
+    "STR-PNL-001": {
+      "name": "UD-P1 power controls panel",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-PNL-001.stl",
+      "revision_note": "Power-controls cover printed with the physically selected switch and inlet cutouts.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-PNL-001-001",
+        "source_solid_volume_mm3": 52707.74,
+        "exported_stl_volume_mm3": 52709.04,
+        "exported_stl_volume_difference_percent": 0.002,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "UD-P1",
+          "meshes": [
+            "files/meshes/UD-P1-power-controls-front-down.stl"
+          ],
+          "plates": {
+            "sept-plate-05": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 2104,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "STR-PNL-002": {
+      "name": "UD-P2 / UD-P3 interchangeable blank panel",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-PNL-002.stl",
+      "revision_note": "P2 and P3 use byte-identical archived blank-cover meshes. The original P2 slice was reused for P3.",
+      "assembly_mesh_check": {
+        "source_placement": "STR-PNL-002-001",
+        "source_solid_volume_mm3": 58262.9,
+        "exported_stl_volume_mm3": 58264.2,
+        "exported_stl_volume_difference_percent": 0.002,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "UD-P2-P3",
+          "meshes": [
+            "files/meshes/UD-P2-blank-front-down.stl"
+          ],
+          "plates": {
+            "sept-plate-06": 1,
+            "sept-plate-07": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 1896,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TLS-HLD-001": {
+      "name": "CUT-R rounded cartridge holder r5",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-001.stl",
+      "revision_note": "Rounded tool holder r5. The fitted bore was filed after printing.",
+      "assembly_mesh_check": {
+        "source_placement": "TLS-HLD-001-001",
+        "source_solid_volume_mm3": 41285.07,
+        "exported_stl_volume_mm3": 41288.92,
+        "exported_stl_volume_difference_percent": 0.009,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "CUT-R-main",
+          "meshes": [
+            "files/meshes/CUT-R-main-r5-NFC-face-down.stl"
+          ],
+          "plates": {
+            "oct18r": 1
+          },
+          "revision": "rounded study r5",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 11764,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TLS-HLD-002": {
+      "name": "CUT-R rounded cartridge clamp cap r5",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-002.stl",
+      "revision_note": "Side cap for the rounded r5 holder.",
+      "assembly_mesh_check": {
+        "source_placement": "TLS-HLD-002-001",
+        "source_solid_volume_mm3": 26254.72,
+        "exported_stl_volume_mm3": 26259.52,
+        "exported_stl_volume_difference_percent": 0.018,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "CUT-R-cap",
+          "meshes": [
+            "files/meshes/CUT-R-cap-r5-Z-down.stl"
+          ],
+          "plates": {
+            "oct18r": 1
+          },
+          "revision": "rounded study r5",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 13486,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TLS-HLD-003": {
+      "name": "CUT-001 shared cartridge receiver",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-003.stl",
+      "revision_note": "M5 receiver for the rounded r5 holder.",
+      "assembly_mesh_check": {
+        "source_placement": "TLS-HLD-003-001",
+        "source_solid_volume_mm3": 49067.17,
+        "exported_stl_volume_mm3": 49068.56,
+        "exported_stl_volume_difference_percent": 0.003,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "CUT-receiver",
+          "meshes": [
+            "files/meshes/CUT-receiver-r5-Z-down.stl"
+          ],
+          "plates": {
+            "oct18r": 1
+          },
+          "revision": "rounded study r5",
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 6878,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TLS-HLD-004": {
+      "name": "R-P07 former M4 compact receiver",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-004.step",
+      "revision_note": "Earlier R-P07 receiver, separate from the rounded r5 receiver.",
+      "print_inputs": [
+        {
+          "part_revision": "R-P07-v5",
+          "meshes": [
+            "files/meshes/R-P07.stl"
+          ],
+          "plates": {
+            "oct08": 1
+          },
+          "revision": "tool-interface v5"
+        }
+      ]
+    },
+    "TLS-HLD-005": {
+      "name": "R-P09 blank tool adapter",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-005.step",
+      "revision_note": "Compact blank adapter. Original job documents the compact variant.",
+      "print_inputs": [
+        {
+          "part_revision": "R-P09",
+          "meshes": [
+            "files/meshes/R-P09-compact-blank-print.stl"
+          ],
+          "plates": {
+            "sept-plate-03": 1
+          }
+        }
+      ]
+    },
+    "TLS-HLD-006": {
+      "name": "Angled tool main holder",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-006.step",
+      "revision_note": "Angled r5 holder. The rounded tool print excludes this model.",
+      "print_inputs": []
+    },
+    "TLS-HLD-007": {
+      "name": "Angled tool side cap",
+      "scope": "off assembly",
+      "part_geometry": "../../cad/models/TLS-HLD-007.step",
+      "revision_note": "Angled r5 side cap. The rounded tool print excludes this model.",
+      "print_inputs": []
+    },
+    "TRN-HOU-001": {
+      "name": "Theta main bearing housing",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TRN-HOU-001.stl",
+      "revision_note": "Bearing housing from the completed rotary plate.",
+      "assembly_mesh_check": {
+        "source_placement": "TRN-HOU-001-001",
+        "source_solid_volume_mm3": 50154.27,
+        "exported_stl_volume_mm3": 50151.92,
+        "exported_stl_volume_difference_percent": -0.005,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-housing",
+          "meshes": [
+            "files/meshes/bearing-housing.stl"
+          ],
+          "plates": {
+            "sept-plate-02": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 13112,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TRN-HUB-001": {
+      "name": "Theta upper hub and platter flange",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TRN-HUB-001.stl",
+      "revision_note": "Upper keyed hub from the completed rotary plate.",
+      "assembly_mesh_check": {
+        "source_placement": "TRN-HUB-001-001",
+        "source_solid_volume_mm3": 118495.94,
+        "exported_stl_volume_mm3": 118462.45,
+        "exported_stl_volume_difference_percent": -0.028,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-U17",
+          "meshes": [
+            "files/meshes/ROT-U17-upper-hub-print.stl"
+          ],
+          "plates": {
+            "sept-plate-02": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 10996,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TRN-HUB-002": {
+      "name": "Theta lower keyed hub and inner retainer",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TRN-HUB-002.stl",
+      "revision_note": "Lower keyed hub from the completed rotary plate.",
+      "assembly_mesh_check": {
+        "source_placement": "TRN-HUB-002-001",
+        "source_solid_volume_mm3": 43896.56,
+        "exported_stl_volume_mm3": 43894.51,
+        "exported_stl_volume_difference_percent": -0.005,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-lower-hub",
+          "meshes": [
+            "files/meshes/lower-keyed-hub.stl"
+          ],
+          "plates": {
+            "sept-plate-02": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 13576,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TRN-PUL-005": {
+      "name": "Theta driven 160T GT2 platter pulley",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TRN-PUL-005.stl",
+      "revision_note": "Recorded 160-tooth printed pulley for the platter. Drive ratio depends separately on the motor pulley.",
+      "assembly_mesh_check": {
+        "source_placement": "TRN-PUL-005-001",
+        "source_solid_volume_mm3": 89885.81,
+        "exported_stl_volume_mm3": 89883.84,
+        "exported_stl_volume_difference_percent": -0.002,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-160T",
+          "meshes": [
+            "files/meshes/ROT-160T-replaceable-gear-print.stl"
+          ],
+          "plates": {
+            "sept-plate-02": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 51840,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    },
+    "TRN-RET-001": {
+      "name": "Theta bearing outer race retainer",
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/TRN-RET-001.stl",
+      "revision_note": "Outer race cap from the completed five-part plate.",
+      "assembly_mesh_check": {
+        "source_placement": "TRN-RET-001-001",
+        "source_solid_volume_mm3": 9176.04,
+        "exported_stl_volume_mm3": 9175.71,
+        "exported_stl_volume_difference_percent": -0.004,
+        "exported_stl_watertight_and_consistently_wound": true
+      },
+      "print_inputs": [
+        {
+          "part_revision": "ROT-outer-cap",
+          "meshes": [
+            "files/meshes/outer-race-cap.stl"
+          ],
+          "plates": {
+            "sept-plate-03": 1
+          },
+          "surface_comparison_mm": {
+            "archive_coordinate_multiplier": 1,
+            "sample_count": 7356,
+            "p99_distance_mm": 0.0,
+            "max_sampled_distance_mm": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "plates": {
+    "sept-plate-01": {
+      "project": "files/plates/sept-plate-01/01-H-axis-and-R-attachment-black-PETG-HF.3mf",
+      "sliced": "files/plates/sept-plate-01/01-HR-black-PETG-HF-65C.gcode.3mf",
+      "embedded_gcode_sha256": "55cbe379bced2b0536194af66c134e680d64f0cbe6dbbe89fc3c925ff3d22594",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Rotary pads and Hall bracket",
+      "recorded_outcome": "Dispatched. Contains other fit samples. Per-part completion unknown."
+    },
+    "sept-plate-02": {
+      "project": "files/plates/sept-plate-02/02-rotary-drive-and-bearing-housing-fit-check-required.3mf",
+      "sliced": "files/plates/sept-plate-02/02-rotary-black-PETG-HF-65C-FIT-CHECK-REQUIRED.gcode.3mf",
+      "embedded_gcode_sha256": "71efe224504083c9480b14a5f8c09234e3452456ff4946c719075c99ed16e5b7",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Rotary drive",
+      "recorded_outcome": "Completed. The 160-tooth gear is identified on the machine."
+    },
+    "sept-plate-03": {
+      "project": "files/plates/sept-plate-03/03-rotary-tool-interface-and-cap-trial.3mf",
+      "sliced": "files/plates/sept-plate-03/03-five-parts-black-PETG-HF-65C.gcode.3mf",
+      "embedded_gcode_sha256": "15cd2408008ffeea0877f5d823b710db46c1a4d41771c7a182392ff955e78b84",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Rotary cap, skirt and tool parts",
+      "recorded_outcome": "Completed. Includes older parts on the same plate."
+    },
+    "sept-plate-05": {
+      "project": "files/plates/sept-plate-05/05-power-controls.3mf",
+      "sliced": "files/plates/sept-plate-05/05-power-controls-black-PETG-HF-65C.gcode.3mf",
+      "embedded_gcode_sha256": "ca479c79d4185fdc93be6849f01bd6dd33b5d170d474e2b3450bcef78fac97d3",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Power-controls wall cover",
+      "recorded_outcome": "Completed."
+    },
+    "sept-plate-06": {
+      "project": "files/plates/sept-plate-06/06-blank-cover-P2.3mf",
+      "sliced": "files/plates/sept-plate-06/06-blank-cover-P2-black-PETG-HF-65C.gcode.3mf",
+      "embedded_gcode_sha256": "5b3e57c27f42e77a2fa1e3710241ccde7ba99168d342bcfdb9ac1e58e00e4a38",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Blank wall cover",
+      "recorded_outcome": "Completed. This same sliced job is associated with both blank covers."
+    },
+    "sept-plate-07": {
+      "project": "files/plates/sept-plate-07/07-blank-cover-P3.3mf",
+      "sliced": "files/plates/sept-plate-06/06-blank-cover-P2-black-PETG-HF-65C.gcode.3mf",
+      "embedded_gcode_sha256": "5b3e57c27f42e77a2fa1e3710241ccde7ba99168d342bcfdb9ac1e58e00e4a38",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Second blank cover",
+      "recorded_outcome": "Second blank cover used the same sliced job as the first."
+    },
+    "sep24": {
+      "project": "files/plates/sep24/FrikkBot-8-reinforced-caps.3mf",
+      "sliced": "files/plates/sep24/FrikkBot-8-reinforced-caps.gcode.3mf",
+      "embedded_gcode_sha256": "9bbde43b9d13df38e6f67e5d8e74f797e60c5d4c1e7be90b9c3910a1587a1a49",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Reinforced frame caps",
+      "recorded_outcome": "Eight reinforced caps printed."
+    },
+    "sep26": {
+      "project": "files/plates/sep26/FrikkBot-clamp-electronics.3mf",
+      "sliced": "files/plates/sep26/FrikkBot-clamp-electronics.gcode.3mf",
+      "embedded_gcode_sha256": "7ceeaa4ba55fcced25a95aff4544a70e118588283d058da80e2d8a197aec3e4e",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "65"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "Rotary clamp and electronics carriers",
+      "recorded_outcome": "Accepted by printer. Completion by part unknown."
+    },
+    "oct08": {
+      "project": "files/plates/oct08/02-HR-cheeks-guide-receiver-PETG-retry1.3mf",
+      "sliced": "files/plates/oct08/02-HR-cheeks-guide-receiver-PETG-retry1.gcode.3mf",
+      "embedded_gcode_sha256": "6611c777e8accdb7386455e4381e5556f98b6ac362e8c8c8ca7afb35ac60478e",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "70"
+        ],
+        "nozzle_temperature": [
+          "245",
+          "245"
+        ]
+      },
+      "title": "H/R cheeks and guide",
+      "recorded_outcome": "Completed."
+    },
+    "oct09": {
+      "project": "files/plates/oct09/03-HR-supports-chain-PLA.3mf",
+      "sliced": "files/plates/oct09/03-HR-supports-chain-PLA.gcode.3mf",
+      "embedded_gcode_sha256": "c4322f5bfb0580be88ff190bb3a586317851fb80b8a753dfb500bb37102c7683",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "55"
+        ],
+        "nozzle_temperature": [
+          "220",
+          "220"
+        ]
+      },
+      "title": "H supports and cable-chain block",
+      "recorded_outcome": "Accepted by printer. Completion unknown."
+    },
+    "oct11a": {
+      "project": "files/plates/oct11a/HR5-A-Hv18-and-R-P10-Rv10-PLA.3mf",
+      "sliced": "files/plates/oct11a/HR5-A-H18-R-P10-R10-from-model.gcode.3mf",
+      "embedded_gcode_sha256": "f83508ee20a8f6245c06525581a10ab96b983b5dae4405012548a05ecdb9b710",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "55"
+        ],
+        "nozzle_temperature": [
+          "220",
+          "220"
+        ]
+      },
+      "title": "Radial trigger and alternate cheek",
+      "recorded_outcome": "Completed. The radial trigger is the matching assembly model on this plate."
+    },
+    "oct11b": {
+      "project": "files/plates/oct11b/CAM45-T13-forward-accessible-support.3mf",
+      "sliced": "files/plates/oct11b/CAM-T13-targeted.gcode.3mf",
+      "embedded_gcode_sha256": "97e12044b4027bc2817d8fe663d19bd2be0d5aa0560b7968c797bca72a21d178",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "55"
+        ],
+        "nozzle_temperature": [
+          "220",
+          "220"
+        ]
+      },
+      "title": "OAK-D corner mount and upper guide",
+      "recorded_outcome": "Completed. The corner mount is identified on the machine."
+    },
+    "oct18r": {
+      "project": "files/plates/oct18r/Rounded-head-PLA.3mf",
+      "sliced": "files/plates/oct18r/Rounded-head-PLA.gcode.3mf",
+      "embedded_gcode_sha256": "cee74cefc90fca5d065d2e95c7ade412e6a8ecbdb7458e70a54bc0bf99771597",
+      "profile": {
+        "printer_model": "Bambu Lab P1S",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "filament_settings_id": [
+          "Bambu PLA Matte @BBL P1S 0.4 nozzle",
+          "Bambu PETG HF @BBL P1S 0.4 nozzle",
+          "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+        ],
+        "layer_height": "0.2",
+        "wall_loops": "5",
+        "sparse_infill_density": "40%",
+        "sparse_infill_pattern": "gyroid",
+        "curr_bed_type": "Textured PEI Plate",
+        "textured_plate_temp": [
+          "55",
+          "70",
+          "55"
+        ],
+        "nozzle_temperature": [
+          "220",
+          "220",
+          "245",
+          "245",
+          "220",
+          "220"
+        ]
+      },
+      "title": "Rounded tool head and receiver",
+      "recorded_outcome": "Rounded tool and receiver printed. The fitted holder required filing."
+    }
+  },
+  "upstream_editable_projects": {
+    "P1S-0.2-toothed-caps": {
+      "project": "files/leondex/P1S-0.2-toothed-caps.3mf",
+      "profile": {
+        "machine": "Bambu Lab P1S 0.2 nozzle",
+        "process": "0.10mm Standard @BBL X1C 0.2 nozzle",
+        "filament": "Generic PETG @0.2 nozzle",
+        "nozzle_mm": 0.2,
+        "layer_height_mm": 0.1,
+        "walls": 6,
+        "infill_percent": 35,
+        "infill_pattern": "gyroid",
+        "bed_type": "Textured PEI Plate",
+        "support_mode": "off"
+      }
+    },
+    "P1S-0.4-support-free-candidates": {
+      "project": "files/leondex/P1S-0.4-support-free-candidates.3mf",
+      "profile": {
+        "machine": "Bambu Lab P1S 0.4 nozzle",
+        "process": "0.16mm High Quality @BBL X1C",
+        "filament": "Generic PETG",
+        "nozzle_mm": 0.4,
+        "layer_height_mm": 0.16,
+        "walls": 6,
+        "infill_percent": 35,
+        "infill_pattern": "cubic",
+        "bed_type": "Textured PEI Plate",
+        "support_mode": "off"
+      }
+    },
+    "P1S-0.4-supported-structure": {
+      "project": "files/leondex/P1S-0.4-supported-structure.3mf",
+      "profile": {
+        "machine": "Bambu Lab P1S 0.4 nozzle",
+        "process": "0.16mm High Quality @BBL X1C",
+        "filament": "Generic PETG",
+        "nozzle_mm": 0.4,
+        "layer_height_mm": 0.16,
+        "walls": 6,
+        "infill_percent": 35,
+        "infill_pattern": "cubic",
+        "bed_type": "Textured PEI Plate",
+        "support_mode": "normal-bed"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "files/plates/sept-plate-01/01-H-axis-and-R-attachment-black-PETG-HF.3mf",
+      "bytes": 159577,
+      "sha256": "6a9ccb182862683b7d1e80aa7845cca3d0936d45e5666333c2a9054b00c68794"
+    },
+    {
+      "path": "files/plates/sept-plate-01/01-HR-black-PETG-HF-65C.gcode.3mf",
+      "bytes": 10181990,
+      "sha256": "3455bcc47133d33206c3f443f06e6c7a095ab1ba534eff75289c244bd8e18782"
+    },
+    {
+      "path": "files/meshes/HR-S13-outboard-print.stl",
+      "bytes": 115884,
+      "sha256": "2cbc741a21901fe8c113ea32c0c062538f8b48ae21c35a4fa42e80f21f7e128a"
+    },
+    {
+      "path": "files/meshes/ROT-P17-ledge-pad-print.stl",
+      "bytes": 28384,
+      "sha256": "ffd4d5b321528d86aa39a4d693e47007c88b9f4d747e58c3084a3bf05c5f1a8a"
+    },
+    {
+      "path": "files/meshes/ROT-H17-Hall-bracket-print.stl",
+      "bytes": 88184,
+      "sha256": "4f7c96e9be25897a681539eeda6e5a3bfdb1a9587124a6601f2453cbb2f2b225"
+    },
+    {
+      "path": "files/plates/sept-plate-02/02-rotary-drive-and-bearing-housing-fit-check-required.3mf",
+      "bytes": 338243,
+      "sha256": "ef5e0076d346d8b7217e0c84bea08b586b14280497b4332618d0a35368ab3283"
+    },
+    {
+      "path": "files/plates/sept-plate-02/02-rotary-black-PETG-HF-65C-FIT-CHECK-REQUIRED.gcode.3mf",
+      "bytes": 9733443,
+      "sha256": "87bcee49324f36f13bc226ffb435c29261c965724d228d33d396fe6dcd5f95ca"
+    },
+    {
+      "path": "files/meshes/ROT-160T-replaceable-gear-print.stl",
+      "bytes": 864084,
+      "sha256": "81c6d4e9da80a323216354d2520cd5b10d2d5c2e0e967c72efa6dbd2495003af"
+    },
+    {
+      "path": "files/meshes/ROT-U17-upper-hub-print.stl",
+      "bytes": 183884,
+      "sha256": "e643787a36c96ffc985786c62cf9919751ad37952f607602e8d02628eb130cd4"
+    },
+    {
+      "path": "files/meshes/bearing-housing.stl",
+      "bytes": 219084,
+      "sha256": "c4c9a342d62b0f6d8055bab85de6932b7db7144cfbc1062fe9f0fe3cd79fcecc"
+    },
+    {
+      "path": "files/meshes/lower-keyed-hub.stl",
+      "bytes": 226484,
+      "sha256": "45431bc4e633bff939e5aecd9064ed2ae5ef399a648b8bf72b917205df6cfd7a"
+    },
+    {
+      "path": "files/plates/sept-plate-03/03-rotary-tool-interface-and-cap-trial.3mf",
+      "bytes": 121817,
+      "sha256": "0d36c17ffb2ffc588a44eb861a8f2582edcae3c18b9103cf3827c23cf431cca6"
+    },
+    {
+      "path": "files/plates/sept-plate-03/03-five-parts-black-PETG-HF-65C.gcode.3mf",
+      "bytes": 2337977,
+      "sha256": "2d2629077b45da653398469ab7684ca9b8828e1dbc91e71d1e59ed9481394bd4"
+    },
+    {
+      "path": "files/meshes/ROT-S17-splash-skirt-print.stl",
+      "bytes": 139384,
+      "sha256": "f6e6ce0b8e5d2b30da5425c4564283a481d9afaddf5c78bdda6b905c49c41ad4"
+    },
+    {
+      "path": "files/meshes/outer-race-cap.stl",
+      "bytes": 122884,
+      "sha256": "4d32aedd588066ad6eb40845cddb8fdb3298d5d43db7699babd0b84ff6cd10b8"
+    },
+    {
+      "path": "files/meshes/R-P09-compact-blank-print.stl",
+      "bytes": 82484,
+      "sha256": "ae1ece814a18b9fae911277014e22549780cbdb2c9a551b51c2379c281a6ad3a"
+    },
+    {
+      "path": "files/plates/sept-plate-05/05-power-controls.3mf",
+      "bytes": 16891,
+      "sha256": "569703b845aa090a7722cda5d1982d6c554722a83edf8137a143fd3ca823fc5b"
+    },
+    {
+      "path": "files/plates/sept-plate-05/05-power-controls-black-PETG-HF-65C.gcode.3mf",
+      "bytes": 434156,
+      "sha256": "b2d5398efc4c94ec173649bf45bac57cf86a44e649fb24faacbc6f713f631238"
+    },
+    {
+      "path": "files/meshes/UD-P1-power-controls-front-down.stl",
+      "bytes": 35484,
+      "sha256": "910d96f0dd27721ee4b5727b5404e79cf18b8ef123cc69bd8afd2db1a9723b31"
+    },
+    {
+      "path": "files/plates/sept-plate-06/06-blank-cover-P2.3mf",
+      "bytes": 16307,
+      "sha256": "a8d5d395589e4e4e5590b8f8d75322ad4bbd5d1f720a7f9190ca95c04c1c8504"
+    },
+    {
+      "path": "files/plates/sept-plate-06/06-blank-cover-P2-black-PETG-HF-65C.gcode.3mf",
+      "bytes": 404341,
+      "sha256": "6fef600c2f7abce7c8cce69eb6aa9be14816725ac47f0ecd9986edaba902e1be"
+    },
+    {
+      "path": "files/meshes/UD-P2-blank-front-down.stl",
+      "bytes": 31884,
+      "sha256": "ee1d64c77ca6882911e828b1fedd97b77e61f32e9bafccea8f9a325757652c3b"
+    },
+    {
+      "path": "files/plates/sept-plate-07/07-blank-cover-P3.3mf",
+      "bytes": 16311,
+      "sha256": "5c7a1a4b0601aac5e4d5b5152174324ee0fa6689cbed8e9a9b16216eb88365f2"
+    },
+    {
+      "path": "files/plates/sep24/FrikkBot-8-reinforced-caps.3mf",
+      "bytes": 166477,
+      "sha256": "d57683fdac25104255094cb1368c8af608eb002827a11ae2073c34c905d8db62"
+    },
+    {
+      "path": "files/plates/sep24/FrikkBot-8-reinforced-caps.gcode.3mf",
+      "bytes": 505129,
+      "sha256": "742586fdccabc6270906deb92e00b6e0340518ecfe24fadf503536efe7a88005"
+    },
+    {
+      "path": "files/meshes/EC-P01-reinforced-PETG-face-down.stl",
+      "bytes": 110284,
+      "sha256": "d6374128433237018a69c3325dd9a1993eb2540887671154d02f8ca1c23b7df0"
+    },
+    {
+      "path": "files/plates/sep26/FrikkBot-clamp-electronics.3mf",
+      "bytes": 70105,
+      "sha256": "18113f86357b963e5dbe5e537fbea92533e580db0ada466030e4700fe7f2ecd9"
+    },
+    {
+      "path": "files/plates/sep26/FrikkBot-clamp-electronics.gcode.3mf",
+      "bytes": 1755041,
+      "sha256": "62af9fe3ae4e9483d196de85e2e8a922d50b25d45da6e69c2372b0c9444ddc2e"
+    },
+    {
+      "path": "files/meshes/ROT-clamp-PETG-prototype-print.stl",
+      "bytes": 43084,
+      "sha256": "69efab841375b21acf4e82e439130a50dcc3f004b2ee5515f787fc47bd524655"
+    },
+    {
+      "path": "files/meshes/UD-M-MKS-print.stl",
+      "bytes": 122284,
+      "sha256": "36e290e64fbd67a815b56788e900aa2e1423ac393e5a4b34da7940df49144c4a"
+    },
+    {
+      "path": "files/meshes/UD-M-Pi-print.stl",
+      "bytes": 136684,
+      "sha256": "e6d086198e172f486bb6f69c355410ebd4c65a974f8614301c0e1f0a6f3478de"
+    },
+    {
+      "path": "files/meshes/UD-M-DC-blank-print.stl",
+      "bytes": 30284,
+      "sha256": "8ff737247a4648e7e35728190b84a7fea03dcb7a5cd8e323fc36d4ee1ad9f944"
+    },
+    {
+      "path": "files/plates/oct08/02-HR-cheeks-guide-receiver-PETG-retry1.3mf",
+      "bytes": 83885,
+      "sha256": "ba3e8a6c3eb160514a91ee7c65c67662d707e24bde02dd4a59aa1351c32eb2b3"
+    },
+    {
+      "path": "files/plates/oct08/02-HR-cheeks-guide-receiver-PETG-retry1.gcode.3mf",
+      "bytes": 9885516,
+      "sha256": "c914b646520f9345831d0edcd0f5cddd05b175ce336db965787d4ae09013936a"
+    },
+    {
+      "path": "files/plates/oct09/03-HR-supports-chain-PLA.3mf",
+      "bytes": 126511,
+      "sha256": "eec2b380ed3f72d86f7aed3204ccf0204e288e7ecaca378864d03a5976fd641a"
+    },
+    {
+      "path": "files/plates/oct09/03-HR-supports-chain-PLA.gcode.3mf",
+      "bytes": 8477696,
+      "sha256": "5227c699bd1bc36ede51ed5d812ac1bdf9b9d34f035e2c47bbdaed3fd547cd20"
+    },
+    {
+      "path": "files/meshes/HR5-A.stl",
+      "bytes": 79784,
+      "sha256": "f58dfcddf4f5e21748b281490b79c78fc752b079423865c5dacf981246c75ac8"
+    },
+    {
+      "path": "files/meshes/HR5-B.stl",
+      "bytes": 39384,
+      "sha256": "2b9013a33fa62c33d0d39b7264b5f529428df8e79dfc2a26b23fd13751326c18"
+    },
+    {
+      "path": "files/meshes/HR5-C.stl",
+      "bytes": 229084,
+      "sha256": "e2f9512d31bf69854fa8bfe57955d46f11eccef2efbc08cd08d35e5bc5253342"
+    },
+    {
+      "path": "files/meshes/HR5-D.stl",
+      "bytes": 104284,
+      "sha256": "c8eaeacbf9435f93b2f9dedb2245152840e2efcdd42cb0286a3d2627a9254d05"
+    },
+    {
+      "path": "files/meshes/HR5-CC.stl",
+      "bytes": 141684,
+      "sha256": "eab29bb7685703b119d14b7909939bf408be0c655209b43f4970c7c80e67076b"
+    },
+    {
+      "path": "files/meshes/R-P07.stl",
+      "bytes": 104884,
+      "sha256": "c8e2e9a23da2f2fe3a490b5c34b55a84b98d9673f976d6c71d58d0eb70383a1b"
+    },
+    {
+      "path": "files/meshes/EC-P02.stl",
+      "bytes": 93684,
+      "sha256": "6263c3d93aa1ff031efcbf45f933ec55f5a2d164336dc5b9d601c6ebab765353"
+    },
+    {
+      "path": "files/plates/oct11a/HR5-A-Hv18-and-R-P10-Rv10-PLA.3mf",
+      "bytes": 42838,
+      "sha256": "ea5cd321e86e7b496bee9a7def7b0732ac4d4a0c34c0d456f2523b780ac7adf6"
+    },
+    {
+      "path": "files/plates/oct11a/HR5-A-H18-R-P10-R10-from-model.gcode.3mf",
+      "bytes": 3658665,
+      "sha256": "78a5f252185c85983419e1800f56578610dc3b4c091618669779a7df080a7576"
+    },
+    {
+      "path": "files/meshes/R-P10-single-bolt-Rv10-PLA-bed.stl",
+      "bytes": 20284,
+      "sha256": "506f65cca9d2430bfd3a1b6de045af584abb00b6901d456e9f92d5453187a6e1"
+    },
+    {
+      "path": "files/plates/oct11b/CAM45-T13-forward-accessible-support.3mf",
+      "bytes": 65297,
+      "sha256": "b72b76c7d48e0a8fa16e4bca5ebe11abeaa57c3f8bdc55711014cd6fa7508e59"
+    },
+    {
+      "path": "files/plates/oct11b/CAM-T13-targeted.gcode.3mf",
+      "bytes": 7285484,
+      "sha256": "14f0a54cc60c412eb43e2d590a0274d9a022cf236be7335cfb1302760461679d"
+    },
+    {
+      "path": "files/meshes/HR5-T13-v15-M2x20-top-down.stl",
+      "bytes": 187684,
+      "sha256": "7712c0f8388b09e7ad89d6729877ec9e205457a8717743d8ee4a91a2169addbb"
+    },
+    {
+      "path": "files/meshes/CAM-M01-print.stl",
+      "bytes": 78884,
+      "sha256": "6ad2ca16a95b8f8943c705f1d70f7978326ae78ad38aaba650ffc12b84aaa791"
+    },
+    {
+      "path": "files/plates/oct18r/Rounded-head-PLA.3mf",
+      "bytes": 130557,
+      "sha256": "9908eb14d8b54de9e071801ad9ac6fe08c1f34c855fcf7349b4220cc5ca65077"
+    },
+    {
+      "path": "files/plates/oct18r/Rounded-head-PLA.gcode.3mf",
+      "bytes": 3173026,
+      "sha256": "8dfc32449388660db67c82e4b3676f6cb6d0a736e928749b7f9d9dec18ec1349"
+    },
+    {
+      "path": "files/meshes/CUT-R-main-r5-NFC-face-down.stl",
+      "bytes": 196284,
+      "sha256": "36a8539de3fe5009272bd17ffd8cfe1c52df5544b89a1786bb50c31261eb5f9f"
+    },
+    {
+      "path": "files/meshes/CUT-R-cap-r5-Z-down.stl",
+      "bytes": 224984,
+      "sha256": "7bae27acba36ac377c0399ac62409286a924b6e296c902a677650859ec46607e"
+    },
+    {
+      "path": "files/meshes/CUT-receiver-r5-Z-down.stl",
+      "bytes": 115184,
+      "sha256": "cf2966f5cb2267b23d82065f8942b3d7e9a4cce351e58b10972cc79c5326815d"
+    },
+    {
+      "path": "files/meshes/P01-Resources-gantry-base-through-bolt-revision.stl",
+      "bytes": 366084,
+      "sha256": "d1e62c0fe8624998d1a8e732bfb0a4e6bcd43e6ee8fb9fae7875a7d4be513111"
+    },
+    {
+      "path": "files/meshes/P02-Restored-Resources-passive-side.stl",
+      "bytes": 317984,
+      "sha256": "781ad9841cb049180db278705bd672632fbd74e29e141cb97dd6e5f02dc7726f"
+    },
+    {
+      "path": "files/meshes/P03-Integral-motor-and-idler-gantry-side.stl",
+      "bytes": 388184,
+      "sha256": "21a069ce51fb74049a9e087e116a27db27ee534e79c0718080565bff27a14dca"
+    },
+    {
+      "path": "files/meshes/P04-Stationary-four-hole-adapter.stl",
+      "bytes": 49084,
+      "sha256": "6a30c4efd3207d5dfec44d26d3c72354f4f900e3b0a3a7c7bb8d34ee73082ff7"
+    },
+    {
+      "path": "files/meshes/P06-Upper-reinforced-T-slot-belt-anchor.stl",
+      "bytes": 54784,
+      "sha256": "f005b62ed14264e03885ec477d3614dc42bf524ca226f50fa1d3f940db6d7ea9"
+    },
+    {
+      "path": "files/meshes/P08-Toothed-belt-cap-lower.stl",
+      "bytes": 125884,
+      "sha256": "e6a4b8a5e7f955b432d97093e8ae3b574510ba196361cc3f977e6df3d168eb33"
+    },
+    {
+      "path": "files/meshes/P08-Toothed-belt-cap-upper.stl",
+      "bytes": 133984,
+      "sha256": "9d2e11749021137f1ddc7a4a8c45b7145c487ab6ee96228ce7c074fb39e88c2b"
+    },
+    {
+      "path": "files/leondex/P1S-0.2-toothed-caps.3mf",
+      "bytes": 71693,
+      "sha256": "bad59995fe3bde9d2a4d78588fb824279d32fea27835680e599980efd272b9a0"
+    },
+    {
+      "path": "files/leondex/P1S-0.4-support-free-candidates.3mf",
+      "bytes": 189254,
+      "sha256": "7c9210ae2e14b0b5255106a0ff423833ca681df215ec5400c834c6a2417c862b"
+    },
+    {
+      "path": "files/leondex/P1S-0.4-supported-structure.3mf",
+      "bytes": 126711,
+      "sha256": "b15fc21a03f06902d812d163cf724d630b411cbdd33330f3e66e8424588cb168"
+    },
+    {
+      "path": "files/meshes/UD-M2F-flat-mm.stl",
+      "bytes": 88084,
+      "sha256": "dd6dfdb2f044fc251f3cd1d9d4f482b9128faf62c811c9f1e3d5fdf1007d7756"
+    },
+    {
+      "path": "files/meshes/UD-M2R-flat-mm.stl",
+      "bytes": 88084,
+      "sha256": "cc126642b8d15fa00e0c2eb3a6f3c90cff3a8a230f09cc3a26e010fbb234914a"
+    },
+    {
+      "path": "files/meshes/ROT-G17-guard-print.stl",
+      "bytes": 86884,
+      "sha256": "9400a0ef114c7d3ea71e915cb525bd2a3d0ab19c292eac713bb40eecca72418b"
+    }
+  ]
+}

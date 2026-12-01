@@ -1,0 +1,378 @@
+--- a/Marlin/src/MarlinCore.cpp
++++ b/Marlin/src/MarlinCore.cpp
+@@ -29,6 +29,7 @@
+  */
+ 
+ #include "MarlinCore.h"
++#include "feature/theta_spindle.h"
+ 
+ #include "HAL/shared/Delay.h"
+ #include "HAL/shared/esp_wifi.h"
+@@ -442,7 +443,7 @@
+           TERN_(DISABLE_IDLE_X, stepper.disable_axis(X_AXIS));
+           TERN_(DISABLE_IDLE_Y, stepper.disable_axis(Y_AXIS));
+           TERN_(DISABLE_IDLE_Z, stepper.disable_axis(Z_AXIS));
+-          TERN_(DISABLE_IDLE_I, stepper.disable_axis(I_AXIS));
++          if (!frikkbot_theta::active()) { TERN_(DISABLE_IDLE_I, stepper.disable_axis(I_AXIS)); }
+           TERN_(DISABLE_IDLE_J, stepper.disable_axis(J_AXIS));
+           TERN_(DISABLE_IDLE_K, stepper.disable_axis(K_AXIS));
+           TERN_(DISABLE_IDLE_U, stepper.disable_axis(U_AXIS));
+@@ -776,6 +777,7 @@
+  *  - Handle Joystick jogging
+  */
+ void idle(const bool no_stepper_sleep/*=false*/) {
++  frikkbot_theta::tick();
+   #ifdef MAX7219_DEBUG_PROFILE
+     CodeProfiler idle_profiler;
+   #endif
+@@ -891,6 +893,7 @@
+  * After this the machine will need to be reset.
+  */
+ void kill(FSTR_P const lcd_error/*=nullptr*/, FSTR_P const lcd_component/*=nullptr*/, const bool steppers_off/*=false*/) {
++  frikkbot_theta::stop_now();
+   thermalManager.disable_all_heaters();
+ 
+   TERN_(HAS_CUTTER, cutter.kill()); // Full cutter shutdown including ISR control
+@@ -917,6 +920,7 @@
+ }
+ 
+ void minkill(const bool steppers_off/*=false*/) {
++  frikkbot_theta::stop_now();
+ 
+   // Wait a short time (allows messages to get out before shutting down.
+   for (int i = 1000; i--;) DELAY_US(600);
+@@ -963,6 +967,7 @@
+  * After a stop the machine may be resumed with M999
+  */
+ void stop() {
++  frikkbot_theta::stop_now();
+   thermalManager.disable_all_heaters(); // 'unpause' taken care of in here
+ 
+   print_job_timer.stop();
+@@ -1367,6 +1372,7 @@
+     SETUP_RUN(refresh_delta_clip_start_height()); // Init safe delta height without soft endstops
+   #endif
+ 
++  SETUP_RUN(frikkbot_theta::init());
+   SETUP_RUN(stepper.init());          // Init stepper. This enables interrupts!
+ 
+   #if HAS_SERVOS
+--- a/Marlin/src/core/drivers.h
++++ b/Marlin/src/core/drivers.h
+@@ -25,6 +25,8 @@
+ // Included by MarlinConfigPre.h ahead of Configuration_adv.h.
+ // Don't use #if in this file for anything not defined early!
+ //
++
++#define _FRIKKBOT_STEP_DIR 0xF001
+ 
+ #define _A4988              0x4988
+ #define _A5984              0x5984
+--- a/Marlin/src/core/types.h
++++ b/Marlin/src/core/types.h
+@@ -145,7 +145,7 @@
+ #define XYZ_CODE(V...)   CODE_N(XYZ_COUNT, V)
+ #define XYZ_GANG(V...)   GANG_N(XYZ_COUNT, V)
+ 
+-#if HAS_ROTATIONAL_AXES
++#if ROTATIONAL_AXES
+   #define ROTATIONAL_AXIS_GANG(V...) GANG_N(ROTATIONAL_AXES, V)
+ #endif
+ 
+--- a/Marlin/src/gcode/calibrate/G28.cpp
++++ b/Marlin/src/gcode/calibrate/G28.cpp
+@@ -202,6 +202,13 @@
+  *  Z   Home to the Z endstop
+  */
+ void GcodeSuite::G28() {
++  // FrikkBot: only R (X) and H (Z) have switches. Theta keeps its reference and
++  // dormant Y has no motor: reject explicit requests instead of silently skipping.
++  if (parser.seen_test('A') || parser.seen_test('Y')) {
++    SERIAL_ERROR_MSG("FrikkBot G28 homes only X (R) and Z (H); A and Y have no switch");
++    return;
++  }
++
+   DEBUG_SECTION(log_G28, "G28", DEBUGGING(LEVELING));
+   if (DEBUGGING(LEVELING)) log_machine_info();
+ 
+--- a/Marlin/src/gcode/gcode.cpp
++++ b/Marlin/src/gcode/gcode.cpp
+@@ -35,6 +35,7 @@
+ #include "parser.h"
+ #include "queue.h"
+ #include "../module/motion.h"
++#include "../feature/theta_spindle.h"
+ 
+ #if ENABLED(PRINTCOUNTER)
+   #include "../module/printcounter.h"
+@@ -324,6 +325,13 @@
+  * Process the parsed command and dispatch it to its handler
+  */
+ void GcodeSuite::process_parsed_command(const bool no_ok/*=false*/) {
++  if (frikkbot_theta::active() && parser.seen_test('A')
++      && !parser.is_command('M', 18) && !parser.is_command('M', 84)) {
++    SERIAL_ERROR_MSG("Theta spindle owns E0; use M5 before A commands");
++    if (!no_ok) queue.ok_to_send();
++    return;
++  }
++
+   TERN_(HAS_FANCHECK, fan_check.check_deferred_error());
+ 
+   KEEPALIVE_STATE(IN_HANDLER);
+@@ -486,6 +494,9 @@
+         case 1: M0_M1(); break;                                   // M1: Conditional stop - Wait for user button press on LCD
+       #endif
+ 
++      case 3: frikkbot_theta::command(false); break;
++      case 4: frikkbot_theta::command(true); break;
++      case 5: frikkbot_theta::stop_command(); break;
+       #if HAS_CUTTER
+         case 3: M3_M4(false); break;                              // M3: Turn ON Laser | Spindle (clockwise), set Power | Speed
+         case 4: M3_M4(true ); break;                              // M4: Turn ON Laser | Spindle (counter-clockwise), set Power | Speed
+--- a/Marlin/src/gcode/host/M114.cpp
++++ b/Marlin/src/gcode/host/M114.cpp
+@@ -23,6 +23,7 @@
+ #include "../../inc/MarlinConfig.h"
+ 
+ #include "../gcode.h"
++#include "../../feature/theta_spindle.h"
+ #include "../../module/motion.h"
+ #include "../../module/stepper.h"
+ 
+@@ -125,6 +126,7 @@
+  *   R - Report the realtime position instead of projected.
+  */
+ void GcodeSuite::M114() {
++  frikkbot_theta::report();
+ 
+   #if ENABLED(M114_DETAIL)
+     if (parser.seen_test('D')) {
+--- a/Marlin/src/gcode/host/M115.cpp
++++ b/Marlin/src/gcode/host/M115.cpp
+@@ -21,6 +21,7 @@
+  */
+ 
+ #include "../gcode.h"
++#include "../frikkbot_build.hpp"
+ #include "../../inc/MarlinConfig.h"
+ #include "../queue.h"           // for getting the command port
+ 
+@@ -59,9 +60,10 @@
+  *       at https://reprap.org/wiki/Firmware_Capabilities_Protocol
+  */
+ void GcodeSuite::M115() {
++  SERIAL_ECHOLNPGM("Cap:THETA_SPINDLE:1");
+ 
+   SERIAL_ECHOPGM("FIRMWARE_NAME:Marlin"
+-    " " DETAILED_BUILD_VERSION " (" __DATE__ " " __TIME__ ")"
++    " 2.1.2.8 FrikkBot-General-" FRIKKBOT_MARLIN_BUILD_ID " (source-pinned)"
+     " SOURCE_CODE_URL:" SOURCE_CODE_URL
+     " PROTOCOL_VERSION:" PROTOCOL_VERSION
+     " MACHINE_TYPE:" MACHINE_NAME
+--- a/Marlin/src/module/motion.cpp
++++ b/Marlin/src/module/motion.cpp
+@@ -25,6 +25,7 @@
+  */
+ 
+ #include "motion.h"
++#include "../feature/theta_spindle.h"
+ #include "endstops.h"
+ #include "stepper.h"
+ #include "planner.h"
+@@ -380,6 +381,7 @@
+  * position from the last-updated stepper positions.
+  */
+ void quickstop_stepper() {
++  frikkbot_theta::stop_now();
+   planner.quick_stop();
+   planner.synchronize();
+   set_current_from_steppers_for_axis(ALL_AXES_ENUM);
+@@ -2051,8 +2053,8 @@
+         EndstopEnum es;
+         switch (axis) {
+           #define _ESCASE(A) case A##_AXIS: es = A##_ENDSTOP; break;
+-          MAIN_AXIS_MAP(_ESCASE)
+-          default: break;
++          _ESCASE(X) _ESCASE(Z)
++          default: return;
+         }
+ 
+         #if ENABLED(DUAL_X_CARRIAGE)
+--- a/Marlin/src/module/settings.cpp
++++ b/Marlin/src/module/settings.cpp
+@@ -36,7 +36,7 @@
+  */
+ 
+ // Change EEPROM version if the structure changes
+-#define EEPROM_VERSION "V88"
++#define EEPROM_VERSION "FG1"
+ #define EEPROM_OFFSET 100
+ 
+ // Check the integrity of data offsets.
+--- a/Marlin/src/module/stepper.cpp
++++ b/Marlin/src/module/stepper.cpp
+@@ -78,6 +78,7 @@
+  */
+ 
+ #include "stepper.h"
++#include "../feature/theta_spindle.h"
+ 
+ Stepper stepper; // Singleton
+ 
+@@ -507,6 +508,7 @@
+ }
+ 
+ bool Stepper::disable_axis(const AxisEnum axis) {
++  if (axis == I_AXIS) frikkbot_theta::stop_now();
+   mark_axis_disabled(axis);
+ 
+   TERN_(DWIN_LCD_PROUI, set_axis_untrusted(axis)); // MRISCOC workaround: https://github.com/MarlinFirmware/Marlin/issues/23095
+--- a/Marlin/src/module/stepper.h
++++ b/Marlin/src/module/stepper.h
+@@ -185,6 +185,9 @@
+ #endif
+ 
+ // And the total minimum loop time, not including the base
++#ifndef ISR_Y_STEPPER_CYCLES
++  #define ISR_Y_STEPPER_CYCLES 0 // Dormant Y emits no hardware step.
++#endif
+ #define _PLUS_AXIS_CYCLES(A) + (ISR_##A##_STEPPER_CYCLES)
+ #define MIN_ISR_LOOP_CYCLES (ISR_MIXING_STEPPER_CYCLES LOGICAL_AXIS_MAP(_PLUS_AXIS_CYCLES))
+ 
+--- a/Marlin/src/module/stepper/indirection.h
++++ b/Marlin/src/module/stepper/indirection.h
+@@ -99,24 +99,16 @@
+   #define X_STEP_READ() bool(READ(X_STEP_PIN))
+ #endif
+ 
+-// Y Stepper
+-#if HAS_Y_AXIS
+-  #ifndef Y_ENABLE_INIT
+-    #define Y_ENABLE_INIT() SET_OUTPUT(Y_ENABLE_PIN)
+-    #define Y_ENABLE_WRITE(STATE) WRITE(Y_ENABLE_PIN,STATE)
+-    #define Y_ENABLE_READ() bool(READ(Y_ENABLE_PIN))
+-  #endif
+-  #ifndef Y_DIR_INIT
+-    #define Y_DIR_INIT() SET_OUTPUT(Y_DIR_PIN)
+-    #define Y_DIR_WRITE(STATE) WRITE(Y_DIR_PIN,STATE)
+-    #define Y_DIR_READ() bool(READ(Y_DIR_PIN))
+-  #endif
+-  #define Y_STEP_INIT() SET_OUTPUT(Y_STEP_PIN)
+-  #ifndef Y_STEP_WRITE
+-    #define Y_STEP_WRITE(STATE) WRITE(Y_STEP_PIN,STATE)
+-  #endif
+-  #define Y_STEP_READ() bool(READ(Y_STEP_PIN))
+-#endif
++// Dormant FrikkBot logical Y: no GPIO ownership, including enable/read/init.
++#define Y_ENABLE_INIT() NOOP
++#define Y_ENABLE_WRITE(STATE) NOOP
++#define Y_ENABLE_READ() true
++#define Y_DIR_INIT() NOOP
++#define Y_DIR_WRITE(STATE) NOOP
++#define Y_DIR_READ() false
++#define Y_STEP_INIT() NOOP
++#define Y_STEP_WRITE(STATE) NOOP
++#define Y_STEP_READ() false
+ 
+ // Z Stepper
+ #if HAS_Z_AXIS
+@@ -240,21 +232,23 @@
+   #define Z4_DIR_WRITE(STATE) NOOP
+ #endif
+ 
++#include "../../feature/theta_spindle.h"
++
+ // I Stepper
+ #if HAS_I_AXIS
+   #ifndef I_ENABLE_INIT
+     #define I_ENABLE_INIT() SET_OUTPUT(I_ENABLE_PIN)
+-    #define I_ENABLE_WRITE(STATE) WRITE(I_ENABLE_PIN,STATE)
++    #define I_ENABLE_WRITE(STATE) do { if (!frikkbot_theta::active()) WRITE(I_ENABLE_PIN,STATE); } while (0)
+     #define I_ENABLE_READ() bool(READ(I_ENABLE_PIN))
+   #endif
+   #ifndef I_DIR_INIT
+     #define I_DIR_INIT() SET_OUTPUT(I_DIR_PIN)
+-    #define I_DIR_WRITE(STATE) WRITE(I_DIR_PIN,STATE)
++    #define I_DIR_WRITE(STATE) do { if (!frikkbot_theta::active()) WRITE(I_DIR_PIN,STATE); } while (0)
+     #define I_DIR_READ() bool(READ(I_DIR_PIN))
+   #endif
+   #define I_STEP_INIT() SET_OUTPUT(I_STEP_PIN)
+   #ifndef I_STEP_WRITE
+-    #define I_STEP_WRITE(STATE) WRITE(I_STEP_PIN,STATE)
++    #define I_STEP_WRITE(STATE) do { if (!frikkbot_theta::active()) WRITE(I_STEP_PIN,STATE); } while (0)
+   #endif
+   #define I_STEP_READ() bool(READ(I_STEP_PIN))
+ #endif
+--- a/Marlin/src/pins/ramps/pins_MKS_GEN_L.h
++++ b/Marlin/src/pins/ramps/pins_MKS_GEN_L.h
+@@ -77,3 +77,27 @@
+ #endif
+ 
+ #include "pins_RAMPS.h"
++
++// FrikkBot commissioning: physical X- is the positive/outward R limit.
++#undef X_MIN_PIN
++#define X_MIN_PIN -1
++#undef X_MAX_PIN
++#define X_MAX_PIN 3
++// Dormant logical Y must not own any physical output.
++#undef Y_STEP_PIN
++#undef Y_DIR_PIN
++#undef Y_ENABLE_PIN
++#define Y_STEP_PIN -1
++#define Y_DIR_PIN -1
++#define Y_ENABLE_PIN -1
++// No heater/fan command can claim these outputs. Early guard holds them low.
++#undef HEATER_0_PIN
++#undef HEATER_1_PIN
++#undef HEATER_BED_PIN
++#undef FAN0_PIN
++#undef FAN1_PIN
++#define HEATER_0_PIN -1
++#define HEATER_1_PIN -1
++#define HEATER_BED_PIN -1
++#define FAN0_PIN -1
++#define FAN1_PIN -1
+--- a/ini/avr.ini
++++ b/ini/avr.ini
+@@ -13,8 +13,11 @@
+ # AVR (8-bit) Common Environment values
+ #
+ [common_avr8]
+-platform          = atmelavr@~4.0.1
+-build_flags       = ${common.build_flags} -std=gnu++1z -Wl,--relax
++platform          = atmelavr@4.0.1
++platform_packages =
++    platformio/toolchain-atmelavr@1.70300.191015
++    platformio/framework-arduino-avr@5.1.0
++build_flags       = ${common.build_flags} -std=gnu++1z -Wl,--relax -fno-ident
+ build_unflags     = -std=gnu++11
+ board_build.f_cpu = 16000000L
+ build_src_filter  = ${common.default_src_filter} +<src/HAL/AVR>
+--- /dev/null
++++ b/Marlin/src/gcode/frikkbot_build.hpp
+@@ -0,0 +1,20 @@
++#pragma once
++#define FRIKKBOT_MARLIN_BUILD_ID "@FRIKKBOT_BUILD_ID@"
++static_assert(NUM_AXES == 4 && EXTRUDERS == 0, "FrikkBot axes/extruders changed");
++static_assert(X_STEP_PIN == 54 && X_DIR_PIN == 55 && X_ENABLE_PIN == 38, "R routing changed");
++static_assert(Z_STEP_PIN == 46 && Z_DIR_PIN == 48 && Z_ENABLE_PIN == 62, "H routing changed");
++static_assert(INVERT_X_DIR && INVERT_Z_DIR, "Marlin positive direction must write LOW for R/H");
++static_assert(I_STEP_PIN == 26 && I_DIR_PIN == 28 && I_ENABLE_PIN == 24, "A must use E0 PA4/PA6/PA2");
++static_assert(!INVERT_I_DIR, "Estimated theta positive direction must write HIGH");
++static_assert(Y_STEP_PIN == -1 && Y_DIR_PIN == -1 && Y_ENABLE_PIN == -1, "Dormant Y owns GPIO");
++static_assert(X_MAX_PIN == 3 && Z_MAX_PIN == 19 && DISABLED(USE_X_MIN) && DISABLED(USE_Z_MIN), "Endstop routing changed");
++static_assert(X_MAX_ENDSTOP_INVERTING == false && Z_MAX_ENDSTOP_INVERTING == false, "Raw-high endstops required");
++static_assert(AXIS4_NAME == 'A' && ENABLED(AXIS4_ROTATES), "Native A rotation required");
++static_assert(ENABLED(EEPROM_SETTINGS) && DISABLED(EEPROM_AUTO_INIT) && DISABLED(EEPROM_INIT_NOW), "EEPROM must not auto-write");
++static_assert(ENABLED(MIN_SOFTWARE_ENDSTOPS) && ENABLED(MAX_SOFTWARE_ENDSTOPS) && ENABLED(MIN_SOFTWARE_ENDSTOP_X) && ENABLED(MAX_SOFTWARE_ENDSTOP_X) && ENABLED(MIN_SOFTWARE_ENDSTOP_Z) && ENABLED(MAX_SOFTWARE_ENDSTOP_Z) && DISABLED(MIN_SOFTWARE_ENDSTOP_Y) && DISABLED(MAX_SOFTWARE_ENDSTOP_Y) && DISABLED(MIN_SOFTWARE_ENDSTOP_I) && DISABLED(MAX_SOFTWARE_ENDSTOP_I), "Software limits only for homed H/R");
++static_assert(X_MIN_POS == 0 && X_MAX_POS == 210 && Z_MIN_POS == 0 && Z_MAX_POS == 250, "Measured H/R travel bounds changed");
++static_assert(X_HOME_POS == X_MAX_POS && Z_HOME_POS == Z_MAX_POS, "H/R must home to their max-side switches");
++static_assert(ENABLED(HOME_Z_FIRST) && ENABLED(VALIDATE_HOMING_ENDSTOPS) && ENABLED(DETECT_BROKEN_ENDSTOP) && DISABLED(NO_MOTION_BEFORE_HOMING) && DISABLED(HOME_AFTER_DEACTIVATE), "H/R homing policy changed");
++static_assert(ENABLED(EMERGENCY_PARSER) && ENABLED(USE_WATCHDOG) && ENABLED(ENDSTOPS_ALWAYS_ON_DEFAULT), "Controller safety policy changed");
++static_assert(DEFAULT_STEPPER_TIMEOUT_SEC == 120 && DISABLED(DISABLE_IDLE_X) && DISABLED(DISABLE_IDLE_Z) && ENABLED(DISABLE_IDLE_I), "H/R stay energised; theta keeps the idle timeout");
++static_assert(ENABLED(ARC_SUPPORT) && ENABLED(CNC_WORKSPACE_PLANES) && ENABLED(PAREN_COMMENTS), "General G-code feature configuration changed");
+--- /dev/null
++++ b/Marlin/src/HAL/AVR/frikkbot_theta_timer.cpp
+@@ -0,0 +1 @@
++#include "../../feature/theta_spindle.cpp"

@@ -1,0 +1,30 @@
+{
+  "marlin": {
+    "project": "MarlinFirmware/Marlin",
+    "tag": "2.1.2.8",
+    "commit": "1cd56c4ccd483045eb5a92c99e3ad3b5ab1bea6d",
+    "url": "https://codeload.github.com/MarlinFirmware/Marlin/tar.gz/1cd56c4ccd483045eb5a92c99e3ad3b5ab1bea6d",
+    "sha256": "01c72492f086e549647d031f1539241e2e8e16b620a1a434e8ce2e107d829e27",
+    "archive_root": "Marlin-1cd56c4ccd483045eb5a92c99e3ad3b5ab1bea6d",
+    "license": "GPL-3.0-or-later",
+    "release_url": "https://github.com/MarlinFirmware/Marlin/releases/tag/2.1.2.8"
+  },
+  "platformio_environment": "mega2560",
+  "source_date_epoch": "1792108800",
+  "reference": {
+    "host": "Darwin-arm64",
+    "source_build_id": "0d97ec7b0e315418647057d93cbb8e84df99608ad49dfddf323d16e41a1c3dad",
+    "hex_sha256": "f290a89604207251b148bbd4dabdfa57a1681fc5157e4c7871ba3bf59fa5d9fd",
+    "inputs_sha256": {
+      "build.py": "c7a3a58a20256d2b10d1566e716a67224a17c57a09a3ef9fa3ed8d9b9d686492",
+      "configuration.json": "2b6145c5341235f5d6697800d9a30b018334db05d2510cf77cdb1e6196840dd4",
+      "patches/marlin.patch": "5b9980e3792abc6b798ed3c3e13a8d1b6ab2ae4bbebca91ffc253803f95ef8ac",
+      "src/speed_control.hpp": "f9542fdce88656f1e78f863a7ff6dfe91b2da8e5b71134ef452657283130a2a2",
+      "src/startup.S": "9db13b70d0aede895785d56eb504af585d193de0987cbf111cc37f31da879fec",
+      "src/theta_spindle.cpp": "8a67868546bfd3760f0088df24835af21a4ebc5e6291feff47546bc059f1f166",
+      "src/theta_spindle.h": "adc7ca6deb92d89c7b61b495f0383bbf092173820966ffa6f282cd69e706ec74",
+      "toolchain/package-trees.lock.json": "81178b5243bcfc0f93b3501f97898f568efd6159f5645f6c07eaa370c3466cab",
+      "toolchain/requirements.lock.txt": "34237bc856beb033174c6045ed9ed37b8506b26d37fb601f412bffcb7a59f352"
+    }
+  }
+}

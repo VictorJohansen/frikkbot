@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "models": {
+    "ACT-STP-001": {
+      "description": "FLSUN 42SHDC4047Z-23B. With the motor above and wires below, P1–P6 identify the six cavities from left to right on the wire-entry side. These local IDs describe position only.",
+      "ports": {
+        "lead": {
+          "label": "Motor plug",
+          "connector_type": "Six-position motor plug",
+          "terminals": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ]
+        }
+      },
+      "terminals": {
+        "P1": {},
+        "P2": {},
+        "P3": {},
+        "P4": {},
+        "P5": {},
+        "P6": {}
+      }
+    },
+    "ELE-CMP-001": {
+      "description": "Raspberry Pi 5 Model B. Port IDs name an RP1 USB controller and root port. A blue socket shares a physical connector between its USB 2 and SuperSpeed logical ports.",
+      "ports": {
+        "USB0_P1": {
+          "label": "usb0 port 1 · blue USB-A (USB 3)",
+          "connector_type": "USB Type-A receptacle"
+        },
+        "USB0_P2": {
+          "label": "usb0 port 2 · black USB-A (USB 2)",
+          "connector_type": "USB Type-A receptacle",
+          "terminals": [
+            "USB0_P2_1",
+            "USB0_P2_2",
+            "USB0_P2_3",
+            "USB0_P2_4"
+          ]
+        },
+        "USB1_P1": {
+          "label": "usb1 port 1 · blue USB-A (USB 3)",
+          "connector_type": "USB Type-A receptacle"
+        },
+        "USB1_P2": {
+          "label": "usb1 port 2 · black USB-A (USB 2)",
+          "connector_type": "USB Type-A receptacle"
+        },
+        "USB_C": {
+          "label": "USB-C power",
+          "connector_type": "USB Type-C receptacle"
+        }
+      },
+      "sources": [
+        "https://www.raspberrypi.com/documentation/computers/sbcs.html#raspberry-pi-5"
+      ],
+      "terminals": {
+        "USB0_P2_1": {
+          "label": "Pin 1 · VBUS"
+        },
+        "USB0_P2_2": {
+          "label": "Pin 2 · D−"
+        },
+        "USB0_P2_3": {
+          "label": "Pin 3 · D+"
+        },
+        "USB0_P2_4": {
+          "label": "Pin 4 · GND"
+        }
+      }
+    },
+    "ELE-CTL-001": {
+      "description": "Makerbase MKS Gen_L V1.0. J12 has two terminals for the main 12/24 V DC input. J14 is an auxiliary output. Driver sockets are distinct from the external motor headers with the same axis names. On the manufacturer’s component-side drawing with the motor headers along the top and USB on the bottom, the four motor contacts run 4, 3, 2, 1 from left to right.",
+      "terminals": {
+        "J12_POS": {
+          "label": "J12 +"
+        },
+        "J12_NEG": {
+          "label": "J12 −"
+        },
+        "X_MINUS_SIGNAL": {
+          "label": "Bottom · signal D3"
+        },
+        "Z_PLUS_SIGNAL": {
+          "label": "Bottom · signal D19"
+        },
+        "Z_2B": {
+          "label": "Pin 4 · 2B"
+        },
+        "Z_2A": {
+          "label": "Pin 3 · 2A"
+        },
+        "Z_1A": {
+          "label": "Pin 2 · 1A"
+        },
+        "Z_1B": {
+          "label": "Pin 1 · 1B"
+        },
+        "X_2B": {
+          "label": "Pin 4 · 2B"
+        },
+        "X_2A": {
+          "label": "Pin 3 · 2A"
+        },
+        "X_1A": {
+          "label": "Pin 2 · 1A"
+        },
+        "X_1B": {
+          "label": "Pin 1 · 1B"
+        },
+        "E0_2B": {
+          "label": "Pin 4 · 2B"
+        },
+        "E0_2A": {
+          "label": "Pin 3 · 2A"
+        },
+        "E0_1A": {
+          "label": "Pin 2 · 1A"
+        },
+        "E0_1B": {
+          "label": "Pin 1 · 1B"
+        },
+        "X_MINUS_5V": {
+          "label": "Top · +5 V"
+        },
+        "X_MINUS_GND": {
+          "label": "Middle · GND"
+        },
+        "Z_PLUS_5V": {
+          "label": "Top · +5 V"
+        },
+        "Z_PLUS_GND": {
+          "label": "Middle · GND"
+        }
+      },
+      "ports": {
+        "X_MINUS": {
+          "label": "X− endstop header",
+          "terminals": [
+            "X_MINUS_5V",
+            "X_MINUS_GND",
+            "X_MINUS_SIGNAL"
+          ]
+        },
+        "Z_PLUS": {
+          "label": "Z+ endstop header",
+          "terminals": [
+            "Z_PLUS_5V",
+            "Z_PLUS_GND",
+            "Z_PLUS_SIGNAL"
+          ]
+        },
+        "X": {
+          "label": "X motor · JM1_M3",
+          "terminals": [
+            "X_2B",
+            "X_2A",
+            "X_1A",
+            "X_1B"
+          ]
+        },
+        "Z": {
+          "label": "Z motor · JM1_M5",
+          "terminals": [
+            "Z_2B",
+            "Z_2A",
+            "Z_1A",
+            "Z_1B"
+          ]
+        },
+        "Y": {
+          "label": "Y motor socket"
+        },
+        "E0": {
+          "label": "E0 motor · JM1_M1",
+          "terminals": [
+            "E0_2B",
+            "E0_2A",
+            "E0_1A",
+            "E0_1B"
+          ]
+        },
+        "J14": {
+          "label": "J14 auxiliary output"
+        },
+        "DRIVER_X": {
+          "label": "X plug-in driver socket"
+        },
+        "DRIVER_Y": {
+          "label": "Y plug-in driver socket"
+        },
+        "DRIVER_Z": {
+          "label": "Z plug-in driver socket"
+        },
+        "DRIVER_E0": {
+          "label": "E0 plug-in driver socket"
+        },
+        "DRIVER_E1": {
+          "label": "E1 plug-in driver socket"
+        },
+        "USB": {
+          "label": "USB serial data",
+          "connector_type": "USB Type-B (full size)"
+        }
+      },
+      "sources": [
+        "https://github.com/makerbase-mks/MKS-GEN_L/blob/8279302a37ea4e8dd0359719449b41bf2e32edef/hardware/MKS%20Gen_L%20V1.0_008/MKS%20Gen_L%20V1.0_008%20PIN.pdf",
+        "https://github.com/makerbase-mks/MKS-GEN_L/blob/8279302a37ea4e8dd0359719449b41bf2e32edef/hardware/MKS%20Gen_L%20V1.0_008/MKS%20Gen_L%20V1.0_008%20SCH.pdf"
+      ]
+    },
+    "ELE-DRV-001": {
+      "description": "Plug-in stepper-driver carrier marked BT7221A. This marking identifies the carrier. The driver IC model is unknown.",
+      "ports": {
+        "pins": {
+          "label": "Carrier pins into board driver socket"
+        }
+      }
+    },
+    "ELE-LGT-001": {
+      "description": "Work light with an integral power cord."
+    },
+    "ELE-SWI-001": {
+      "description": "KCD4 panel rocker with four separate rear blades. The schematic uses ?1–?4 to distinguish the four wire connections. Physical blade order, internal contact pairs and lamp connections are unspecified.",
+      "terminals": {
+        "?1": {},
+        "?2": {},
+        "?3": {},
+        "?4": {}
+      }
+    },
+    "PWR-INL-001": {
+      "description": "AC-14 panel inlet marked 10 A, 250 V. The front accepts the mains cord. The schematic uses ?1–?3 to distinguish the three rear blade connections. Their physical order and markings are unspecified.",
+      "ports": {
+        "mains": {
+          "label": "Panel inlet"
+        }
+      },
+      "terminals": {
+        "?1": {},
+        "?2": {},
+        "?3": {}
+      }
+    },
+    "PWR-PSU-001": {
+      "description": "JGY-360-12. The label specifies 110/220 V AC ±15% input and 12 V, 30 A DC output. With the markings upright and ADJ on the left, T1–T9 count the screws from left to right. These IDs are local to this record.",
+      "terminals": {
+        "T1": {
+          "label": "+V"
+        },
+        "T2": {
+          "label": "+V"
+        },
+        "T3": {
+          "label": "+V"
+        },
+        "T4": {
+          "label": "−V"
+        },
+        "T5": {
+          "label": "−V"
+        },
+        "T6": {
+          "label": "−V"
+        },
+        "T7": {
+          "label": "Earth"
+        },
+        "T8": {
+          "label": "N"
+        },
+        "T9": {
+          "label": "L"
+        }
+      }
+    },
+    "SEN-CAM-001": {
+      "description": "MakerBot Z18 camera with a five-contact donor harness. With the exposed plug contacts facing you and the wires exiting right, local IDs U1–U5 run from top to bottom.",
+      "ports": {
+        "camera-plug": {
+          "label": "MakerBot 5-pin plug",
+          "connector_type": "Keyed five-position connector",
+          "terminals": [
+            "U1",
+            "U2",
+            "U3",
+            "U4",
+            "U5"
+          ]
+        }
+      },
+      "terminals": {
+        "U1": {
+          "label": "nominal +5 V"
+        },
+        "U2": {
+          "label": "USB D−"
+        },
+        "U3": {
+          "label": "USB D+"
+        },
+        "U4": {
+          "label": "GND"
+        },
+        "U5": {
+          "label": "Function unknown"
+        }
+      }
+    },
+    "SEN-CAM-002": {
+      "description": "Luxonis OAK-D Pro AF with a USB-C data and power receptacle.",
+      "ports": {
+        "USB": {
+          "label": "USB-C data and power",
+          "connector_type": "USB Type-C"
+        }
+      },
+      "sources": [
+        "https://github.com/luxonis/oak-hardware/blob/1f4f7ea2cd1123f30fb716a85676016bcb1e3f3b/DM9098_OAK-D-Pro/Datasheet/OAK-D-Pro_Datasheet.docx"
+      ]
+    },
+    "SEN-LIM-001": {
+      "description": "The three lever-switch lugs are marked C at the lever hinge end, NO in the middle, and NC at the free end. The local IDs identify physical lug positions.",
+      "terminals": {
+        "hinge_end": {
+          "label": "C · common"
+        },
+        "middle": {
+          "label": "NO · normally open"
+        },
+        "free_end": {
+          "label": "NC · normally closed"
+        }
+      }
+    },
+    "WIR-HAR-001": {
+      "description": "Fabricated MakerBot camera harness with a USB-A host plug. Looking into its mating face with the white tongue below, S1–S4 run left to right and correspond to USB pins 4, 3, 2 and 1.",
+      "ports": {
+        "mating-face": {
+          "label": "Retained USB-A plug",
+          "connector_type": "USB 2.0 Type-A plug",
+          "terminals": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "SHELL"
+          ]
+        }
+      },
+      "terminals": {
+        "1": {
+          "label": "S4 · nominal +5 V"
+        },
+        "2": {
+          "label": "S3 · USB D−"
+        },
+        "3": {
+          "label": "S2 · USB D+"
+        },
+        "4": {
+          "label": "S1 · ground"
+        },
+        "SHELL": {
+          "label": "USB-A metal shell"
+        }
+      }
+    },
+    "PWR-SUP-001": {
+      "description": "Dell 9430J compact 65 W USB-C GaN adapter. The three-pin IEC 60320 C6 inlet accepts a C5 cord connector. Rated USB-C output profiles are 5, 9, 15 and 20 V.",
+      "ports": {
+        "AC": {
+          "label": "C6 inlet (C5 cord)",
+          "connector_type": "IEC 60320 C6",
+          "terminals": [
+            "L",
+            "N",
+            "PE"
+          ]
+        },
+        "out": {
+          "label": "USB-C output"
+        }
+      },
+      "sources": [
+        "https://www.dell.com/en-ie/shop/clientpower/apd/dell-65w-usb-c-gan-ac-adapter/ad226c_65w_euro/-"
+      ],
+      "terminals": {
+        "L": {
+          "label": "Line"
+        },
+        "N": {
+          "label": "Neutral"
+        },
+        "PE": {
+          "label": "Protective earth"
+        }
+      }
+    },
+    "ELE-TRM-001": {
+      "kind": "rack",
+      "description": "Three-position screw termination rack. Each position feeds straight through from side A to side B. Wire links between positions are recorded per installation.",
+      "terminals": {
+        "1": {},
+        "2": {},
+        "3": {}
+      }
+    },
+    "STR-EXT-005": {
+      "description": "Conductive T-slot extrusion. PE identifies the bolted ring-lug attachment when this rail is used for bonding. The wiring record identifies the fitted placement.",
+      "terminals": {
+        "PE": {
+          "label": "Ring lug at rail bolt"
+        }
+      }
+    }
+  }
+}

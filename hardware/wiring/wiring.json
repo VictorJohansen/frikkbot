@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "devices": [
+    "ACT-STP-001-001",
+    "ACT-STP-001-002",
+    "ACT-STP-001-003",
+    {
+      "id": "ELE-DRV-001-001",
+      "model": "ELE-DRV-001",
+      "label": "Plug-in driver at X"
+    },
+    {
+      "id": "ELE-DRV-001-002",
+      "model": "ELE-DRV-001",
+      "label": "Plug-in driver at Y"
+    },
+    {
+      "id": "ELE-DRV-001-003",
+      "model": "ELE-DRV-001",
+      "label": "Plug-in driver at Z"
+    },
+    {
+      "id": "ELE-DRV-001-004",
+      "model": "ELE-DRV-001",
+      "label": "Plug-in driver at E0"
+    },
+    "ELE-CMP-001-001",
+    "ELE-CTL-001-001",
+    "ELE-SWI-001-001",
+    "PWR-INL-001-001",
+    "PWR-PSU-001-001",
+    "SEN-CAM-002-001",
+    "SEN-LIM-001-001",
+    "SEN-LIM-001-002",
+    "STR-EXT-005-001",
+    {
+      "id": "ELE-LGT-001-001",
+      "model": "ELE-LGT-001",
+      "label": "Temporary work light"
+    },
+    {
+      "id": "SEN-CAM-001-001",
+      "model": "SEN-CAM-001",
+      "label": "MakerBot Z18 camera"
+    },
+    {
+      "id": "PWR-SUP-001-001",
+      "model": "PWR-SUP-001",
+      "label": "Dell 9430J · 65 W USB-C GaN"
+    },
+    {
+      "id": "ELE-TRM-001-001",
+      "model": "ELE-TRM-001",
+      "label": "Protective-earth termination rack"
+    }
+  ],
+  "cables": {
+    "CAM-PIGTAIL": {
+      "model": "WIR-HAR-001",
+      "note": "U1–U4 connect to the USB plug. The outermost black wire at U5 is isolated. Its function is unknown."
+    },
+    "CAM-USB-CABLE": {
+      "model": "WIR-HAR-001",
+      "note": "USB-A host plug, shielded jacket marked 28AWG/2C+24AWG/2C. The host port is usb0 port 2 (Linux 1-2)."
+    },
+    "H-HOME-LEAD": {
+      "model": "WIR-HAR-003",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "port": "Z_PLUS"
+        },
+        {
+          "component": "SEN-LIM-001-001"
+        }
+      ]
+    },
+    "H-MOTOR-LEAD": {
+      "model": "WIR-HAR-002",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "port": "Z"
+        },
+        {
+          "component": "ACT-STP-001-001",
+          "port": "lead"
+        }
+      ]
+    },
+    "R-HOME-LEAD": {
+      "model": "WIR-HAR-003",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "port": "X_MINUS"
+        },
+        {
+          "component": "SEN-LIM-001-002"
+        }
+      ]
+    },
+    "R-MOTOR-LEAD": {
+      "model": "WIR-HAR-002",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "port": "X"
+        },
+        {
+          "component": "ACT-STP-001-002",
+          "port": "lead"
+        }
+      ]
+    },
+    "THETA-MOTOR-LEAD": {
+      "model": "WIR-HAR-002",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "port": "E0"
+        },
+        {
+          "component": "ACT-STP-001-003",
+          "port": "lead"
+        }
+      ]
+    },
+    "USB-OAK": {
+      "model": "WIR-USB-001",
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "port": "USB1_P1"
+        },
+        {
+          "component": "SEN-CAM-002-001",
+          "port": "USB"
+        }
+      ],
+      "note": "usb1 port 1 (Linux 3-1) to the OAK-D Pro AF USB-C receptacle."
+    },
+    "USB-serial": {
+      "model": "WIR-USB-002",
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "port": "USB0_P1"
+        },
+        {
+          "component": "ELE-CTL-001-001",
+          "port": "USB"
+        }
+      ],
+      "note": "usb0 port 1 (Linux 1-1) to the controller USB-B receptacle."
+    },
+    "MACHINE-MAINS": {
+      "ends": [
+        {
+          "component": "WALL",
+          "port": "machine"
+        },
+        {
+          "component": "PWR-INL-001-001",
+          "port": "mains"
+        }
+      ],
+      "model": "WIR-PWR-001"
+    },
+    "LIGHT-MAINS": {
+      "ends": [
+        {
+          "component": "WALL",
+          "port": "lamp"
+        },
+        {
+          "component": "ELE-LGT-001-001"
+        }
+      ]
+    },
+    "DELL-MAINS": {
+      "ends": [
+        {
+          "component": "PWR-PSU-001-001"
+        },
+        {
+          "component": "PWR-SUP-001-001",
+          "port": "AC"
+        }
+      ],
+      "note": "Three-core cord with an IEC 60320 C5 connector at the charger’s C6 inlet.",
+      "model": "WIR-PWR-002"
+    },
+    "PI-USB-C": {
+      "ends": [
+        {
+          "component": "PWR-SUP-001-001",
+          "port": "out"
+        },
+        {
+          "component": "ELE-CMP-001-001",
+          "port": "USB_C"
+        }
+      ]
+    }
+  },
+  "splices": {
+    "J-DM": {
+      "label": "Adapter splice · USB D−"
+    },
+    "J-DP": {
+      "label": "Adapter splice · USB D+"
+    },
+    "J-GND": {
+      "label": "Adapter splice · ground"
+    },
+    "J-VBUS": {
+      "label": "Adapter splice · nominal +5 V"
+    }
+  },
+  "wires": {
+    "CAM-PIGTAIL-DM": {
+      "cable": "CAM-PIGTAIL",
+      "ends": [
+        {
+          "splice": "J-DM"
+        },
+        {
+          "component": "SEN-CAM-001-001",
+          "terminal": "U2"
+        }
+      ],
+      "colors": [
+        "white"
+      ]
+    },
+    "CAM-PIGTAIL-DP": {
+      "cable": "CAM-PIGTAIL",
+      "ends": [
+        {
+          "splice": "J-DP"
+        },
+        {
+          "component": "SEN-CAM-001-001",
+          "terminal": "U3"
+        }
+      ],
+      "colors": [
+        "yellow"
+      ]
+    },
+    "CAM-PIGTAIL-GND": {
+      "cable": "CAM-PIGTAIL",
+      "ends": [
+        {
+          "splice": "J-GND"
+        },
+        {
+          "component": "SEN-CAM-001-001",
+          "terminal": "U4"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "CAM-PIGTAIL-VBUS": {
+      "cable": "CAM-PIGTAIL",
+      "ends": [
+        {
+          "splice": "J-VBUS"
+        },
+        {
+          "component": "SEN-CAM-001-001",
+          "terminal": "U1"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "CAM-USB-DM": {
+      "cable": "CAM-USB-CABLE",
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "terminal": "USB0_P2_2"
+        },
+        {
+          "splice": "J-DM"
+        }
+      ],
+      "colors": [
+        "white"
+      ]
+    },
+    "CAM-USB-DP": {
+      "cable": "CAM-USB-CABLE",
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "terminal": "USB0_P2_3"
+        },
+        {
+          "splice": "J-DP"
+        }
+      ],
+      "colors": [
+        "green"
+      ]
+    },
+    "CAM-USB-GND": {
+      "cable": "CAM-USB-CABLE",
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "terminal": "USB0_P2_4"
+        },
+        {
+          "splice": "J-GND"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "CAM-USB-VBUS": {
+      "cable": "CAM-USB-CABLE",
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "terminal": "USB0_P2_1"
+        },
+        {
+          "splice": "J-VBUS"
+        }
+      ],
+      "colors": [
+        "orange"
+      ]
+    },
+    "DELL-L": {
+      "ends": [
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T9"
+        },
+        {
+          "component": "PWR-SUP-001-001",
+          "terminal": "L"
+        }
+      ],
+      "cable": "DELL-MAINS",
+      "colors": [
+        "brown"
+      ]
+    },
+    "DELL-N": {
+      "ends": [
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T8"
+        },
+        {
+          "component": "PWR-SUP-001-001",
+          "terminal": "N"
+        }
+      ],
+      "cable": "DELL-MAINS",
+      "colors": [
+        "blue"
+      ]
+    },
+    "DELL-PE": {
+      "ends": [
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T7"
+        },
+        {
+          "component": "PWR-SUP-001-001",
+          "terminal": "PE"
+        }
+      ],
+      "cable": "DELL-MAINS",
+      "colors": [
+        "green",
+        "yellow"
+      ]
+    },
+    "H-HOME-GND": {
+      "cable": "H-HOME-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "Z_PLUS_GND"
+        },
+        {
+          "component": "SEN-LIM-001-001",
+          "terminal": "hinge_end"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "H-HOME-SIGNAL": {
+      "cable": "H-HOME-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "Z_PLUS_SIGNAL"
+        },
+        {
+          "component": "SEN-LIM-001-001",
+          "terminal": "free_end"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "H-MOTOR-BLACK": {
+      "cable": "H-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "Z_1B"
+        },
+        {
+          "component": "ACT-STP-001-001",
+          "terminal": "P6"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "H-MOTOR-BLUE": {
+      "cable": "H-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "Z_2B"
+        },
+        {
+          "component": "ACT-STP-001-001",
+          "terminal": "P1"
+        }
+      ],
+      "colors": [
+        "blue"
+      ]
+    },
+    "H-MOTOR-GREEN": {
+      "cable": "H-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "Z_1A"
+        },
+        {
+          "component": "ACT-STP-001-001",
+          "terminal": "P4"
+        }
+      ],
+      "colors": [
+        "green"
+      ]
+    },
+    "H-MOTOR-RED": {
+      "cable": "H-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "Z_2A"
+        },
+        {
+          "component": "ACT-STP-001-001",
+          "terminal": "P3"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "INLET-SW-BLUE": {
+      "ends": [
+        {
+          "component": "PWR-INL-001-001",
+          "terminal": "?1"
+        },
+        {
+          "component": "ELE-SWI-001-001",
+          "terminal": "?1"
+        }
+      ],
+      "colors": [
+        "blue"
+      ]
+    },
+    "INLET-SW-BROWN": {
+      "ends": [
+        {
+          "component": "PWR-INL-001-001",
+          "terminal": "?2"
+        },
+        {
+          "component": "ELE-SWI-001-001",
+          "terminal": "?2"
+        }
+      ],
+      "colors": [
+        "brown"
+      ]
+    },
+    "PE-FRAME": {
+      "ends": [
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "3",
+          "side": "a"
+        },
+        {
+          "component": "STR-EXT-005-001",
+          "terminal": "PE"
+        }
+      ],
+      "colors": [
+        "green",
+        "yellow"
+      ],
+      "note": "Ring lug bolted to the horizontal 20 × 20 mm extrusion behind the power-button panel, on the deck side of the switch."
+    },
+    "PE-INLET": {
+      "ends": [
+        {
+          "component": "PWR-INL-001-001",
+          "terminal": "?3"
+        },
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "1",
+          "side": "a"
+        }
+      ],
+      "colors": [
+        "green",
+        "yellow"
+      ]
+    },
+    "PE-LINK-1": {
+      "ends": [
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "1",
+          "side": "b"
+        },
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "2",
+          "side": "b"
+        }
+      ],
+      "note": "Rear wire jumper."
+    },
+    "PE-LINK-2": {
+      "ends": [
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "2",
+          "side": "b"
+        },
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "3",
+          "side": "b"
+        }
+      ],
+      "note": "Rear wire jumper."
+    },
+    "PE-PSU": {
+      "ends": [
+        {
+          "component": "ELE-TRM-001-001",
+          "terminal": "2",
+          "side": "a"
+        },
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T7"
+        }
+      ],
+      "colors": [
+        "green",
+        "yellow"
+      ]
+    },
+    "PSU-J12-BLACK": {
+      "ends": [
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T4"
+        },
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "J12_NEG"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "PSU-J12-RED": {
+      "ends": [
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T1"
+        },
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "J12_POS"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "R-HOME-GND": {
+      "cable": "R-HOME-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "X_MINUS_GND"
+        },
+        {
+          "component": "SEN-LIM-001-002",
+          "terminal": "hinge_end"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "R-HOME-SIGNAL": {
+      "cable": "R-HOME-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "X_MINUS_SIGNAL"
+        },
+        {
+          "component": "SEN-LIM-001-002",
+          "terminal": "free_end"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "R-MOTOR-BLACK": {
+      "cable": "R-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "X_1B"
+        },
+        {
+          "component": "ACT-STP-001-002",
+          "terminal": "P6"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "R-MOTOR-BLUE": {
+      "cable": "R-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "X_2B"
+        },
+        {
+          "component": "ACT-STP-001-002",
+          "terminal": "P1"
+        }
+      ],
+      "colors": [
+        "blue"
+      ]
+    },
+    "R-MOTOR-GREEN": {
+      "cable": "R-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "X_1A"
+        },
+        {
+          "component": "ACT-STP-001-002",
+          "terminal": "P4"
+        }
+      ],
+      "colors": [
+        "green"
+      ]
+    },
+    "R-MOTOR-RED": {
+      "cable": "R-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "X_2A"
+        },
+        {
+          "component": "ACT-STP-001-002",
+          "terminal": "P3"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "SW-PSU-BLUE": {
+      "ends": [
+        {
+          "component": "ELE-SWI-001-001",
+          "terminal": "?3"
+        },
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T8"
+        }
+      ],
+      "colors": [
+        "blue"
+      ]
+    },
+    "SW-PSU-OTHER": {
+      "ends": [
+        {
+          "component": "ELE-SWI-001-001",
+          "terminal": "?4"
+        },
+        {
+          "component": "PWR-PSU-001-001",
+          "terminal": "T9"
+        }
+      ],
+      "colors": [
+        "brown"
+      ]
+    },
+    "THETA-MOTOR-BLACK": {
+      "cable": "THETA-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "E0_1B"
+        },
+        {
+          "component": "ACT-STP-001-003",
+          "terminal": "P6"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "THETA-MOTOR-BLUE": {
+      "cable": "THETA-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "E0_2B"
+        },
+        {
+          "component": "ACT-STP-001-003",
+          "terminal": "P1"
+        }
+      ],
+      "colors": [
+        "blue"
+      ]
+    },
+    "THETA-MOTOR-GREEN": {
+      "cable": "THETA-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "E0_1A"
+        },
+        {
+          "component": "ACT-STP-001-003",
+          "terminal": "P4"
+        }
+      ],
+      "colors": [
+        "green"
+      ]
+    },
+    "THETA-MOTOR-RED": {
+      "cable": "THETA-MOTOR-LEAD",
+      "ends": [
+        {
+          "component": "ELE-CTL-001-001",
+          "terminal": "E0_2A"
+        },
+        {
+          "component": "ACT-STP-001-003",
+          "terminal": "P3"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    }
+  },
+  "boundaries": {
+    "WALL": {
+      "label": "230 V AC wall supply",
+      "ports": {
+        "machine": {
+          "label": "Machine cord"
+        },
+        "lamp": {
+          "label": "Light cord"
+        }
+      }
+    }
+  },
+  "plug_ins": {
+    "ELE-DRV-001-001": {
+      "plug": "pins",
+      "socket": {
+        "component": "ELE-CTL-001-001",
+        "port": "DRIVER_X"
+      }
+    },
+    "ELE-DRV-001-002": {
+      "plug": "pins",
+      "socket": {
+        "component": "ELE-CTL-001-001",
+        "port": "DRIVER_Y"
+      }
+    },
+    "ELE-DRV-001-003": {
+      "plug": "pins",
+      "socket": {
+        "component": "ELE-CTL-001-001",
+        "port": "DRIVER_Z"
+      }
+    },
+    "ELE-DRV-001-004": {
+      "plug": "pins",
+      "socket": {
+        "component": "ELE-CTL-001-001",
+        "port": "DRIVER_E0"
+      }
+    }
+  }
+}

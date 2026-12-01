@@ -1,0 +1,78 @@
+{
+  "schema": "rig-frame/1",
+  "frame": "docs/coordinate-frames.md",
+  "units": {
+    "length": "mm",
+    "angle": "degree, anticlockwise seen from above"
+  },
+  "values": {
+    "A_zero_deg": {
+      "value": 102.7,
+      "status": "measured by camera for the 18 November 2026 controller reference only",
+      "meaning": "A reading at which the CALTag sheet's +x points at the tool (machine +x)",
+      "how": "To establish the present theta reference, align the sheet's +x with the tool or determine that alignment from the camera.",
+      "date": "2026-11-18",
+      "uncertainty_deg": 0.3,
+      "source": "Tool-tip alignment to the sheet measured in the reference used on 18 November 2026. A reset, continuous spin or re-reference invalidates this count."
+    },
+    "X_axis_mm": {
+      "value": 92.4,
+      "status": "measured (camera)",
+      "date": "2026-11-18",
+      "source": "Camera positions of the rounded tool tip projected into the turntable frame. The choice of point on the loop dominates the uncertainty.",
+      "meaning": "firmware X at which the tool's cutting point is nearest the rotation axis (on it if rail_offset_mm is 0, beside it otherwise)",
+      "uncertainty_mm": 1.5,
+      "cutting_point": "loop tool: centre of the loop's rounded front end"
+    },
+    "Z_platter_mm": {
+      "value": -10.0,
+      "status": "measured (ruler)",
+      "meaning": "firmware Z at which the tool's cutting point touches the platter's top surface (after homing)",
+      "date": "2026-11-18",
+      "source": "Ruler measurement of the gap between the loop and the platter after homing. At the Z 0 soft limit the fitted tool remained 10 mm above the surface.",
+      "cutting_point": "loop tool: the loop's lowest point"
+    },
+    "rail_offset_mm": {
+      "value": 6.2,
+      "status": "measured (camera)",
+      "meaning": "how far the R rail passes beside the axis (machine y of the cutting point)",
+      "date": "2026-11-18",
+      "uncertainty_mm": 0.5,
+      "source": "Camera measurement of the rounded tool tip's path on the machine +y side of the rotation axis."
+    },
+    "sheet_height_mm": {
+      "value": 0.0,
+      "status": "measured",
+      "meaning": "CALTag sheet surface above the platter top (the sheet is plain paper lying on the platter, ~0.1 mm)",
+      "date": "2026-11-18",
+      "source": "A flat paper target lies directly on the platter. Zero is the nominal sheet height at this precision."
+    },
+    "steps_per_unit": {
+      "X_R": {
+        "value": 88.88889,
+        "status": "measured",
+        "date": "2026-10-23",
+        "source": "Ruler-calibrated radial travel. The calibrated setting gave 100 ± 1 mm for a 100 mm command.",
+        "check": "Camera check on 18 November 2026 gave 0.9947 mm per commanded mm over 130 mm."
+      },
+      "Z_H": {
+        "value": 1280.0,
+        "status": "measured",
+        "date": "2026-11-18",
+        "source": "Ruler measurement of the tool-to-platter gap over 100 mm of commanded height travel."
+      },
+      "A_theta": {
+        "value": 88.88889,
+        "status": "measured",
+        "date": "2026-10-23",
+        "source": "Two-turn CALTag camera measurement of platter rotation."
+      }
+    },
+    "camera_from_turntable": {
+      "status": "measured",
+      "date": "2026-11-18",
+      "source": "OAK-D camera calibration on the 18 November 2026 paper target with the platter empty.",
+      "summary": "OAK-D 369.4 mm above the sheet and 34.5 degrees off vertical. Sheet tilt 0.25 degrees, sheet centre 2.5 mm from the rotation axis. Effective reduction 10.001:1 with 0.05 degrees RMS residual over two turns."
+    }
+  }
+}

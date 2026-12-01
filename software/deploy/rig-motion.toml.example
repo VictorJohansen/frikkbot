@@ -1,0 +1,40 @@
+# rig-motion configuration. Install as /etc/rig-motion/rig-motion.toml.
+
+[serial]
+device = "/dev/serial/by-id/usb-1a86_USB2.0-Serial-if00-port0"
+baud = 115200
+# Motion is refused unless the M115 FIRMWARE_NAME contains this (queries still work).
+# Update it whenever the board is reflashed. This is the H/R homing build (on top of
+# the theta spindle), installed 2026-10-18 with Pi release 20261018-homing-01.
+expect_identity = "FrikkBot-General-0d97ec7b0e31"
+boot_wait_s = 3.0
+command_timeout_s = 10.0
+# M400, G28 and G4 only answer when motion has finished: allow long moves.
+wait_timeout_s = 900.0
+# What a bare G28 homes. Theta has no switch.
+home_axes = "XZ"
+
+[socket]
+socket_path = "/run/rig-motion/rig.sock"
+# Members of this group may use the rig.
+socket_group = "rig-motion"
+socket_mode = 0o660
+
+[state]
+# Homing and last known position, kept across service restarts.
+state_file = "/var/lib/rig-motion/state.json"
+
+[reservations]
+# A 'console' reservation (interactive use, frikkbot's console) is released after this
+# much inactivity, so nobody forgets to give the rig back. 'job' reservations aren't.
+console_idle_release_s = 60
+# Where camera lock files live (created at start, mode 0660, group = socket_group).
+lock_dir = "/run/rig-motion/locks"
+
+[cameras]
+# Cameras that can be reserved together with (or without) motion. Each name maps to a
+# lock file ("" = <lock_dir>/<name>.lock). rig-motion holds the lock while a
+# reservation holds the camera; point frikkbot's camera lock settings at the same files
+# so its preview/recording and scan3d never use a camera at the same time.
+oakd = ""
+usbcam = ""

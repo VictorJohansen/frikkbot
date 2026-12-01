@@ -1,0 +1,1 @@
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="23c1", ATTRS{idProduct}=="0002", ATTR{index}=="0", GROUP="frikkbot-camera", MODE="0660"

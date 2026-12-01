@@ -1,0 +1,5 @@
+* text=auto
+# The firmware recipe verifies these source bytes on each supported host.
+firmware/** text eol=lf
+# Empty context lines in a unified diff carry a significant leading space.
+firmware/patches/marlin.patch text eol=lf -whitespace
