@@ -152,7 +152,8 @@ def render_catalog(records, acquisitions, wiring_tags):
                 links = []
                 for key in placements:
                     index = "../wiring/connections.md" if key in wiring_tags else "../cad/placement-index.md"
-                    links.append(f"[{key}]({index}#{key.lower()})")
+                    anchor = key.lower()
+                    links.append(f'<a name="{anchor}"></a>[{key}]({index}#{anchor})')
                 lines += ["**Used in** · " + " · ".join(links), ""]
             if row["cad_file"]:
                 lines += [local_link("Download local part geometry", row["cad_file"])

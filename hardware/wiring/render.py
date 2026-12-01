@@ -2,16 +2,23 @@
 
 import argparse
 import csv
+import re
 from copy import deepcopy
 from dataclasses import replace
 from itertools import count
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+from xml.etree import ElementTree as ET
 
 from wiring_atlas import Circuit, ComponentEndpoint, PortEndpoint, SpliceEndpoint, cable_rows, connection_rows, render_svg
 
 from validate import PLACEMENT_TAG, ROOT, cable_memberships, ordered_cable_ends, repository_inputs
+
+
+SVG = "http://www.w3.org/2000/svg"
+CATALOG_URL = "https://github.com/VictorJohansen/frikkbot/blob/main/hardware/parts/catalog.md"
+TAG_IN_LABEL = re.compile(r"(?<![\w-])" + PLACEMENT_TAG.pattern + r"(?![\w-])")
 
 
 def possible_terminal_label(ids):
@@ -119,6 +126,26 @@ def show_plug_ins(circuit, plug_ins):
     return replace(circuit, components=components)
 
 
+def link_tag_labels(svg, devices):
+    """Link visible placement tags, including module tags printed at their host sockets."""
+    ET.register_namespace("", SVG)
+    root = ET.fromstring(svg)
+    root.set("role", "group")
+    for group in root.iter(f"{{{SVG}}}g"):
+        for index, label in enumerate(group):
+            if label.tag != f"{{{SVG}}}text":
+                continue
+            match = TAG_IN_LABEL.search(label.text or "")
+            if match and match[0] in devices:
+                href = f"{CATALOG_URL}#{match[0].lower()}"
+                # Browsers hit-test the positioned text when the link wraps the label.
+                link = ET.Element(f"{{{SVG}}}a", {"href": href})
+                label.set("text-decoration", "underline")
+                group[index] = link
+                link.append(label)
+    return ET.tostring(root, encoding="unicode")
+
+
 MARKDOWN_PUNCTUATION = str.maketrans({char: f"&#{ord(char)};" for char in r"\|`*~[]!"})
 
 
@@ -195,7 +222,8 @@ def interface_table(circuit, drawing_anchors, drawing_references):
                 other.append(named(contact))
         name = cell(f"{component.label} ({key})")
         if PLACEMENT_TAG.fullmatch(key):
-            name = f'<a id="{key.lower()}"></a>' + name
+            catalog = f"../parts/catalog.md#{key.lower()}"
+            name = f'<a id="{key.lower()}"></a>{cell(component.label)} ([{key}]({catalog}))'
         values = [name, "<br>".join(ports) or "—", "<br>".join(other) or "—"]
         lines.append("| " + " | ".join(values) + " |")
     return lines
@@ -208,6 +236,8 @@ def connection_guide(circuit, wiring):
     lines = [
         "# frikkbot wiring connections", "",
         "![frikkbot wiring diagram](diagram.svg)", "",
+        "Open [the SVG](diagram.svg) directly in a browser to select a tag and jump to its entry in the parts catalog. "
+        "The [component interface table](#component-interfaces) provides the same links in this guide.", "",
         "The diagram shows the configured wiring. Individual conductors run to their assigned terminals. "
         "Where only a plug is identified, the cable jacket ends at the plug.", "",
         "[Schematic IDs for rear blade terminals](README.md#rear-terminal-labels) · "
@@ -290,7 +320,7 @@ def render(root, *, check=False):
     wiring, interfaces, placements = repository_inputs(root)
     circuit = atlas_circuit(wiring, interfaces, placements)
     drawing = show_plug_ins(circuit, wiring.get("plug_ins", {}))
-    diagram = render_svg(drawing, title="frikkbot wiring diagram")
+    diagram = link_tag_labels(render_svg(drawing, title="frikkbot wiring diagram"), circuit.components)
     outputs = {
         "diagram.svg": diagram + "\n",
         "connections.md": connection_guide(circuit, wiring),

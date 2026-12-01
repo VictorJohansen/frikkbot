@@ -49,3 +49,15 @@ class BuildQuantityTests(unittest.TestCase):
             self.assertEqual(derive_placed_parts(path, [], wired)[1], updated)
             with self.assertRaisesRegex(ValueError, "Duplicate placement"):
                 derive_placed_parts(path, wired, wired)
+
+    def test_used_in_anchors_select_each_placement_and_preserve_its_destination(self):
+        with (PARTS / "parts-list.csv").open(newline="") as stream:
+            row = dict.fromkeys(csv.DictReader(stream).fieldnames, "")
+        model = "SEN-LIM-001"
+        first, second = f"{model}-001", f"{model}-002"
+        row.update(model_tag=model, used_in=f"{first} {second}")
+        catalog = render_catalog([row], {}, {second})
+        for tag, destination in ((first, "../cad/placement-index.md"), (second, "../wiring/connections.md")):
+            anchor = f'<a name="{tag.lower()}"></a>'
+            self.assertEqual(catalog.count(anchor), 1)
+            self.assertIn(f"{anchor}[{tag}]({destination}#{tag.lower()})", catalog)
