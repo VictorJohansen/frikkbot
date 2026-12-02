@@ -3,8 +3,8 @@ name = "frikkbot-wiring-docs"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "wiring-atlas==0.6.3",
+    "wiring-atlas==0.6.4",
 ]
 
 [tool.uv.sources]
-wiring-atlas = { git = "ssh://git@github.com/VictorJohansen/wiring-atlas.git", rev = "v0.6.3" }
+wiring-atlas = { git = "https://github.com/VictorJohansen/wiring-atlas-python.git", rev = "v0.6.4" }

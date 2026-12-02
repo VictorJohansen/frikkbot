@@ -11,9 +11,9 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "wiring-atlas", git = "ssh://git@github.com/VictorJohansen/wiring-atlas.git?rev=v0.6.3" }]
+requires-dist = [{ name = "wiring-atlas", git = "https://github.com/VictorJohansen/wiring-atlas-python.git?rev=v0.6.4" }]
 
 [[package]]
 name = "wiring-atlas"
-version = "0.6.3"
-source = { git = "ssh://git@github.com/VictorJohansen/wiring-atlas.git?rev=v0.6.3#17b1e792be68785ab5881e933ae05e6ab5d21480" }
+version = "0.6.4"
+source = { git = "https://github.com/VictorJohansen/wiring-atlas-python.git?rev=v0.6.4#4b2a4e0011092ec183fef7c7af2b55204f077681" }

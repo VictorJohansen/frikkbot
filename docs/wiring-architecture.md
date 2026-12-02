@@ -17,7 +17,7 @@ The wiring record defines the configured endpoints for this build. The diagram a
 
 The Dell cord connects the PSU screws to the charger’s C6 inlet through a C5 plug. The conductor records specify brown from T9 to L, blue from T8 to N, and green/yellow from T7 to PE.
 
-When only a connector is specified, the drawing shows the cable jacket ending at that connector. A direct attachment, such as the light’s integral cord, names the component alone. For a loose wire reaching one of several screws, `possible_terminals` lists the candidates and the drawing marks the unresolved landing. [Wiring Atlas cable endings](https://github.com/VictorJohansen/wiring-atlas/blob/v0.6.1/docs/layout.md#cable-endings)
+When only a connector is specified, the drawing shows the cable jacket ending at that connector. A direct attachment, such as the light’s integral cord, names the component alone. For a loose wire reaching one of several screws, `possible_terminals` lists the candidates and the drawing marks the unresolved landing. [Wiring Atlas cable endings](https://github.com/VictorJohansen/wiring-atlas-python/blob/v0.6.4/docs/layout.md#cable-endings)
 
 A wire with an assigned screw goes directly to that screw in both views. For example, the black controller return is assigned to T4 (−V). The same wire appears at T4 in the conductor table.
 
