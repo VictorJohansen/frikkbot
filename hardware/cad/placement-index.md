@@ -112,6 +112,22 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 
 **Selected bodies** · `Metal chassis - estimated sheet construction` · `Vented lid with simplified front return` · `Fan housing` · `Fan hub - blades omitted` · `Terminal strip base` · `Terminal 1 pad` · `Terminal 1 partition` · `Terminal 1 screw - no thread` · `Terminal 2 pad` · `Terminal 2 partition` · `Terminal 2 screw - no thread` · `Terminal 3 pad` · `Terminal 3 partition` · `Terminal 3 screw - no thread` · `Terminal 4 pad` · `Terminal 4 partition` · `Terminal 4 screw - no thread` · `Terminal 5 pad` · `Terminal 5 partition` · `Terminal 5 screw - no thread` · `Terminal 6 pad` · `Terminal 6 partition` · `Terminal 6 screw - no thread` · `Terminal 7 pad` · `Terminal 7 partition` · `Terminal 7 screw - no thread` · `Terminal 8 pad` · `Terminal 8 partition` · `Terminal 8 screw - no thread` · `Terminal 9 pad` · `Terminal 9 partition` · `Terminal 9 screw - no thread` · `Amber terminal shield - simplified` · `Adjustment trimmer` · `Indicator LED - observed unlit, no operating-state claim` · `Input selector - 220 V photographed`
 
+### PWR-SUP-001-001
+
+**Dell 9430J under-deck Pi power supply (envelope)** · [Model PWR-SUP-001](../parts/catalog.md#pwr-sup-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `PWR-SUP-001 - Dell 9430J photo envelope:1`
+
+**Selected body** · `Dell 9430J approximate housing`
+
+### SEN-CAM-001-001
+
+**MakerBot Z18 downward-facing camera** · [Model SEN-CAM-001](../parts/catalog.md#sen-cam-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `MakerBot Z18 camera:1`
+
+**Selected bodies** · `PCB - measured 25 x 25 x 1 datum` · `Estimated front plated ring 1` · `Estimated rear plated ring 1` · `Estimated front plated ring 2` · `Estimated rear plated ring 2` · `Estimated front plated ring 3` · `Estimated rear plated ring 3` · `Estimated front plated ring 4` · `Estimated rear plated ring 4` · `Lens holder - measured OD; estimated base ears and height split` · `Focus barrel - estimated smooth thread envelope` · `Front lens rim - measured OD and front plane` · `Optical face - estimated visual envelope` · `Rear connector - measured projection; estimated footprint` · `Estimated rear screw head -1` · `Estimated rear screw head 1` · `Vimicro controller - estimated package envelope` · `Rear crystal - estimated envelope` · `Front IC - estimated envelope`
+
 ### SEN-CAM-002-001
 
 **Luxonis OAK-D Pro autofocus, DM9098 enclosure** · [Model SEN-CAM-002](../parts/catalog.md#sen-cam-002) · [Open assembly][fusion]
@@ -204,6 +220,38 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 
 **Selected body** · `A1001 cast bracket - numerical dimensions provisional; locator details omitted`
 
+### STR-BRK-001-044
+
+**Overhead camera rail angle (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `Camera rail 90 degree angle - representative A1001:1`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-045
+
+**Overhead camera rail angle (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `Camera rail 90 degree angle - representative A1001:2`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-046
+
+**Overhead camera rail angle (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `Camera rail 90 degree angle - representative A1001:3`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-047
+
+**Overhead camera rail angle (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `Camera rail 90 degree angle - representative A1001:4`
+
+**Selected body** · `Body1`
+
 ### STR-BRK-004-025
 
 **ZeptoBit A1001 filed support ledge** · [Model STR-BRK-004](../parts/catalog.md#str-brk-004) · [Open assembly][fusion]
@@ -219,6 +267,14 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 **Browser path** · `FrikkBot - Electronics:1` › `Electronics:1` › `13 Underplate electronics and segmented controls - DRAFT:1` › `UD two A1001 rail end brackets:1` › `ZeptoBit A1001 filed support ledge - provisional casting:18`
 
 **Selected body** · `A1001 cast bracket - numerical dimensions provisional; locator details omitted`
+
+### STR-EXT-005-004
+
+**Overhead MakerBot camera crossrail, T2020 × 420 mm** · [Model STR-EXT-005](../parts/catalog.md#str-ext-005) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `T2020 overhead camera rail:1`
+
+**Selected body** · `T2020 electronics support 420 mm`
 
 ### STR-EXT-006-001
 
@@ -251,6 +307,14 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 **Browser path** · `FrikkBot - Electronics:1` › `CAM-M01 symmetric corner adapter below frame - FIT PROTOTYPE:1`
 
 **Selected body** · `CAM-M01 symmetric below-top corner adapter`
+
+### STR-MNT-021-001
+
+**CAM-M02 underside camera adapter** · [Model STR-MNT-021](../parts/catalog.md#str-mnt-021) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `CAM-M02 MakerBot underside rail adapter:1`
+
+**Selected body** · `CAM-M02 centred rail camera adapter`
 
 ### STR-PNL-001-001
 

@@ -16,33 +16,34 @@ Each row identifies a cable or a jacketed section. Individual conductor landings
 | --- | --- | --- | --- | --- |
 | CAM-PIGTAIL | See individual wire segments below | — | [WIR-HAR-001](../parts/catalog.md#wir-har-001) | U1–U4 connect to the USB plug. The outermost black wire at U5 is isolated. Its function is unknown. |
 | CAM-USB-CABLE | See individual wire segments below | — | [WIR-HAR-001](../parts/catalog.md#wir-har-001) | USB-A host plug, shielded jacket marked 28AWG/2C+24AWG/2C. The host port is usb0 port 2 (Linux 1-2). |
-| DELL-MAINS | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>Direct entry<br>↔<br>Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>AC (C6 inlet (C5 cord)) | — | [WIR-PWR-002](../parts/catalog.md#wir-pwr-002) | Three-core cord with an IEC 60320 C5 connector at the charger’s C6 inlet. |
+| DELL-MAINS | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>Direct entry<br>↔<br>Dell 9430J under-deck Pi power supply (envelope) (PWR-SUP-001-001)<br>AC (C6 inlet (C5 cord)) | — | [WIR-PWR-002](../parts/catalog.md#wir-pwr-002) | Three-core cord with an IEC 60320 C5 connector at the charger’s C6 inlet. |
 | H-HOME-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z_PLUS (Z+ endstop header)<br>↔<br>Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-001)<br>Direct entry | — | [WIR-HAR-003](../parts/catalog.md#wir-har-003) | — |
 | H-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z (Z motor · JM1_M5)<br>↔<br>FLSUN 42SHDC4047Z-23B height stepper (ACT-STP-001-001)<br>lead (Motor plug) | — | [WIR-HAR-002](../parts/catalog.md#wir-har-002) | — |
 | LIGHT-MAINS | 230 V AC wall supply (WALL)<br>lamp (Light cord)<br>↔<br>Temporary work light (ELE-LGT-001-001)<br>Direct entry | — | — | — |
 | MACHINE-MAINS | 230 V AC wall supply (WALL)<br>machine (Machine cord)<br>↔<br>AC-14 mains inlet (PWR-INL-001-001)<br>mains (Panel inlet) | — | [WIR-PWR-001](../parts/catalog.md#wir-pwr-001) | — |
-| PI-USB-C | Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>out (USB-C output)<br>↔<br>Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB_C (USB-C power) | — | — | — |
+| OAK-AUX-LEAD | OAK auxiliary power · source unidentified (OAK-AUX-FEED)<br>Direct entry<br>↔<br>OAK USB-C power and data splitter (ELE-ADP-001-001)<br>AUX (Power · lightning symbol) | — | — | An additional power lead supplies the splitter. Its source is unknown. |
+| PI-USB-C | Dell 9430J under-deck Pi power supply (envelope) (PWR-SUP-001-001)<br>out (USB-C output)<br>↔<br>Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB_C (USB-C power) | — | — | — |
 | R-HOME-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>X_MINUS (X− endstop header)<br>↔<br>Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-002)<br>Direct entry | — | [WIR-HAR-003](../parts/catalog.md#wir-har-003) | — |
 | R-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>X (X motor · JM1_M3)<br>↔<br>FLSUN 42SHDC4047Z-23B radial stepper (ACT-STP-001-002)<br>lead (Motor plug) | — | [WIR-HAR-002](../parts/catalog.md#wir-har-002) | — |
 | THETA-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>E0 (E0 motor · JM1_M1)<br>↔<br>FLSUN 42SHDC4047Z-23B platter stepper (ACT-STP-001-003)<br>lead (Motor plug) | — | [WIR-HAR-002](../parts/catalog.md#wir-har-002) | — |
-| USB-OAK | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3))<br>↔<br>Luxonis OAK-D Pro autofocus, DM9098 enclosure (SEN-CAM-002-001)<br>USB (USB-C data and power) | — | [WIR-USB-001](../parts/catalog.md#wir-usb-001) | usb1 port 1 (Linux 3-1) to the OAK-D Pro AF USB-C receptacle. |
+| USB-OAK | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3))<br>↔<br>OAK USB-C power and data splitter (ELE-ADP-001-001)<br>DATA (Host data · USB symbol) | — | [WIR-USB-001](../parts/catalog.md#wir-usb-001) | Pi usb1 port 1 (Linux 3-1) to the data input on the camera’s Y adapter. |
 | USB-serial | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P1 (usb0 port 1 · blue USB-A (USB 3))<br>↔<br>Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>USB (USB serial data) | — | [WIR-USB-002](../parts/catalog.md#wir-usb-002) | usb0 port 1 (Linux 1-1) to the controller USB-B receptacle. |
 
 ## Individual wire segments
 
 | Wire | End A | End B | Cable | Core | Color | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| CAM-PIGTAIL-DM | Splice J-DM (Adapter splice · USB D−) | MakerBot Z18 camera (SEN-CAM-001-001)<br>U2 (USB D−) | CAM-PIGTAIL | — | white | — |
-| CAM-PIGTAIL-DP | Splice J-DP (Adapter splice · USB D+) | MakerBot Z18 camera (SEN-CAM-001-001)<br>U3 (USB D+) | CAM-PIGTAIL | — | yellow | — |
-| CAM-PIGTAIL-GND | Splice J-GND (Adapter splice · ground) | MakerBot Z18 camera (SEN-CAM-001-001)<br>U4 (GND) | CAM-PIGTAIL | — | black | — |
-| CAM-PIGTAIL-VBUS | Splice J-VBUS (Adapter splice · nominal +5 V) | MakerBot Z18 camera (SEN-CAM-001-001)<br>U1 (nominal +5 V) | CAM-PIGTAIL | — | red | — |
+| CAM-PIGTAIL-DM | Splice J-DM (Adapter splice · USB D−) | MakerBot Z18 downward-facing camera (SEN-CAM-001-001)<br>U2 (USB D−) | CAM-PIGTAIL | — | white | — |
+| CAM-PIGTAIL-DP | Splice J-DP (Adapter splice · USB D+) | MakerBot Z18 downward-facing camera (SEN-CAM-001-001)<br>U3 (USB D+) | CAM-PIGTAIL | — | yellow | — |
+| CAM-PIGTAIL-GND | Splice J-GND (Adapter splice · ground) | MakerBot Z18 downward-facing camera (SEN-CAM-001-001)<br>U4 (GND) | CAM-PIGTAIL | — | black | — |
+| CAM-PIGTAIL-VBUS | Splice J-VBUS (Adapter splice · nominal +5 V) | MakerBot Z18 downward-facing camera (SEN-CAM-001-001)<br>U1 (nominal +5 V) | CAM-PIGTAIL | — | red | — |
 | CAM-USB-DM | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P2_2 (Pin 2 · D−) | Splice J-DM (Adapter splice · USB D−) | CAM-USB-CABLE | — | white | — |
 | CAM-USB-DP | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P2_3 (Pin 3 · D+) | Splice J-DP (Adapter splice · USB D+) | CAM-USB-CABLE | — | green | — |
 | CAM-USB-GND | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P2_4 (Pin 4 · GND) | Splice J-GND (Adapter splice · ground) | CAM-USB-CABLE | — | black | — |
 | CAM-USB-VBUS | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P2_1 (Pin 1 · VBUS) | Splice J-VBUS (Adapter splice · nominal +5 V) | CAM-USB-CABLE | — | orange | — |
-| DELL-L | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>T9 (L) | Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>L (Line) | DELL-MAINS | — | brown | — |
-| DELL-N | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>T8 (N) | Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>N (Neutral) | DELL-MAINS | — | blue | — |
-| DELL-PE | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>T7 (Earth) | Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>PE (Protective earth) | DELL-MAINS | — | green/yellow | — |
+| DELL-L | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>T9 (L) | Dell 9430J under-deck Pi power supply (envelope) (PWR-SUP-001-001)<br>L (Line) | DELL-MAINS | — | brown | — |
+| DELL-N | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>T8 (N) | Dell 9430J under-deck Pi power supply (envelope) (PWR-SUP-001-001)<br>N (Neutral) | DELL-MAINS | — | blue | — |
+| DELL-PE | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>T7 (Earth) | Dell 9430J under-deck Pi power supply (envelope) (PWR-SUP-001-001)<br>PE (Protective earth) | DELL-MAINS | — | green/yellow | — |
 | H-HOME-GND | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z_PLUS_GND (Middle · GND) | Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-001)<br>hinge_end (C · common) | H-HOME-LEAD | — | black | — |
 | H-HOME-SIGNAL | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z_PLUS_SIGNAL (Bottom · signal D19) | Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-001)<br>free_end (NC · normally closed) | H-HOME-LEAD | — | red | — |
 | H-MOTOR-BLACK | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z_1B (Pin 1 · 1B) | FLSUN 42SHDC4047Z-23B height stepper (ACT-STP-001-001)<br>P6 | H-MOTOR-LEAD | — | black | — |
@@ -75,6 +76,7 @@ Each row identifies a cable or a jacketed section. Individual conductor landings
 
 | Module and plug | Host socket | Notes |
 | --- | --- | --- |
+| OAK USB-C power and data splitter (ELE-ADP-001-001)<br>CAMERA (Camera · power and data) | Luxonis OAK-D Pro autofocus, DM9098 enclosure (SEN-CAM-002-001)<br>USB (USB-C data and power) | — |
 | Plug-in driver at X (ELE-DRV-001-001)<br>pins (Carrier pins into board driver socket) | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>DRIVER_X (X plug-in driver socket) | — |
 | Plug-in driver at Y (ELE-DRV-001-002)<br>pins (Carrier pins into board driver socket) | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>DRIVER_Y (Y plug-in driver socket) | — |
 | Plug-in driver at Z (ELE-DRV-001-003)<br>pins (Carrier pins into board driver socket) | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>DRIVER_Z (Z plug-in driver socket) | — |
@@ -89,6 +91,7 @@ This inventory includes the documented ports and terminals on each device. The c
 | <a id="act-stp-001-001"></a>FLSUN 42SHDC4047Z-23B height stepper ([ACT-STP-001-001](../parts/catalog.md#act-stp-001-001)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
 | <a id="act-stp-001-002"></a>FLSUN 42SHDC4047Z-23B radial stepper ([ACT-STP-001-002](../parts/catalog.md#act-stp-001-002)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
 | <a id="act-stp-001-003"></a>FLSUN 42SHDC4047Z-23B platter stepper ([ACT-STP-001-003](../parts/catalog.md#act-stp-001-003)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
+| <a id="ele-adp-001-001"></a>OAK USB-C power and data splitter ([ELE-ADP-001-001](../parts/catalog.md#ele-adp-001-001)) | DATA (Host data · USB symbol) · USB Type-C receptacle<br>AUX (Power · lightning symbol) · USB Type-C receptacle<br>CAMERA (Camera · power and data) · USB Type-C plug | — |
 | <a id="ele-cmp-001-001"></a>Raspberry Pi 5, 8 GB ([ELE-CMP-001-001](../parts/catalog.md#ele-cmp-001-001)) | USB0_P1 (usb0 port 1 · blue USB-A (USB 3)) · USB Type-A receptacle<br>USB0_P2 (usb0 port 2 · black USB-A (USB 2)) · USB Type-A receptacle — USB0_P2_1 (Pin 1 · VBUS), USB0_P2_2 (Pin 2 · D−), USB0_P2_3 (Pin 3 · D+), USB0_P2_4 (Pin 4 · GND)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3)) · USB Type-A receptacle<br>USB1_P2 (usb1 port 2 · black USB-A (USB 2)) · USB Type-A receptacle<br>USB_C (USB-C power) · USB Type-C receptacle | — |
 | <a id="ele-ctl-001-001"></a>Makerbase MKS Gen_L V1.0 motion controller ([ELE-CTL-001-001](../parts/catalog.md#ele-ctl-001-001)) | X_MINUS (X− endstop header) — X_MINUS_5V (Top · +5 V), X_MINUS_GND (Middle · GND), X_MINUS_SIGNAL (Bottom · signal D3)<br>Z_PLUS (Z+ endstop header) — Z_PLUS_5V (Top · +5 V), Z_PLUS_GND (Middle · GND), Z_PLUS_SIGNAL (Bottom · signal D19)<br>X (X motor · JM1_M3) — X_2B (Pin 4 · 2B), X_2A (Pin 3 · 2A), X_1A (Pin 2 · 1A), X_1B (Pin 1 · 1B)<br>Z (Z motor · JM1_M5) — Z_2B (Pin 4 · 2B), Z_2A (Pin 3 · 2A), Z_1A (Pin 2 · 1A), Z_1B (Pin 1 · 1B)<br>Y (Y motor socket)<br>E0 (E0 motor · JM1_M1) — E0_2B (Pin 4 · 2B), E0_2A (Pin 3 · 2A), E0_1A (Pin 2 · 1A), E0_1B (Pin 1 · 1B)<br>J14 (J14 auxiliary output)<br>DRIVER_X (X plug-in driver socket)<br>DRIVER_Y (Y plug-in driver socket)<br>DRIVER_Z (Z plug-in driver socket)<br>DRIVER_E0 (E0 plug-in driver socket)<br>DRIVER_E1 (E1 plug-in driver socket)<br>USB (USB serial data) · USB Type-B (full size) | J12_POS (J12 +)<br>J12_NEG (J12 −) |
 | <a id="ele-drv-001-001"></a>Plug-in driver at X ([ELE-DRV-001-001](../parts/catalog.md#ele-drv-001-001)) | pins (Carrier pins into board driver socket) | — |
@@ -98,10 +101,11 @@ This inventory includes the documented ports and terminals on each device. The c
 | <a id="ele-lgt-001-001"></a>Temporary work light ([ELE-LGT-001-001](../parts/catalog.md#ele-lgt-001-001)) | — | — |
 | <a id="ele-swi-001-001"></a>KCD4 mains rocker switch ([ELE-SWI-001-001](../parts/catalog.md#ele-swi-001-001)) | — | ?1<br>?2<br>?3<br>?4 |
 | <a id="ele-trm-001-001"></a>Protective-earth termination rack ([ELE-TRM-001-001](../parts/catalog.md#ele-trm-001-001)) | — | A1 ↔ B1<br>A2 ↔ B2<br>A3 ↔ B3 |
+| OAK auxiliary power · source unidentified (OAK-AUX-FEED) | — | — |
 | <a id="pwr-inl-001-001"></a>AC-14 mains inlet ([PWR-INL-001-001](../parts/catalog.md#pwr-inl-001-001)) | mains (Panel inlet) | ?1<br>?2<br>?3 |
 | <a id="pwr-psu-001-001"></a>JGY-360-12 12 V power supply ([PWR-PSU-001-001](../parts/catalog.md#pwr-psu-001-001)) | — | T1 (+V)<br>T2 (+V)<br>T3 (+V)<br>T4 (−V)<br>T5 (−V)<br>T6 (−V)<br>T7 (Earth)<br>T8 (N)<br>T9 (L) |
-| <a id="pwr-sup-001-001"></a>Dell 9430J · 65 W USB-C GaN ([PWR-SUP-001-001](../parts/catalog.md#pwr-sup-001-001)) | AC (C6 inlet (C5 cord)) · IEC 60320 C6 — L (Line), N (Neutral), PE (Protective earth)<br>out (USB-C output) | — |
-| <a id="sen-cam-001-001"></a>MakerBot Z18 camera ([SEN-CAM-001-001](../parts/catalog.md#sen-cam-001-001)) | camera-plug (MakerBot 5-pin plug) · Keyed five-position connector — U1 (nominal +5 V), U2 (USB D−), U3 (USB D+), U4 (GND), U5 (Function unknown) | — |
+| <a id="pwr-sup-001-001"></a>Dell 9430J under-deck Pi power supply (envelope) ([PWR-SUP-001-001](../parts/catalog.md#pwr-sup-001-001)) | AC (C6 inlet (C5 cord)) · IEC 60320 C6 — L (Line), N (Neutral), PE (Protective earth)<br>out (USB-C output) | — |
+| <a id="sen-cam-001-001"></a>MakerBot Z18 downward-facing camera ([SEN-CAM-001-001](../parts/catalog.md#sen-cam-001-001)) | camera-plug (MakerBot 5-pin plug) · Keyed five-position connector — U1 (nominal +5 V), U2 (USB D−), U3 (USB D+), U4 (GND), U5 (Function unknown) | — |
 | <a id="sen-cam-002-001"></a>Luxonis OAK-D Pro autofocus, DM9098 enclosure ([SEN-CAM-002-001](../parts/catalog.md#sen-cam-002-001)) | USB (USB-C data and power) · USB Type-C | — |
 | <a id="sen-lim-001-001"></a>Lever home switch, 20 × 9.8 × 6 mm ([SEN-LIM-001-001](../parts/catalog.md#sen-lim-001-001)) | — | hinge_end (C · common)<br>middle (NO · normally open)<br>free_end (NC · normally closed) |
 | <a id="sen-lim-001-002"></a>Lever home switch, 20 × 9.8 × 6 mm ([SEN-LIM-001-002](../parts/catalog.md#sen-lim-001-002)) | — | hinge_end (C · common)<br>middle (NO · normally open)<br>free_end (NC · normally closed) |

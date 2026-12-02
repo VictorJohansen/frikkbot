@@ -26,7 +26,7 @@ The full prefix matters. For example, `FST-NUT` identifies a fastening nut and `
 | Category | Registered types |
 | --- | --- |
 | `ACT` · Actuator | `STP` stepper motor |
-| `ELE` · Electronics | `CMP` computer, `CTL` controller, `DRV` driver module, `JMP` jumper shunt, `LGT` light, `RFD` RFID inlay, `SWI` switch, `TRM` termination rack |
+| `ELE` · Electronics | `ADP` interface adapter, `CMP` computer, `CTL` controller, `DRV` driver module, `JMP` jumper shunt, `LGT` light, `RFD` RFID inlay, `SWI` switch, `TRM` termination rack |
 | `FST` · Fastener | `NUT` nut, `SCR` screw or bolt, `SPC` spacing hardware, `WSH` washer |
 | `PWR` · Power | `CNV` converter, `INL` inlet, `PSU` power supply unit, `SUP` external power adapter |
 | `SEN` · Sensor and sensing reference | `CAM` camera, `HAL` Hall sensor, `LIM` limit switch, `MAG` index magnet, `NFC` NFC reader, `TGT` sensor target |

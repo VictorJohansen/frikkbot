@@ -1,0 +1,77 @@
+{
+  "assembly": "FrikkBot",
+  "date": "2026-12-03",
+  "saved_and_reopened_version": 41,
+  "linked_source_versions": {
+    "FrikkBot - Frame - editable source": 7,
+    "FrikkBot - Theta axis": 11,
+    "FrikkBot - Tool interface - rounded CUT-001 M5": 3,
+    "FrikkBot - R axis - shortened rail study": 10,
+    "FrikkBot - Electronics": 15,
+    "FrikkBot - H axis - two carriage study": 23
+  },
+  "placement_sets": 533,
+  "reference_sets": 63,
+  "historical_motor_aliases": 2,
+  "total_sets": 598,
+  "member_sha256": "345c1fdbdf9294544af1b6774ccc760cdbe3c34f1fbb380d3c98343bd71c3262",
+  "membership_encoding": "UTF-8 compact JSON with sorted object keys and sorted unique [root-context occurrence path, body name] pairs for each named set.",
+  "prior_membership": "Each of the 590 previous sets and aliases matched its registered members. The OAK-D Pro set was rebound to its original bodies after advancing the electronics reference.",
+  "unhealthy_root_timeline_entries": 0,
+  "added_placements": [
+    "PWR-SUP-001-001",
+    "SEN-CAM-001-001",
+    "STR-BRK-001-044",
+    "STR-BRK-001-045",
+    "STR-BRK-001-046",
+    "STR-BRK-001-047",
+    "STR-EXT-005-004",
+    "STR-MNT-021-001"
+  ],
+  "makerbot_camera": {
+    "rail_mm": [
+      420,
+      20,
+      20
+    ],
+    "rail_centre_xy_mm": [
+      0,
+      0
+    ],
+    "rail_bottom_z_mm": 730,
+    "four_angles_max_seat_gap_mm": 0.001,
+    "optical_axis": "down",
+    "cam_m02_design_version": 2,
+    "physical_limits": "Upper slot height, bracket casting, fasteners and fitted adapter revision await measurement."
+  },
+  "dell": {
+    "model": "PWR-SUP-001",
+    "design_source_id": "urn:adsk.wipprod:dm.lineage:Xa_UvQ9BSxyeI2Am0c_J-g",
+    "design_version": 1,
+    "form": "Photo-proportioned 130 × 50 × 30 mm enclosure. Case dimensions, tie location and offsets are approximate.",
+    "rail": "STR-EXT-002-003",
+    "world_extents_mm": [
+      [
+        -239.0,
+        -170.0,
+        220.0
+      ],
+      [
+        -189.0,
+        -40.0,
+        250.0
+      ]
+    ],
+    "contact_gap_mm": 0.0,
+    "overlapping_visible_tagged_parts": []
+  },
+  "h_carriage": {
+    "source_version": 23,
+    "cap": "STR-MNT-005-001",
+    "through_bolts": [
+      "FST-SCR-007-001",
+      "FST-SCR-007-002"
+    ],
+    "basis": "Source v23 already contains both long bolts through the R gantry. Physical lengths and cap surface details are unmeasured."
+  }
+}

@@ -417,6 +417,27 @@
           "label": "Ring lug at rail bolt"
         }
       }
+    },
+    "ELE-ADP-001": {
+      "description": "Luxonis OAK Y adapter. The marked data and auxiliary power inputs feed the camera-facing USB-C plug.",
+      "ports": {
+        "DATA": {
+          "label": "Host data · USB symbol",
+          "connector_type": "USB Type-C receptacle"
+        },
+        "AUX": {
+          "label": "Power · lightning symbol",
+          "connector_type": "USB Type-C receptacle"
+        },
+        "CAMERA": {
+          "label": "Camera · power and data",
+          "connector_type": "USB Type-C plug"
+        }
+      },
+      "sources": [
+        "https://github.com/luxonis/oak-hardware/tree/0df22b26389f14305365ea69a5eaf1f9565bb56a/DM6010_Y-adapter",
+        "https://shop.luxonis.com/products/oak-y-adapter"
+      ]
     }
   }
 }

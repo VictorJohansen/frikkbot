@@ -3,7 +3,7 @@ STR-EXT-001,750 mm upright,T4040-C-750,"40 × 40 mm, 750 mm finished length, 6 m
 STR-EXT-002,420 mm frame rail,T4040-C-420,"40 × 40 mm, 420 mm finished length."
 STR-EXT-006,Front-panel support rail,T2040-C-420,"20 × 40 mm, 420 mm finished length."
 STR-EXT-004,Radial moving rail,T2020-C-500,20 × 20 mm. Cut the 500 mm stock to the design length of 420 mm.
-STR-EXT-005,420 mm theta motor-support rails,T2020-C-420,"20 × 20 mm, 420 mm finished length."
+STR-EXT-005,420 mm platter support and overhead camera rails,T2020-C-420,"20 × 20 mm, 420 mm finished length."
 STR-BRK-001 STR-BRK-004,External 90-degree extrusion angle,A1001,6 mm slots. The H-support variant uses the same angle with the ledge filed.
 FST-NUT-003,M5 drop-in profile nut,A5002,M5 drop-in nut for a 6 mm slot.
 FST-NUT-007,M4 roll-in profile nut,A5046,M4 roll-in profile nut for a 6 mm slot.

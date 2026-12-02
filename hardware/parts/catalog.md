@@ -11,6 +11,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | Preview | Model | Part | Quantity per build | How to obtain | Supplier or donor |
 | :---: | --- | --- | ---: | --- | --- |
 | [<img src="previews/ACT-STP-001.png" width="64" alt="Enlarge CAD view of FLSUN 42SHDC4047Z-23B stepper motor">](previews/ACT-STP-001.png) | [ACT-STP-001](#act-stp-001) | FLSUN 42SHDC4047Z-23B stepper motor | 3 | Existing stock | — |
+| — | [ELE-ADP-001](#ele-adp-001) | OAK USB-C power and data splitter | 1 | Supplied with camera | Luxonis |
 | [<img src="previews/ELE-CMP-001.png" width="64" alt="Enlarge CAD view of Raspberry Pi 5, 8 GB">](previews/ELE-CMP-001.png) | [ELE-CMP-001](#ele-cmp-001) | Raspberry Pi 5, 8 GB | 1 | Buy | RaspberryPi.dk |
 | [<img src="previews/ELE-CTL-001.png" width="64" alt="Enlarge CAD view of Makerbase MKS Gen_L V1.0 motion controller">](previews/ELE-CTL-001.png) | [ELE-CTL-001](#ele-ctl-001) | Makerbase MKS Gen_L V1.0 motion controller | 1 | Existing stock | — |
 | — | [ELE-DRV-001](#ele-drv-001) | Socketed stepper-driver carriers | 4 | Existing stock | — |
@@ -72,12 +73,12 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/FST-WSH-014.png" width="64" alt="Enlarge CAD view of Ø4 washer, 1 mm thick">](previews/FST-WSH-014.png) | [FST-WSH-014](#fst-wsh-014) | Ø4 washer, 1 mm thick | 6 | Source equivalent | — |
 | [<img src="previews/PWR-INL-001.png" width="64" alt="Enlarge CAD view of AC-14 mains inlet">](previews/PWR-INL-001.png) | [PWR-INL-001](#pwr-inl-001) | AC-14 mains inlet | 1 | Existing stock | — |
 | [<img src="previews/PWR-PSU-001.png" width="64" alt="Enlarge CAD view of JGY-360-12 12 V power supply">](previews/PWR-PSU-001.png) | [PWR-PSU-001](#pwr-psu-001) | JGY-360-12 12 V power supply | 1 | Existing stock | — |
-| — | [PWR-SUP-001](#pwr-sup-001) | Dell 65 W USB-C GaN AC adapter (9430J) | 1 | Buy | Dell |
+| [<img src="previews/PWR-SUP-001.png" width="64" alt="Enlarge CAD view of Dell 65 W USB-C GaN AC adapter (9430J)">](previews/PWR-SUP-001.png) | [PWR-SUP-001](#pwr-sup-001) | Dell 65 W USB-C GaN AC adapter (9430J) | 1 | Buy | Dell |
 | [<img src="previews/SEN-CAM-001.png" width="64" alt="Enlarge CAD view of MakerBot Replicator Z18 donor camera, DMM-1118 V1.0">](previews/SEN-CAM-001.png) | [SEN-CAM-001](#sen-cam-001) | MakerBot Replicator Z18 donor camera, DMM-1118 V1.0 | 1 | Salvage | MakerBot Replicator Z18 donor |
 | [<img src="previews/SEN-CAM-002.png" width="64" alt="Enlarge CAD view of Luxonis OAK-D Pro autofocus, DM9098 enclosure">](previews/SEN-CAM-002.png) | [SEN-CAM-002](#sen-cam-002) | Luxonis OAK-D Pro autofocus, DM9098 enclosure | 1 | Source equivalent | — |
 | [<img src="previews/SEN-LIM-001.png" width="64" alt="Enlarge CAD view of Lever home switch, 20 × 9.8 × 6 mm">](previews/SEN-LIM-001.png) | [SEN-LIM-001](#sen-lim-001) | Lever home switch, 20 × 9.8 × 6 mm | 2 | Existing stock | — |
 | — | [SEN-TGT-001](#sen-tgt-001) | Platter-mounted CALTag reference sheet | 1 | Print on paper | — |
-| [<img src="previews/STR-BRK-001.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 cast angle">](previews/STR-BRK-001.png) | [STR-BRK-001](#str-brk-001) | ZeptoBit A1001 cast angle | 43 | Buy | ZeptoBit |
+| [<img src="previews/STR-BRK-001.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 cast angle">](previews/STR-BRK-001.png) | [STR-BRK-001](#str-brk-001) | ZeptoBit A1001 cast angle | 47 | Buy | ZeptoBit |
 | [<img src="previews/STR-BRK-002.png" width="64" alt="Enlarge CAD view of VA5002 concealed frame corner set">](previews/STR-BRK-002.png) | [STR-BRK-002](#str-brk-002) | VA5002 concealed frame corner set | 16 | Buy | ZeptoBit |
 | [<img src="previews/STR-BRK-003.png" width="64" alt="Enlarge CAD view of BRK-001 steel motor mount">](previews/STR-BRK-003.png) | [STR-BRK-003](#str-brk-003) | BRK-001 steel motor mount | 2 | Existing stock | — |
 | [<img src="previews/STR-BRK-004.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 filed support ledge">](previews/STR-BRK-004.png) | [STR-BRK-004](#str-brk-004) | ZeptoBit A1001 filed support ledge | 26 | Buy and modify | ZeptoBit |
@@ -87,7 +88,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/STR-EXT-002.png" width="64" alt="Enlarge CAD view of T4040-C frame rail, 420 mm">](previews/STR-EXT-002.png) | [STR-EXT-002](#str-ext-002) | T4040-C frame rail, 420 mm | 8 | Buy | ZeptoBit |
 | [<img src="previews/STR-EXT-003.png" width="64" alt="Enlarge CAD view of T2040-C lower H crossrail, physical stock 500 mm">](previews/STR-EXT-003.png) | [STR-EXT-003](#str-ext-003) | T2040-C lower H crossrail, physical stock 500 mm | 1 | Existing stock | — |
 | [<img src="previews/STR-EXT-004.png" width="64" alt="Enlarge CAD view of T2020-C moving radial rail, 420 mm finished">](previews/STR-EXT-004.png) | [STR-EXT-004](#str-ext-004) | T2020-C moving radial rail, 420 mm finished | 1 | Buy and cut | ZeptoBit |
-| [<img src="previews/STR-EXT-005.png" width="64" alt="Enlarge CAD view of T2020-C support rail, 420 mm">](previews/STR-EXT-005.png) | [STR-EXT-005](#str-ext-005) | T2020-C support rail, 420 mm | 3 | Buy | ZeptoBit |
+| [<img src="previews/STR-EXT-005.png" width="64" alt="Enlarge CAD view of T2020-C support rail, 420 mm">](previews/STR-EXT-005.png) | [STR-EXT-005](#str-ext-005) | T2020-C support rail, 420 mm | 4 | Buy | ZeptoBit |
 | [<img src="previews/STR-EXT-006.png" width="64" alt="Enlarge CAD view of T2040-C front panel crossrail, 420 mm">](previews/STR-EXT-006.png) | [STR-EXT-006](#str-ext-006) | T2040-C front panel crossrail, 420 mm | 1 | Buy | ZeptoBit |
 | [<img src="previews/STR-GRD-001.png" width="64" alt="Enlarge CAD view of Removable platter splash skirt">](previews/STR-GRD-001.png) | [STR-GRD-001](#str-grd-001) | Removable platter splash skirt | 1 | Print | — |
 | [<img src="previews/STR-MNT-001.png" width="64" alt="Enlarge CAD view of HR5-T13 H upper guide and switch mount">](previews/STR-MNT-001.png) | [STR-MNT-001](#str-mnt-001) | HR5-T13 H upper guide and switch mount | 1 | Print | — |
@@ -107,6 +108,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/STR-MNT-016.png" width="64" alt="Enlarge CAD view of UD-M removable Raspberry Pi carrier">](previews/STR-MNT-016.png) | [STR-MNT-016](#str-mnt-016) | UD-M removable Raspberry Pi carrier | 1 | Print | — |
 | [<img src="previews/STR-MNT-017.png" width="64" alt="Enlarge CAD view of CAM-M01 OAK-D Pro corner mount">](previews/STR-MNT-017.png) | [STR-MNT-017](#str-mnt-017) | CAM-M01 OAK-D Pro corner mount | 1 | Print | — |
 | [<img src="previews/STR-MNT-018.png" width="64" alt="Enlarge CAD view of R-P08 lower toothed belt cap">](previews/STR-MNT-018.png) | [STR-MNT-018](#str-mnt-018) | R-P08 lower toothed belt cap | 1 | Print | — |
+| [<img src="previews/STR-MNT-021.png" width="64" alt="Enlarge CAD view of CAM-M02 MakerBot camera rail adapter">](previews/STR-MNT-021.png) | [STR-MNT-021](#str-mnt-021) | CAM-M02 MakerBot camera rail adapter | 1 | Print | — |
 | [<img src="previews/STR-PAD-001.png" width="64" alt="Enlarge CAD view of Theta deck flat ledge pad">](previews/STR-PAD-001.png) | [STR-PAD-001](#str-pad-001) | Theta deck flat ledge pad | 6 | Print | — |
 | [<img src="previews/STR-PLT-001.png" width="64" alt="Enlarge CAD view of Radial tension end spreader, 20 × 20 × 2 mm aluminium">](previews/STR-PLT-001.png) | [STR-PLT-001](#str-plt-001) | Radial tension end spreader, 20 × 20 × 2 mm aluminium | 1 | Fabricate | — |
 | [<img src="previews/STR-PLT-002.png" width="64" alt="Enlarge CAD view of Theta base deck, 418 × 418 × 15 mm">](previews/STR-PLT-002.png) | [STR-PLT-002](#str-plt-002) | Theta base deck, 418 × 418 × 15 mm | 1 | Fabricate | — |
@@ -147,7 +149,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | — | [WIR-HAR-003](#wir-har-003) | Two-wire home-switch harnesses | 2 | Source equivalent | — |
 | — | [WIR-PWR-001](#wir-pwr-001) | Main AC cord for AC-14 inlet | 1 | Existing stock | — |
 | — | [WIR-PWR-002](#wir-pwr-002) | Three-core AC cord to Dell charger | 1 | Source equivalent | — |
-| — | [WIR-USB-001](#wir-usb-001) | OAK-D to Pi USB data cable | 1 | Source equivalent | — |
+| — | [WIR-USB-001](#wir-usb-001) | Pi to OAK splitter USB data cable | 1 | Source equivalent | — |
 | — | [WIR-USB-002](#wir-usb-002) | MKS controller to Pi USB data cable | 1 | Source equivalent | — |
 
 ## Options, spares and earlier models
@@ -166,7 +168,6 @@ These entries are outside the baseline build quantities. Some options have tagge
 | [<img src="previews/STR-MNT-014.png" width="64" alt="Enlarge CAD view of Theta Hall sensor bracket, design option">](previews/STR-MNT-014.png) | [STR-MNT-014](#str-mnt-014) | Theta Hall sensor bracket, design option | Assembly design option |
 | [<img src="previews/STR-MNT-019.png" width="64" alt="Enlarge CAD view of HR-S13 removable radial-axis saddle">](previews/STR-MNT-019.png) | [STR-MNT-019](#str-mnt-019) | HR-S13 removable radial-axis saddle | Legacy / alternate |
 | [<img src="previews/STR-MNT-020.png" width="64" alt="Enlarge CAD view of Blank DC equipment carrier">](previews/STR-MNT-020.png) | [STR-MNT-020](#str-mnt-020) | Blank DC equipment carrier | Candidate |
-| [<img src="previews/STR-MNT-021.png" width="64" alt="Enlarge CAD view of CAM-M02 MakerBot camera rail adapter">](previews/STR-MNT-021.png) | [STR-MNT-021](#str-mnt-021) | CAM-M02 MakerBot camera rail adapter | Bench-fit prototype |
 | [<img src="previews/STR-MNT-022.png" width="64" alt="Enlarge CAD view of UD-M PD converter provisional carrier">](previews/STR-MNT-022.png) | [STR-MNT-022](#str-mnt-022) | UD-M PD converter provisional carrier | Historical / alternate |
 | [<img src="previews/STR-MNT-023.png" width="64" alt="Enlarge CAD view of UD DC distribution seat">](previews/STR-MNT-023.png) | [STR-MNT-023](#str-mnt-023) | UD DC distribution seat | Historical / alternate |
 | [<img src="previews/STR-MNT-024.png" width="64" alt="Enlarge CAD view of UD-M2F front PSU end bracket">](previews/STR-MNT-024.png) | [STR-MNT-024](#str-mnt-024) | UD-M2F front PSU end bracket | Historical / alternate |
@@ -184,7 +185,7 @@ These entries are outside the baseline build quantities. Some options have tagge
 
 ## Model details
 
-[ACT-STP](#act-stp) · [ELE-CMP](#ele-cmp) · [ELE-CTL](#ele-ctl) · [ELE-DRV](#ele-drv) · [ELE-JMP](#ele-jmp) · [ELE-LGT](#ele-lgt) · [ELE-RFD](#ele-rfd) · [ELE-SWI](#ele-swi) · [ELE-TRM](#ele-trm) · [FST-NUT](#fst-nut) · [FST-SCR](#fst-scr) · [FST-SPC](#fst-spc) · [FST-WSH](#fst-wsh) · [PWR-CNV](#pwr-cnv) · [PWR-INL](#pwr-inl) · [PWR-PSU](#pwr-psu) · [PWR-SUP](#pwr-sup) · [SEN-CAM](#sen-cam) · [SEN-HAL](#sen-hal) · [SEN-LIM](#sen-lim) · [SEN-MAG](#sen-mag) · [SEN-NFC](#sen-nfc) · [SEN-TGT](#sen-tgt) · [STR-BRK](#str-brk) · [STR-CAP](#str-cap) · [STR-EXT](#str-ext) · [STR-GRD](#str-grd) · [STR-MNT](#str-mnt) · [STR-PAD](#str-pad) · [STR-PLT](#str-plt) · [STR-PNL](#str-pnl) · [TLS-CUT](#tls-cut) · [TLS-HLD](#tls-hld) · [TRN-BLT](#trn-blt) · [TRN-BRG](#trn-brg) · [TRN-CAR](#trn-car) · [TRN-HOU](#trn-hou) · [TRN-HUB](#trn-hub) · [TRN-IDL](#trn-idl) · [TRN-NUT](#trn-nut) · [TRN-PLT](#trn-plt) · [TRN-PUL](#trn-pul) · [TRN-RET](#trn-ret) · [TRN-ROD](#trn-rod) · [TRN-SCR](#trn-scr) · [TRN-SPC](#trn-spc) · [TRN-SUP](#trn-sup) · [WIR-CHN](#wir-chn) · [WIR-HAR](#wir-har) · [WIR-PWR](#wir-pwr) · [WIR-USB](#wir-usb)
+[ACT-STP](#act-stp) · [ELE-ADP](#ele-adp) · [ELE-CMP](#ele-cmp) · [ELE-CTL](#ele-ctl) · [ELE-DRV](#ele-drv) · [ELE-JMP](#ele-jmp) · [ELE-LGT](#ele-lgt) · [ELE-RFD](#ele-rfd) · [ELE-SWI](#ele-swi) · [ELE-TRM](#ele-trm) · [FST-NUT](#fst-nut) · [FST-SCR](#fst-scr) · [FST-SPC](#fst-spc) · [FST-WSH](#fst-wsh) · [PWR-CNV](#pwr-cnv) · [PWR-INL](#pwr-inl) · [PWR-PSU](#pwr-psu) · [PWR-SUP](#pwr-sup) · [SEN-CAM](#sen-cam) · [SEN-HAL](#sen-hal) · [SEN-LIM](#sen-lim) · [SEN-MAG](#sen-mag) · [SEN-NFC](#sen-nfc) · [SEN-TGT](#sen-tgt) · [STR-BRK](#str-brk) · [STR-CAP](#str-cap) · [STR-EXT](#str-ext) · [STR-GRD](#str-grd) · [STR-MNT](#str-mnt) · [STR-PAD](#str-pad) · [STR-PLT](#str-plt) · [STR-PNL](#str-pnl) · [TLS-CUT](#tls-cut) · [TLS-HLD](#tls-hld) · [TRN-BLT](#trn-blt) · [TRN-BRG](#trn-brg) · [TRN-CAR](#trn-car) · [TRN-HOU](#trn-hou) · [TRN-HUB](#trn-hub) · [TRN-IDL](#trn-idl) · [TRN-NUT](#trn-nut) · [TRN-PLT](#trn-plt) · [TRN-PUL](#trn-pul) · [TRN-RET](#trn-ret) · [TRN-ROD](#trn-rod) · [TRN-SCR](#trn-scr) · [TRN-SPC](#trn-spc) · [TRN-SUP](#trn-sup) · [WIR-CHN](#wir-chn) · [WIR-HAR](#wir-har) · [WIR-PWR](#wir-pwr) · [WIR-USB](#wir-usb)
 
 ### ACT-STP
 
@@ -207,6 +208,28 @@ FLSUN 42SHDC4047Z-23B on H, R and theta. Factory pin numbering and polarity, ful
 **Archived CAD file** · `hardware/cad/models/ACT-STP-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
+
+[hardware/wiring/wiring.json](../wiring/wiring.json)
+
+### ELE-ADP
+
+#### ELE-ADP-001
+
+**OAK USB-C power and data splitter** · Electronics · Physical build
+
+The supplied Y adapter combines the USB data link and auxiliary power at the OAK-D Pro USB-C socket.
+
+**Quantity per build** · 1 (Installed configuration)
+
+**How to obtain** · Supplied with camera
+
+**Used in** · <a name="ele-adp-001-001"></a>[ELE-ADP-001-001](../wiring/connections.md#ele-adp-001-001)
+
+**Wiring diagram** · [ELE-ADP-001-001](../wiring/diagram.svg#locate-device-ELE-ADP-001-001)
+
+Manufacturer STEP reference for the DM6010 series.
+
+**Supplier or donor** · [Luxonis](https://shop.luxonis.com/products/oak-y-adapter)
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 
@@ -1621,19 +1644,27 @@ Library source with the measured bottom openings and edge gaps. Thread and inser
 
 #### PWR-SUP-001
 
-**Dell 65 W USB-C GaN AC adapter (9430J)** · Electronics · Physical build
+**Dell 65 W USB-C GaN AC adapter (9430J)** · Electronics · Assembly model
+
+<img src="previews/PWR-SUP-001.png" width="240" alt="CAD view of Dell 65 W USB-C GaN AC adapter (9430J)">
 
 Dell USB-C GaN adapter, 65 W maximum. IEC 60320 C6 AC inlet and USB-C output supporting 5, 9, 15 and 20 V. The installed adapter supplies the Raspberry Pi 5 at 5 V.
 
-**Quantity per build** · 1 (Installed configuration)
+**Quantity per build** · 1 (CAD placements)
 
 **How to obtain** · Buy
 
-**Used in** · <a name="pwr-sup-001-001"></a>[PWR-SUP-001-001](../wiring/connections.md#pwr-sup-001-001)
+**Used in** · <a name="pwr-sup-001-001"></a>[PWR-SUP-001-001](../cad/placement-index.md#pwr-sup-001-001)
 
 **Wiring diagram** · [PWR-SUP-001-001](../wiring/diagram.svg#locate-device-PWR-SUP-001-001)
 
-Standalone geometry unavailable.
+**Archived CAD file** · `hardware/cad/models/PWR-SUP-001.step` · [CAD access](../cad/README.md)
+
+Editable 130 × 50 × 30 mm approximate housing envelope from the installed adapter photographs. CAD places its label down under the deck rail STR-EXT-002-003. Case dimensions, tie position and longitudinal offset are approximate.
+
+**Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
+
+Editable photo-proportioned envelope. External casing and rail location approximate. · `models/library/PWR-SUP-001-library.f3d`
 
 **Supplier or donor** · [Dell](https://www.dell.com/no-no/shop/clientpower/apd/dell-65-w-usb-c-gan-str%C3%B8madapter/ad226c_65w_euro/-)
 
@@ -1643,23 +1674,23 @@ Standalone geometry unavailable.
 
 #### SEN-CAM-001
 
-**MakerBot Replicator Z18 donor camera, DMM-1118 V1.0** · Electronics · Physical build
+**MakerBot Replicator Z18 donor camera, DMM-1118 V1.0** · Electronics · Assembly model
 
 <img src="previews/SEN-CAM-001.png" width="240" alt="CAD view of MakerBot Replicator Z18 donor camera, DMM-1118 V1.0">
 
-DMM-1118 V1.0 PCB 25×25×1 mm, Ø2 mounting holes, approximate 21 mm square pitch. Bench-fit on CAM-M02; functions through custom USB harness. Installed fasteners/pose unknown.
+DMM-1118 V1.0 PCB 25 × 25 × 1 mm, Ø2 mounting holes, approximate 21 mm square pitch. The custom USB harness serves the downward-facing camera centred under the overhead rail.
 
-**Quantity per build** · 1 (Installed configuration)
+**Quantity per build** · 1 (CAD placements)
 
 **How to obtain** · Salvage
 
-**Used in** · <a name="sen-cam-001-001"></a>[SEN-CAM-001-001](../wiring/connections.md#sen-cam-001-001)
+**Used in** · <a name="sen-cam-001-001"></a>[SEN-CAM-001-001](../cad/placement-index.md#sen-cam-001-001)
 
 **Wiring diagram** · [SEN-CAM-001-001](../wiring/diagram.svg#locate-device-SEN-CAM-001-001)
 
 **Archived CAD file** · `hardware/cad/models/SEN-CAM-001.step` · [CAD access](../cad/README.md)
 
-Off-assembly reference. V1 measured PCB/lens envelope; donor camera used on the machine and absent from the assembly snapshot.
+Measured camera PCB and lens envelope placed in the upper rail assembly.
 
 **Supplier or donor** · MakerBot Replicator Z18 donor
 
@@ -1809,13 +1840,13 @@ Standalone geometry unavailable.
 
 <img src="previews/STR-BRK-001.png" width="240" alt="CAD view of ZeptoBit A1001 cast angle">
 
-20-series external angle for a 6 mm slot. The frame includes six extra top braces. Four PSU angles use the same A1001 design.
+20-series external angle for a 6 mm slot. Six top frame braces and four PSU angles use this design. Four overhead camera rail angles use representative A1001 geometry. The fitted camera angle casting and hardware remain to be identified.
 
-**Quantity per build** · 43 (CAD placements)
+**Quantity per build** · 47 (CAD placements)
 
 **How to obtain** · Buy
 
-**Used in** · <a name="str-brk-001-001"></a>[STR-BRK-001-001](../cad/placement-index.md#str-brk-001-001) · <a name="str-brk-001-002"></a>[STR-BRK-001-002](../cad/placement-index.md#str-brk-001-002) · <a name="str-brk-001-003"></a>[STR-BRK-001-003](../cad/placement-index.md#str-brk-001-003) · <a name="str-brk-001-004"></a>[STR-BRK-001-004](../cad/placement-index.md#str-brk-001-004) · <a name="str-brk-001-005"></a>[STR-BRK-001-005](../cad/placement-index.md#str-brk-001-005) · <a name="str-brk-001-006"></a>[STR-BRK-001-006](../cad/placement-index.md#str-brk-001-006) · <a name="str-brk-001-007"></a>[STR-BRK-001-007](../cad/placement-index.md#str-brk-001-007) · <a name="str-brk-001-008"></a>[STR-BRK-001-008](../cad/placement-index.md#str-brk-001-008) · <a name="str-brk-001-009"></a>[STR-BRK-001-009](../cad/placement-index.md#str-brk-001-009) · <a name="str-brk-001-010"></a>[STR-BRK-001-010](../cad/placement-index.md#str-brk-001-010) · <a name="str-brk-001-011"></a>[STR-BRK-001-011](../cad/placement-index.md#str-brk-001-011) · <a name="str-brk-001-012"></a>[STR-BRK-001-012](../cad/placement-index.md#str-brk-001-012) · <a name="str-brk-001-013"></a>[STR-BRK-001-013](../cad/placement-index.md#str-brk-001-013) · <a name="str-brk-001-014"></a>[STR-BRK-001-014](../cad/placement-index.md#str-brk-001-014) · <a name="str-brk-001-015"></a>[STR-BRK-001-015](../cad/placement-index.md#str-brk-001-015) · <a name="str-brk-001-016"></a>[STR-BRK-001-016](../cad/placement-index.md#str-brk-001-016) · <a name="str-brk-001-017"></a>[STR-BRK-001-017](../cad/placement-index.md#str-brk-001-017) · <a name="str-brk-001-018"></a>[STR-BRK-001-018](../cad/placement-index.md#str-brk-001-018) · <a name="str-brk-001-019"></a>[STR-BRK-001-019](../cad/placement-index.md#str-brk-001-019) · <a name="str-brk-001-020"></a>[STR-BRK-001-020](../cad/placement-index.md#str-brk-001-020) · <a name="str-brk-001-021"></a>[STR-BRK-001-021](../cad/placement-index.md#str-brk-001-021) · <a name="str-brk-001-022"></a>[STR-BRK-001-022](../cad/placement-index.md#str-brk-001-022) · <a name="str-brk-001-023"></a>[STR-BRK-001-023](../cad/placement-index.md#str-brk-001-023) · <a name="str-brk-001-024"></a>[STR-BRK-001-024](../cad/placement-index.md#str-brk-001-024) · <a name="str-brk-001-025"></a>[STR-BRK-001-025](../cad/placement-index.md#str-brk-001-025) · <a name="str-brk-001-026"></a>[STR-BRK-001-026](../cad/placement-index.md#str-brk-001-026) · <a name="str-brk-001-027"></a>[STR-BRK-001-027](../cad/placement-index.md#str-brk-001-027) · <a name="str-brk-001-028"></a>[STR-BRK-001-028](../cad/placement-index.md#str-brk-001-028) · <a name="str-brk-001-029"></a>[STR-BRK-001-029](../cad/placement-index.md#str-brk-001-029) · <a name="str-brk-001-030"></a>[STR-BRK-001-030](../cad/placement-index.md#str-brk-001-030) · <a name="str-brk-001-031"></a>[STR-BRK-001-031](../cad/placement-index.md#str-brk-001-031) · <a name="str-brk-001-032"></a>[STR-BRK-001-032](../cad/placement-index.md#str-brk-001-032) · <a name="str-brk-001-033"></a>[STR-BRK-001-033](../cad/placement-index.md#str-brk-001-033) · <a name="str-brk-001-034"></a>[STR-BRK-001-034](../cad/placement-index.md#str-brk-001-034) · <a name="str-brk-001-035"></a>[STR-BRK-001-035](../cad/placement-index.md#str-brk-001-035) · <a name="str-brk-001-036"></a>[STR-BRK-001-036](../cad/placement-index.md#str-brk-001-036) · <a name="str-brk-001-037"></a>[STR-BRK-001-037](../cad/placement-index.md#str-brk-001-037) · <a name="str-brk-001-038"></a>[STR-BRK-001-038](../cad/placement-index.md#str-brk-001-038) · <a name="str-brk-001-039"></a>[STR-BRK-001-039](../cad/placement-index.md#str-brk-001-039) · <a name="str-brk-001-040"></a>[STR-BRK-001-040](../cad/placement-index.md#str-brk-001-040) · <a name="str-brk-001-041"></a>[STR-BRK-001-041](../cad/placement-index.md#str-brk-001-041) · <a name="str-brk-001-042"></a>[STR-BRK-001-042](../cad/placement-index.md#str-brk-001-042) · <a name="str-brk-001-043"></a>[STR-BRK-001-043](../cad/placement-index.md#str-brk-001-043)
+**Used in** · <a name="str-brk-001-001"></a>[STR-BRK-001-001](../cad/placement-index.md#str-brk-001-001) · <a name="str-brk-001-002"></a>[STR-BRK-001-002](../cad/placement-index.md#str-brk-001-002) · <a name="str-brk-001-003"></a>[STR-BRK-001-003](../cad/placement-index.md#str-brk-001-003) · <a name="str-brk-001-004"></a>[STR-BRK-001-004](../cad/placement-index.md#str-brk-001-004) · <a name="str-brk-001-005"></a>[STR-BRK-001-005](../cad/placement-index.md#str-brk-001-005) · <a name="str-brk-001-006"></a>[STR-BRK-001-006](../cad/placement-index.md#str-brk-001-006) · <a name="str-brk-001-007"></a>[STR-BRK-001-007](../cad/placement-index.md#str-brk-001-007) · <a name="str-brk-001-008"></a>[STR-BRK-001-008](../cad/placement-index.md#str-brk-001-008) · <a name="str-brk-001-009"></a>[STR-BRK-001-009](../cad/placement-index.md#str-brk-001-009) · <a name="str-brk-001-010"></a>[STR-BRK-001-010](../cad/placement-index.md#str-brk-001-010) · <a name="str-brk-001-011"></a>[STR-BRK-001-011](../cad/placement-index.md#str-brk-001-011) · <a name="str-brk-001-012"></a>[STR-BRK-001-012](../cad/placement-index.md#str-brk-001-012) · <a name="str-brk-001-013"></a>[STR-BRK-001-013](../cad/placement-index.md#str-brk-001-013) · <a name="str-brk-001-014"></a>[STR-BRK-001-014](../cad/placement-index.md#str-brk-001-014) · <a name="str-brk-001-015"></a>[STR-BRK-001-015](../cad/placement-index.md#str-brk-001-015) · <a name="str-brk-001-016"></a>[STR-BRK-001-016](../cad/placement-index.md#str-brk-001-016) · <a name="str-brk-001-017"></a>[STR-BRK-001-017](../cad/placement-index.md#str-brk-001-017) · <a name="str-brk-001-018"></a>[STR-BRK-001-018](../cad/placement-index.md#str-brk-001-018) · <a name="str-brk-001-019"></a>[STR-BRK-001-019](../cad/placement-index.md#str-brk-001-019) · <a name="str-brk-001-020"></a>[STR-BRK-001-020](../cad/placement-index.md#str-brk-001-020) · <a name="str-brk-001-021"></a>[STR-BRK-001-021](../cad/placement-index.md#str-brk-001-021) · <a name="str-brk-001-022"></a>[STR-BRK-001-022](../cad/placement-index.md#str-brk-001-022) · <a name="str-brk-001-023"></a>[STR-BRK-001-023](../cad/placement-index.md#str-brk-001-023) · <a name="str-brk-001-024"></a>[STR-BRK-001-024](../cad/placement-index.md#str-brk-001-024) · <a name="str-brk-001-025"></a>[STR-BRK-001-025](../cad/placement-index.md#str-brk-001-025) · <a name="str-brk-001-026"></a>[STR-BRK-001-026](../cad/placement-index.md#str-brk-001-026) · <a name="str-brk-001-027"></a>[STR-BRK-001-027](../cad/placement-index.md#str-brk-001-027) · <a name="str-brk-001-028"></a>[STR-BRK-001-028](../cad/placement-index.md#str-brk-001-028) · <a name="str-brk-001-029"></a>[STR-BRK-001-029](../cad/placement-index.md#str-brk-001-029) · <a name="str-brk-001-030"></a>[STR-BRK-001-030](../cad/placement-index.md#str-brk-001-030) · <a name="str-brk-001-031"></a>[STR-BRK-001-031](../cad/placement-index.md#str-brk-001-031) · <a name="str-brk-001-032"></a>[STR-BRK-001-032](../cad/placement-index.md#str-brk-001-032) · <a name="str-brk-001-033"></a>[STR-BRK-001-033](../cad/placement-index.md#str-brk-001-033) · <a name="str-brk-001-034"></a>[STR-BRK-001-034](../cad/placement-index.md#str-brk-001-034) · <a name="str-brk-001-035"></a>[STR-BRK-001-035](../cad/placement-index.md#str-brk-001-035) · <a name="str-brk-001-036"></a>[STR-BRK-001-036](../cad/placement-index.md#str-brk-001-036) · <a name="str-brk-001-037"></a>[STR-BRK-001-037](../cad/placement-index.md#str-brk-001-037) · <a name="str-brk-001-038"></a>[STR-BRK-001-038](../cad/placement-index.md#str-brk-001-038) · <a name="str-brk-001-039"></a>[STR-BRK-001-039](../cad/placement-index.md#str-brk-001-039) · <a name="str-brk-001-040"></a>[STR-BRK-001-040](../cad/placement-index.md#str-brk-001-040) · <a name="str-brk-001-041"></a>[STR-BRK-001-041](../cad/placement-index.md#str-brk-001-041) · <a name="str-brk-001-042"></a>[STR-BRK-001-042](../cad/placement-index.md#str-brk-001-042) · <a name="str-brk-001-043"></a>[STR-BRK-001-043](../cad/placement-index.md#str-brk-001-043) · <a name="str-brk-001-044"></a>[STR-BRK-001-044](../cad/placement-index.md#str-brk-001-044) · <a name="str-brk-001-045"></a>[STR-BRK-001-045](../cad/placement-index.md#str-brk-001-045) · <a name="str-brk-001-046"></a>[STR-BRK-001-046](../cad/placement-index.md#str-brk-001-046) · <a name="str-brk-001-047"></a>[STR-BRK-001-047](../cad/placement-index.md#str-brk-001-047)
 
 **Builder files** · [STEP](downloads/structure/STR-BRK-001.step)
 
@@ -2060,17 +2091,17 @@ Isolated geometry from the Fusion assembly.
 
 #### STR-EXT-005
 
-**T2020-C support rail, 420 mm** · Theta · Assembly model
+**T2020-C support rail, 420 mm** · Electronics / Theta · Assembly model
 
 <img src="previews/STR-EXT-005.png" width="240" alt="CAD view of T2020-C support rail, 420 mm">
 
-20 × 20 mm profile with 420 mm finished length. Three supports under the platter drive. End machining determines interchangeability with the radial rail.
+20 × 20 mm profile, 420 mm modelled length. Three supports sit under the platter drive. A fourth spans the top side rails for the MakerBot camera. End machining determines interchangeability.
 
-**Quantity per build** · 3 (CAD placements)
+**Quantity per build** · 4 (CAD placements)
 
 **How to obtain** · Buy
 
-**Used in** · <a name="str-ext-005-001"></a>[STR-EXT-005-001](../cad/placement-index.md#str-ext-005-001) · <a name="str-ext-005-002"></a>[STR-EXT-005-002](../cad/placement-index.md#str-ext-005-002) · <a name="str-ext-005-003"></a>[STR-EXT-005-003](../cad/placement-index.md#str-ext-005-003)
+**Used in** · <a name="str-ext-005-001"></a>[STR-EXT-005-001](../cad/placement-index.md#str-ext-005-001) · <a name="str-ext-005-002"></a>[STR-EXT-005-002](../cad/placement-index.md#str-ext-005-002) · <a name="str-ext-005-003"></a>[STR-EXT-005-003](../cad/placement-index.md#str-ext-005-003) · <a name="str-ext-005-004"></a>[STR-EXT-005-004](../cad/placement-index.md#str-ext-005-004)
 
 **Wiring diagram** · [STR-EXT-005-001](../wiring/diagram.svg#locate-device-STR-EXT-005-001)
 
@@ -2082,7 +2113,7 @@ Isolated geometry from the Fusion assembly.
 
 **Materials and fixing sets**
 
-- 420 mm theta motor-support rails (`T2020-C-420`). 20 × 20 mm, 420 mm finished length.
+- 420 mm platter support and overhead camera rails (`T2020-C-420`). 20 × 20 mm, 420 mm finished length.
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2248,7 +2279,7 @@ Isolated geometry from the Fusion assembly.
 
 <img src="previews/STR-MNT-005.png" width="240" alt="CAD view of HR5-A near bridge cheek with long-bolt cap">
 
-Near cheek and radial gantry seat. H v23 specifies the continuous solid cap. A ribbed variant was previously fitted. The current revision and long-bolt arrangement are unknown.
+Near cheek and radial gantry seat. The installed through-bolt design passes two long bolts through the R gantry. H v23 includes the solid cap and both long bolts at FST-SCR-007-001 and FST-SCR-007-002. Printed cap details and fitted bolt lengths remain unmeasured.
 
 **Quantity per build** · 1 (CAD placements)
 
@@ -2510,7 +2541,7 @@ Isolated geometry from the Fusion assembly.
 
 <img src="previews/STR-MNT-017.png" width="240" alt="CAD view of CAM-M01 OAK-D Pro corner mount">
 
-Reported fitted; fastener stack/pose unmeasured.
+Installed OAK-D Pro corner mount with a hand-drilled opening for the powered USB-C splitter. The stock v3 CAD and print files precede drilling. The separate splitter-clearance candidate has a wider modelled opening awaiting a physical fit check.
 
 **Quantity per build** · 1 (CAD placements)
 
@@ -2520,7 +2551,7 @@ Reported fitted; fastener stack/pose unmeasured.
 
 **Builder files** · [STEP](downloads/print/STR-MNT-017.step) · [STL](downloads/print/STR-MNT-017.stl)
 
-Isolated geometry from the Fusion assembly.
+Stock v3 mount. The [splitter-fit candidate](../cad/candidates/README.md) is a separate design.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
@@ -2588,21 +2619,25 @@ Off-assembly reference. Historical D28 provisional carrier. Use and fit are unco
 
 #### STR-MNT-021
 
-**CAM-M02 MakerBot camera rail adapter** · Electronics · Bench-fit prototype
+**CAM-M02 MakerBot camera rail adapter** · Electronics · Assembly model
 
 <img src="previews/STR-MNT-021.png" width="240" alt="CAD view of CAM-M02 MakerBot camera rail adapter">
 
-CAM-M02 MakerBot camera rail adapter. V1 was bench-fitted. The v2 model has extended connector relief. The revision fitted to the machine is unknown.
+Underside adapter between the camera and overhead 20 × 20 mm rail. CAD uses v2 with extended connector relief. The fitted print revision and fastener stack remain unmeasured.
+
+**Quantity per build** · 1 (CAD placements)
 
 **How to obtain** · Print
 
-**Archived CAD file** · `hardware/cad/models/STR-MNT-021.step` · [CAD access](../cad/README.md)
+**Used in** · <a name="str-mnt-021-001"></a>[STR-MNT-021-001](../cad/placement-index.md#str-mnt-021-001)
 
-Off-assembly reference. V2 design with extended connector clearance. Physical evidence identifies v1 as the bench-fitted print.
+**Builder files** · [STEP](downloads/print/STR-MNT-021.step) · [STL](downloads/print/STR-MNT-021.stl)
+
+Editable CAM-M02 v2 geometry in the assembly. The original v1 bench-fit print is recorded separately.
 
 [Print record](print-files/README.md#model-str-mnt-021)
 
-[hardware/cad/off-assembly-models.csv](../cad/off-assembly-models.csv)
+[hardware/cad/placements.csv](../cad/placements.csv)
 
 #### STR-MNT-022
 
@@ -3777,9 +3812,9 @@ Standalone geometry unavailable.
 
 #### WIR-USB-001
 
-**OAK-D to Pi USB data cable** · Electronics · Physical build
+**Pi to OAK splitter USB data cable** · Electronics · Physical build
 
-USB SuperSpeed data link from Pi Type-A to OAK-D Pro Type-C. Cable SKU, length and routing are unknown.
+USB SuperSpeed data cable from the Pi Type-A socket to the OAK Y adapter data input. Cable SKU, length and routing are unknown.
 
 **Quantity per build** · 1 (Installed configuration)
 

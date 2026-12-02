@@ -21,6 +21,7 @@ Download the millimetre STL to slice a printed part, or open the STEP for solid 
 | UD-M removable MKS controller carrier | [STR-MNT-015](../catalog.md#str-mnt-015) | [STEP](print/STR-MNT-015.step) · [STL](print/STR-MNT-015.stl) |
 | UD-M removable Raspberry Pi carrier | [STR-MNT-016](../catalog.md#str-mnt-016) | [STEP](print/STR-MNT-016.step) · [STL](print/STR-MNT-016.stl) |
 | CAM-M01 OAK-D Pro corner mount | [STR-MNT-017](../catalog.md#str-mnt-017) | [STEP](print/STR-MNT-017.step) · [STL](print/STR-MNT-017.stl) |
+| CAM-M02 MakerBot camera rail adapter | [STR-MNT-021](../catalog.md#str-mnt-021) | [STEP](print/STR-MNT-021.step) · [STL](print/STR-MNT-021.stl) |
 | Theta deck flat ledge pad | [STR-PAD-001](../catalog.md#str-pad-001) | [STEP](print/STR-PAD-001.step) · [STL](print/STR-PAD-001.stl) |
 | UD-P1 power controls panel | [STR-PNL-001](../catalog.md#str-pnl-001) | [STEP](print/STR-PNL-001.step) · [STL](print/STR-PNL-001.stl) |
 | UD-P2 / UD-P3 interchangeable blank panel | [STR-PNL-002](../catalog.md#str-pnl-002) | [STEP](print/STR-PNL-002.step) · [STL](print/STR-PNL-002.stl) |

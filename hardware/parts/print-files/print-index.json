@@ -599,7 +599,7 @@
       "name": "CAM-M01 OAK-D Pro corner mount",
       "scope": "assembly",
       "part_geometry": "../../cad/models/STR-MNT-017.stl",
-      "revision_note": "Corner mount for the OAK-D, based on the v3 study.",
+      "revision_note": "Stock v3 geometry was printed and the fitted part subsequently drilled. See the [splitter-fit candidate](../../cad/candidates/README.md) for the proposed opening.",
       "assembly_mesh_check": {
         "source_placement": "STR-MNT-017-001",
         "source_solid_volume_mm3": 72205.49,
@@ -693,10 +693,17 @@
     },
     "STR-MNT-021": {
       "name": "CAM-M02 MakerBot camera rail adapter",
-      "scope": "off assembly",
-      "part_geometry": "../../cad/models/STR-MNT-021.step",
-      "revision_note": "V2 MakerBot camera adapter with added connector clearance. The available v1 print has different geometry.",
-      "print_inputs": []
+      "scope": "assembly",
+      "part_geometry": "../../cad/models/STR-MNT-021.stl",
+      "revision_note": "V2 source-local adapter geometry with extended connector clearance, mounted upside down in the assembly. V1 was bench-fitted. The fitted revision is open.",
+      "print_inputs": [],
+      "assembly_mesh_check": {
+        "source_placement": "STR-MNT-021-001",
+        "source_solid_volume_mm3": 9045.6254,
+        "exported_stl_volume_mm3": 9043.6391,
+        "exported_stl_volume_difference_percent": 0.022,
+        "exported_stl_watertight_and_consistently_wound": true
+      }
     },
     "STR-MNT-022": {
       "name": "UD-M PD converter provisional carrier",

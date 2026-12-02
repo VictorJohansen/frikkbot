@@ -26,4 +26,6 @@ In v39 the three FLSUN 42SHDC4047Z-23B motors share model `ACT-STP-001`. Use the
 
 Model numbers `ACT-STP-002` and `ACT-STP-003` are retired. When migrating another tag, identify each original occurrence in its owning module, compare the body membership and retain any lookup needed by existing clients. The [body map](body-map.csv) records the native occurrence paths.
 
-The saved and reopened v39 assembly contains 525 part placements, 63 reference sets and the two motor aliases. The [verification record](audit.json) identifies the six linked source versions and the membership checksums.
+The earlier v39 assembly contained 525 part placements, 63 reference sets and the two motor aliases. The [verification record](audit.json) identifies the six linked source versions and the membership checksums.
+
+In v41 the saved and reopened assembly has 533 placement sets, 63 reference sets and the same two motor aliases. The verification includes the overhead camera support and the under-deck Pi supply. [v41 assembly check](assembly-v41.json)

@@ -38,20 +38,17 @@
       "model": "ELE-LGT-001",
       "label": "Temporary work light"
     },
-    {
-      "id": "SEN-CAM-001-001",
-      "model": "SEN-CAM-001",
-      "label": "MakerBot Z18 camera"
-    },
-    {
-      "id": "PWR-SUP-001-001",
-      "model": "PWR-SUP-001",
-      "label": "Dell 9430J · 65 W USB-C GaN"
-    },
+    "SEN-CAM-001-001",
+    "PWR-SUP-001-001",
     {
       "id": "ELE-TRM-001-001",
       "model": "ELE-TRM-001",
       "label": "Protective-earth termination rack"
+    },
+    {
+      "id": "ELE-ADP-001-001",
+      "model": "ELE-ADP-001",
+      "label": "OAK USB-C power and data splitter"
     }
   ],
   "cables": {
@@ -134,11 +131,11 @@
           "port": "USB1_P1"
         },
         {
-          "component": "SEN-CAM-002-001",
-          "port": "USB"
+          "component": "ELE-ADP-001-001",
+          "port": "DATA"
         }
       ],
-      "note": "usb1 port 1 (Linux 3-1) to the OAK-D Pro AF USB-C receptacle."
+      "note": "Pi usb1 port 1 (Linux 3-1) to the data input on the camera’s Y adapter."
     },
     "USB-serial": {
       "model": "WIR-USB-002",
@@ -202,6 +199,18 @@
           "port": "USB_C"
         }
       ]
+    },
+    "OAK-AUX-LEAD": {
+      "ends": [
+        {
+          "component": "OAK-AUX-FEED"
+        },
+        {
+          "component": "ELE-ADP-001-001",
+          "port": "AUX"
+        }
+      ],
+      "note": "An additional power lead supplies the splitter. Its source is unknown."
     }
   },
   "splices": {
@@ -828,6 +837,9 @@
           "label": "Light cord"
         }
       }
+    },
+    "OAK-AUX-FEED": {
+      "label": "OAK auxiliary power · source unidentified"
     }
   },
   "plug_ins": {
@@ -857,6 +869,13 @@
       "socket": {
         "component": "ELE-CTL-001-001",
         "port": "DRIVER_E0"
+      }
+    },
+    "ELE-ADP-001-001": {
+      "plug": "CAMERA",
+      "socket": {
+        "component": "SEN-CAM-002-001",
+        "port": "USB"
       }
     }
   }
