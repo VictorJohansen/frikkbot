@@ -47,13 +47,15 @@ interface-add *args:
 wiring-check:
     @python3 hardware/wiring/validate.py
 
-# Generate the diagram and connection tables using the pinned Wiring Atlas library.
+# Generate the wiring views and refresh their links in the parts catalog.
 wiring:
     @uv run --locked --project hardware/wiring python hardware/wiring/render.py
+    @python3 hardware/parts/render_catalog.py
 
-# Check the published diagram and tables against a fresh render.
+# Check the wiring views and their catalog links against a fresh render.
 wiring-render-check:
     @uv run --locked --project hardware/wiring python hardware/wiring/render.py --check
+    @python3 hardware/parts/render_catalog.py --check
 
 # Start a dated machine evidence entry with its affected tags.
 evidence-add *args:

@@ -258,7 +258,7 @@ class RenderTests(unittest.TestCase):
                     self.assertIn(term, row)
 
     def test_socket_shows_installed_module_and_preserves_module_wiring(self):
-        from render import atlas_circuit, connection_guide, render_svg, show_plug_ins
+        from render import atlas_circuit, connection_guide, link_tag_labels, render_svg, show_plug_ins
 
         interfaces, wiring = fixture()
         interfaces["models"][BOARD]["ports"]["DRIVER_X"] = {"label": "X driver socket"}
@@ -271,9 +271,18 @@ class RenderTests(unittest.TestCase):
         placements = {CONTROL: {"model_tag": BOARD}, RADIAL: {"model_tag": SWITCH}}
         circuit = atlas_circuit(wiring, interfaces, placements)
         drawing = show_plug_ins(circuit, wiring["plug_ins"])
-        svg = ElementTree.fromstring(render_svg(drawing))
+
+        def linked_svg(drawing):
+            return ElementTree.fromstring(link_tag_labels(render_svg(drawing), circuit.components, wiring["cables"]))
+
+        target = f"{{*}}a[@id='locate-device-{driver}']"
+        svg = linked_svg(drawing)
         socket = svg.find(".//*[@data-port-id='DRIVER_X']")
         self.assertIn(f"{driver} fitted", list(socket.itertext()))
+        self.assertEqual(svg.findall(".//" + target), [socket.find(target)])
+        module_link = socket.find(target)
+        self.assertEqual(module_link.get("data-part-model"), DRIVER)
+        self.assertEqual(module_link.get("data-part-use"), driver)
         self.assertNotIn(driver, drawing.components)
         self.assertEqual((drawing.cables, drawing.wires), (circuit.cables, circuit.wires))
         guide = connection_guide(circuit, wiring)
@@ -285,6 +294,9 @@ class RenderTests(unittest.TestCase):
         wired = show_plug_ins(atlas_circuit(wiring, interfaces, placements), wiring["plug_ins"])
         self.assertIn(driver, wired.components)
         self.assertIn("signal", wired.wires)
+        svg = linked_svg(wired)
+        driver_box = svg.find(f".//*[@data-component-id='{driver}']")
+        self.assertEqual(svg.findall(".//" + target), [driver_box.find(target)])
 
     def test_native_bundled_endpoint_and_loose_wire_anchors_share_a_port(self):
         from render import atlas_circuit, connection_guide, render_svg
@@ -364,6 +376,16 @@ class RenderTests(unittest.TestCase):
             guide_path = hardware / "wiring/connections.md"
             render(root)
             svg = ElementTree.parse(svg_path)
+            # Two sections of the same harness need distinct, addressable cable labels.
+            for key, fragment in (("board lead", "locate-cable-board%20lead"), ("pigtail", "locate-cable-pigtail")):
+                group = svg.find(f".//*[@data-cable-id='{key}']")
+                target = group.find(f"{{*}}a[@id='{fragment}']")
+                self.assertIsNotNone(target)
+                self.assertEqual(target.get("data-part-model"), LEAD)
+                self.assertEqual(target.get("data-part-use"), key)
+                self.assertTrue(target.find("{*}text").text.startswith(key))
+            all_ids = [node.get("id") for node in svg.findall(".//*[@id]")]
+            self.assertEqual(len(all_ids), len(set(all_ids)))
             for attr, values in [
                 ("component", (CONTROL, RADIAL, bench)), ("splice", ("S1",)),
                 ("wire", ("marked", "lead")), ("cable", ("harness", "board lead", "pigtail")),

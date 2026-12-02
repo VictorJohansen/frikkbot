@@ -127,10 +127,11 @@ def show_plug_ins(circuit, plug_ins):
 
 
 def link_tag_labels(svg, devices, cables):
-    """Link device tags to placements and cable labels to their registered part models."""
+    """Link catalog entries and their visible labels in both directions."""
     ET.register_namespace("", SVG)
     root = ET.fromstring(svg)
     root.set("role", "group")
+    targets = {}
     for group in root.iter(f"{{{SVG}}}g"):
         cable_id = group.get("data-cable-id")
         for index, label in enumerate(group):
@@ -140,11 +141,15 @@ def link_tag_labels(svg, devices, cables):
                 tag = cables[cable_id].get("model")
                 if not tag or label.get("class") != "wire-label":
                     continue
+                use = ("cable", cable_id)
+                model = tag
             else:
                 match = TAG_IN_LABEL.search(label.text or "")
                 if not match or match[0] not in devices:
                     continue
                 tag = match[0]
+                use = ("device", tag)
+                model = tag.rsplit("-", 1)[0]
             # Wrap just the positioned text so the route remains available for tracing.
             link = ET.Element(f"{{{SVG}}}a", {"href": f"{CATALOG_URL}#{tag.lower()}"})
             if cable_id is not None:
@@ -152,6 +157,16 @@ def link_tag_labels(svg, devices, cables):
             label.set("text-decoration", "underline")
             group[index] = link
             link.append(label)
+            # A plug-in may appear both at its host socket and in a separately wired box.
+            if use not in targets or (group.get("data-component-id") == tag and label.get("class") == "code"):
+                targets[use] = (link, model)
+    for (kind, name), (link, model) in targets.items():
+        link.set("id", f"locate-{kind}-{quote(name, safe='')}")
+        link.set("data-part-model", model)
+        link.set("data-part-use", name)
+    ET.SubElement(root, f"{{{SVG}}}style").text = (
+        "a:target>text{fill:#172832;stroke:#ffdf78;stroke-width:5;stroke-linejoin:round;paint-order:stroke}"
+    )
     return ET.tostring(root, encoding="unicode")
 
 
