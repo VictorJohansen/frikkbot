@@ -6,6 +6,7 @@ import json
 import os
 import re
 from collections import defaultdict
+from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -97,7 +98,16 @@ def local_link(label, path):
     return f"[{label}]({url}{'#' + quote(anchor) if anchor else ''})"
 
 
-def render_catalog(records, acquisitions, wiring_tags, downloads=None):
+def preview_cell(row, preview_names):
+    filename = f"{row['model_tag']}.png"
+    if filename not in preview_names:
+        return "—"
+    path = f"previews/{filename}"
+    alt = table_cell(escape(f"Enlarge CAD view of {row['part']}"))
+    return f'[<img src="{path}" width="64" alt="{alt}">]({path})'
+
+
+def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_names=()):
     downloads = downloads or {}
     references = defaultdict(list)
     for ref in read_rows(CAD / "standalone-references.csv"):
@@ -118,24 +128,25 @@ def render_catalog(records, acquisitions, wiring_tags, downloads=None):
         "[Options, spares and earlier models](#options-spares-and-earlier-models) · "
         "[Model details](#model-details)", "",
         "## Parts for one machine", "",
-        "| Model | Part | Quantity per build | How to obtain | Supplier or donor |",
-        "| --- | --- | ---: | --- | --- |",
+        "| Preview | Model | Part | Quantity per build | How to obtain | Supplier or donor |",
+        "| :---: | --- | --- | ---: | --- | --- |",
     ]
     ordered = sorted(records, key=lambda row: row["model_tag"])
     for row in ordered:
         if row["scope"] in BUILD_SCOPES:
             tag = row["model_tag"]
             source = row["purchase_source"] or "—"
-            lines.append(f"| [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | "
+            lines.append(f"| {preview_cell(row, preview_names)} | [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | "
                          f"{row['quantity'] or 'Unknown'} | {table_cell(row['how_to_obtain'])} | "
                          f"{table_cell(source)} |")
     lines += ["", "## Options, spares and earlier models", "",
               "These entries are outside the baseline build quantities. Some options have tagged positions in CAD.", "",
-              "| Model | Part | Scope |", "| --- | --- | --- |"]
+              "| Preview | Model | Part | Scope |", "| :---: | --- | --- | --- |"]
     for row in ordered:
         if row["scope"] not in BUILD_SCOPES:
             tag = row["model_tag"]
-            lines.append(f"| [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | {table_cell(row['scope'])} |")
+            lines.append(f"| {preview_cell(row, preview_names)} | [{tag}](#{tag.lower()}) | "
+                         f"{table_cell(row['part'])} | {table_cell(row['scope'])} |")
     lines += ["", "## Model details", "", " · ".join(f"[{code}](#{code.lower()})" for code in groups), ""]
     for family, rows in groups.items():
         lines += [f"### {family}", ""]
@@ -253,9 +264,11 @@ def refresh_catalog(check):
     if unknown:
         raise ValueError(f"acquiring.csv refers to unknown model tags: {sorted(unknown)}")
     downloads = builder_files()
+    preview_names = {p.name for p in (PARTS / "previews").glob("*.png") if p.is_file()}
     outputs = {
         parts_csv: refreshed_parts,
-        PARTS / "catalog.md": render_catalog(models, acquisitions, {p["placement_tag"] for p in wiring_placements}, downloads),
+        PARTS / "catalog.md": render_catalog(models, acquisitions, {p["placement_tag"] for p in wiring_placements},
+                                             downloads, preview_names),
         PARTS / "downloads/README.md": render_downloads(models, downloads),
         CAD / "placement-index.md": render_placements(placements),
     }

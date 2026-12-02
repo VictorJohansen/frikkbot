@@ -8,179 +8,179 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 
 ## Parts for one machine
 
-| Model | Part | Quantity per build | How to obtain | Supplier or donor |
-| --- | --- | ---: | --- | --- |
-| [ACT-STP-001](#act-stp-001) | FLSUN 42SHDC4047Z-23B stepper motor | 3 | Existing stock | — |
-| [ELE-CMP-001](#ele-cmp-001) | Raspberry Pi 5, 8 GB | 1 | Buy | RaspberryPi.dk |
-| [ELE-CTL-001](#ele-ctl-001) | Makerbase MKS Gen_L V1.0 motion controller | 1 | Existing stock | — |
-| [ELE-DRV-001](#ele-drv-001) | Socketed stepper-driver carriers | 4 | Existing stock | — |
-| [ELE-JMP-001](#ele-jmp-001) | Configuration jumper shunts | Unknown | Existing stock | — |
-| [ELE-LGT-001](#ele-lgt-001) | Temporary always-on work light | 1 | Source equivalent | — |
-| [ELE-RFD-001](#ele-rfd-001) | NTAG215 circular tag insert | 1 | Source equivalent | AliExpress |
-| [ELE-SWI-001](#ele-swi-001) | KCD4 mains rocker switch | 1 | Existing stock | — |
-| [ELE-TRM-001](#ele-trm-001) | Three-position protective-earth termination rack | 1 | Source equivalent | — |
-| [FST-NUT-001](#fst-nut-001) | M4 hex nut | 10 | Source equivalent | — |
-| [FST-NUT-002](#fst-nut-002) | M5 hex nut | 22 | Existing stock | — |
-| [FST-NUT-003](#fst-nut-003) | M5 T-slot nut | 43 | Source equivalent | ZeptoBit |
-| [FST-NUT-004](#fst-nut-004) | M3 hex nut | 6 | Existing stock | — |
-| [FST-NUT-005](#fst-nut-005) | M2 hex nut | 4 | Existing stock | — |
-| [FST-NUT-006](#fst-nut-006) | M4 jam nut | 1 | Source equivalent | — |
-| [FST-NUT-007](#fst-nut-007) | M4 T-slot nut | 2 | Source equivalent | ZeptoBit |
-| [FST-NUT-008](#fst-nut-008) | M2.5 ordinary hex nut | 4 | Existing stock | — |
-| [FST-SCR-001](#fst-scr-001) | M4 × 25 screw | 2 | Source equivalent | — |
-| [FST-SCR-002](#fst-scr-002) | M5 × 8 screw | 40 | Existing stock | — |
-| [FST-SCR-003](#fst-scr-003) | M5 × 50 screw | 3 | Source equivalent | — |
-| [FST-SCR-004](#fst-scr-004) | M4 × 8 screw | 2 | Source equivalent | — |
-| [FST-SCR-005](#fst-scr-005) | M3 × 8 screw | 8 | Existing stock | — |
-| [FST-SCR-006](#fst-scr-006) | M5 × 20 screw | 15 | Existing stock | — |
-| [FST-SCR-007](#fst-scr-007) | M5 × 70 screw | 2 | Existing stock | — |
-| [FST-SCR-008](#fst-scr-008) | M5 × 16 screw | 1 | Existing stock | — |
-| [FST-SCR-009](#fst-scr-009) | M4 × 35 screw | 4 | Source equivalent | — |
-| [FST-SCR-010](#fst-scr-010) | M5 × 55 screw | 1 | Source equivalent | — |
-| [FST-SCR-011](#fst-scr-011) | M5 × 35 screw | 3 | Existing stock | — |
-| [FST-SCR-012](#fst-scr-012) | M3 × 25 screw | 2 | Source equivalent | — |
-| [FST-SCR-013](#fst-scr-013) | M3 × 10 screw | 1 | Source equivalent | — |
-| [FST-SCR-014](#fst-scr-014) | M2 × 16 screw | 4 | Existing stock | — |
-| [FST-SCR-015](#fst-scr-015) | M4 × 12 screw | 1 | Source equivalent | — |
-| [FST-SCR-016](#fst-scr-016) | M5 × 45 low-head screw | 1 | Existing stock | — |
-| [FST-SCR-017](#fst-scr-017) | M5 × 30 screw | 1 | Source equivalent | — |
-| [FST-SCR-018](#fst-scr-018) | M5 × 10 screw | 1 | Existing stock | — |
-| [FST-SCR-019](#fst-scr-019) | M5 × 40 screw | 2 | Existing stock | — |
-| [FST-SCR-020](#fst-scr-020) | M3 × 40 screw | 3 | Source equivalent | — |
-| [FST-SCR-021](#fst-scr-021) | M4 × 10 screw | 6 | Existing stock | — |
-| [FST-SCR-022](#fst-scr-022) | Wood screw 4 × 16 mm | 6 | Existing stock | — |
-| [FST-SCR-024](#fst-scr-024) | M4 × 80 screw | 3 | Existing stock | — |
-| [FST-SCR-025](#fst-scr-025) | M5 × 25 screw | 6 | Source equivalent | — |
-| [FST-SCR-026](#fst-scr-026) | Theta skirt lip screw, dimensions unconfirmed | 3 | Source equivalent | — |
-| [FST-SCR-027](#fst-scr-027) | Wood screw 4 × 12 mm | 4 | Existing stock | — |
-| [FST-SCR-028](#fst-scr-028) | Controller carrier M3 × 12 mm board bolt | 4 | Existing stock | — |
-| [FST-SCR-029](#fst-scr-029) | Pi carrier M2.5 × 12 mm board bolt | 4 | Existing stock | — |
-| [FST-SPC-001](#fst-spc-001) | Steel top-block spacer stack, 5 mm | 3 | Source equivalent | — |
-| [FST-WSH-001](#fst-wsh-001) | M4 washer, nominal stack | 4 | Source equivalent | — |
-| [FST-WSH-002](#fst-wsh-002) | M5 washer, nominal stack | 2 | Source equivalent | — |
-| [FST-WSH-003](#fst-wsh-003) | M3 washer, nominal stack | 4 | Source equivalent | — |
-| [FST-WSH-004](#fst-wsh-004) | M4 washer, dimensions unconfirmed | 8 | Source equivalent | — |
-| [FST-WSH-005](#fst-wsh-005) | M3 washer, 0.5 mm thick | 4 | Existing stock | — |
-| [FST-WSH-006](#fst-wsh-006) | M5 washer, 1 mm thick | 24 | Existing stock | — |
-| [FST-WSH-007](#fst-wsh-007) | M5 washer, dimensions unconfirmed | 34 | Source equivalent | — |
-| [FST-WSH-008](#fst-wsh-008) | M3 washer, OD 7 / 0.5 mm (see CAD) | 4 | Source equivalent | — |
-| [FST-WSH-009](#fst-wsh-009) | M2 washer, dimensions unconfirmed | 4 | Source equivalent | — |
-| [FST-WSH-010](#fst-wsh-010) | M5 washer, 1.5 mm stack | 1 | Source equivalent | — |
-| [FST-WSH-011](#fst-wsh-011) | washer, OD 10 / 5.5 mm (see CAD) | 1 | Existing stock | — |
-| [FST-WSH-012](#fst-wsh-012) | M3 washer, dimensions unconfirmed | 3 | Source equivalent | — |
-| [FST-WSH-013](#fst-wsh-013) | M3 washer, 1 mm thick | 4 | Source equivalent | — |
-| [FST-WSH-014](#fst-wsh-014) | Ø4 washer, 1 mm thick | 6 | Source equivalent | — |
-| [PWR-INL-001](#pwr-inl-001) | AC-14 mains inlet | 1 | Existing stock | — |
-| [PWR-PSU-001](#pwr-psu-001) | JGY-360-12 12 V power supply | 1 | Existing stock | — |
-| [PWR-SUP-001](#pwr-sup-001) | Dell 65 W USB-C GaN AC adapter (9430J) | 1 | Buy | Dell |
-| [SEN-CAM-001](#sen-cam-001) | MakerBot Replicator Z18 donor camera, DMM-1118 V1.0 | 1 | Salvage | MakerBot Replicator Z18 donor |
-| [SEN-CAM-002](#sen-cam-002) | Luxonis OAK-D Pro autofocus, DM9098 enclosure | 1 | Source equivalent | — |
-| [SEN-LIM-001](#sen-lim-001) | Lever home switch, 20 × 9.8 × 6 mm | 2 | Existing stock | — |
-| [SEN-TGT-001](#sen-tgt-001) | Platter-mounted CALTag reference sheet | 1 | Print on paper | — |
-| [STR-BRK-001](#str-brk-001) | ZeptoBit A1001 cast angle | 43 | Buy | ZeptoBit |
-| [STR-BRK-002](#str-brk-002) | VA5002 concealed frame corner set | 16 | Buy | ZeptoBit |
-| [STR-BRK-003](#str-brk-003) | BRK-001 steel motor mount | 2 | Existing stock | — |
-| [STR-BRK-004](#str-brk-004) | ZeptoBit A1001 filed support ledge | 26 | Buy and modify | ZeptoBit |
-| [STR-CAP-001](#str-cap-001) | EC-P01 reinforced 40 × 40 end cap | 8 | Print | — |
-| [STR-CAP-002](#str-cap-002) | EC-P02 reinforced 20 × 40 end cap | 2 | Print | — |
-| [STR-EXT-001](#str-ext-001) | T4040-C vertical post, 750 mm | 4 | Buy | ZeptoBit |
-| [STR-EXT-002](#str-ext-002) | T4040-C frame rail, 420 mm | 8 | Buy | ZeptoBit |
-| [STR-EXT-003](#str-ext-003) | T2040-C lower H crossrail, physical stock 500 mm | 1 | Existing stock | — |
-| [STR-EXT-004](#str-ext-004) | T2020-C moving radial rail, 420 mm finished | 1 | Buy and cut | ZeptoBit |
-| [STR-EXT-005](#str-ext-005) | T2020-C support rail, 420 mm | 3 | Buy | ZeptoBit |
-| [STR-EXT-006](#str-ext-006) | T2040-C front panel crossrail, 420 mm | 1 | Buy | ZeptoBit |
-| [STR-GRD-001](#str-grd-001) | Removable platter splash skirt | 1 | Print | — |
-| [STR-MNT-001](#str-mnt-001) | HR5-T13 H upper guide and switch mount | 1 | Print | — |
-| [STR-MNT-002](#str-mnt-002) | HR5-C lower bridge cradle | 1 | Print | — |
-| [STR-MNT-003](#str-mnt-003) | HR5-D upper saddle and home cam | 1 | Print | — |
-| [STR-MNT-004](#str-mnt-004) | HR5-B far bridge cheek | 1 | Print | — |
-| [STR-MNT-005](#str-mnt-005) | HR5-A near bridge cheek with long-bolt cap | 1 | Print | — |
-| [STR-MNT-006](#str-mnt-006) | HR5 H fixed chain mount | 1 | Print | — |
-| [STR-MNT-007](#str-mnt-007) | R-P01 gantry base | 1 | Print | — |
-| [STR-MNT-008](#str-mnt-008) | R-P02 passive gantry side | 1 | Print | — |
-| [STR-MNT-009](#str-mnt-009) | R-P03 motor and idler gantry side | 1 | Print | — |
-| [STR-MNT-010](#str-mnt-010) | R-P04 stationary four-hole adapter | 1 | Print | — |
-| [STR-MNT-011](#str-mnt-011) | R-P06 upper belt anchor | 1 | Print | — |
-| [STR-MNT-012](#str-mnt-012) | R-P08 upper toothed belt cap | 1 | Print | — |
-| [STR-MNT-013](#str-mnt-013) | R-P10 radial home trigger | 1 | Print | — |
-| [STR-MNT-015](#str-mnt-015) | UD-M removable MKS controller carrier | 1 | Print | — |
-| [STR-MNT-016](#str-mnt-016) | UD-M removable Raspberry Pi carrier | 1 | Print | — |
-| [STR-MNT-017](#str-mnt-017) | CAM-M01 OAK-D Pro corner mount | 1 | Print | — |
-| [STR-MNT-018](#str-mnt-018) | R-P08 lower toothed belt cap | 1 | Print | — |
-| [STR-PAD-001](#str-pad-001) | Theta deck flat ledge pad | 6 | Print | — |
-| [STR-PLT-001](#str-plt-001) | Radial tension end spreader, 20 × 20 × 2 mm aluminium | 1 | Fabricate | — |
-| [STR-PLT-002](#str-plt-002) | Theta base deck, 418 × 418 × 15 mm | 1 | Fabricate | — |
-| [STR-PLT-003](#str-plt-003) | Theta pulley clamp plate, 40 × 4 mm aluminium | 1 | Fabricate | — |
-| [STR-PNL-001](#str-pnl-001) | UD-P1 power controls panel | 1 | Print | — |
-| [STR-PNL-002](#str-pnl-002) | UD-P2 / UD-P3 interchangeable blank panel | 2 | Print | — |
-| [TLS-CUT-001](#tls-cut-001) | Rounded ribbon cutter with retained handle section | 1 | Modify existing tool | — |
-| [TLS-HLD-001](#tls-hld-001) | CUT-R rounded cartridge holder r5 | 1 | Print | — |
-| [TLS-HLD-002](#tls-hld-002) | CUT-R rounded cartridge clamp cap r5 | 1 | Print | — |
-| [TLS-HLD-003](#tls-hld-003) | CUT-001 shared cartridge receiver | 1 | Print | — |
-| [TRN-BLT-001](#trn-blt-001) | Radial open GT2 belt, nominal 9 mm wide | 1 | Existing stock | — |
-| [TRN-BLT-002](#trn-blt-002) | H screw drive belt, nominal 9 mm wide | 1 | Existing stock | — |
-| [TRN-BLT-003](#trn-blt-003) | Theta platter timing belt | 1 | Existing stock | — |
-| [TRN-BRG-001](#trn-brg-001) | R gantry radial bearing, 5 × 16 × 5 mm | 10 | Existing stock | — |
-| [TRN-BRG-002](#trn-brg-002) | Theta main 6009 bearing, 45 × 75 × 16 mm | 1 | Existing stock | — |
-| [TRN-CAR-001](#trn-car-001) | CAR-001 guide carriage with bearings | 2 | Salvage | — |
-| [TRN-HOU-001](#trn-hou-001) | Theta main bearing housing | 1 | Print | — |
-| [TRN-HUB-001](#trn-hub-001) | Theta upper hub and platter flange | 1 | Print | — |
-| [TRN-HUB-002](#trn-hub-002) | Theta lower keyed hub and inner retainer | 1 | Print | — |
-| [TRN-IDL-001](#trn-idl-001) | R smooth belt idler | 2 | Source equivalent | ZeptoBit |
-| [TRN-NUT-001](#trn-nut-001) | NUT-001 lead screw flange nut | 2 | Salvage | — |
-| [TRN-PLT-001](#trn-plt-001) | Birch plywood clay platter | 1 | Fabricate | — |
-| [TRN-PUL-001](#trn-pul-001) | H motor pulley, design 20T / 5 mm bore | 1 | Existing stock | — |
-| [TRN-PUL-002](#trn-pul-002) | H screw pulley, design 20T / 6 mm bore | 1 | Existing stock | — |
-| [TRN-PUL-003](#trn-pul-003) | R motor pulley, 20T GT2 design | 1 | Source equivalent | ZeptoBit |
-| [TRN-PUL-004](#trn-pul-004) | Theta motor pulley, modeled 20T; fitted count unverified | 1 | Source equivalent | ZeptoBit (specified model) |
-| [TRN-PUL-005](#trn-pul-005) | Theta driven 160T GT2 platter pulley | 1 | Print | — |
-| [TRN-RET-001](#trn-ret-001) | Theta bearing outer race retainer | 1 | Print | — |
-| [TRN-ROD-001](#trn-rod-001) | ROD-001 steel guide, Ø12 × 542 mm | 2 | Salvage | MakerBot Replicator donor |
-| [TRN-SCR-001](#trn-scr-001) | LSC-001 trapezoidal lead screw, 580 mm | 1 | Salvage | — |
-| [TRN-SPC-001](#trn-spc-001) | H steel inner-race spacer | 1 | Fabricate | — |
-| [TRN-SPC-002](#trn-spc-002) | R idler rear metal spacer | 2 | Fabricate | — |
-| [TRN-SPC-003](#trn-spc-003) | R idler front metal spacer | 2 | Fabricate | — |
-| [TRN-SUP-001](#trn-sup-001) | SUP-001 screw end support with bearing inserts | 1 | Salvage | — |
-| [WIR-CHN-001](#wir-chn-001) | H cable carrier, fixed and moving ends included | 1 | Existing stock | ZeptoBit |
-| [WIR-HAR-001](#wir-har-001) | Fabricated USB-A to MakerBot camera harness | 1 | Fabricate | MakerBot Replicator Z18 donor |
-| [WIR-HAR-002](#wir-har-002) | Four-core stepper motor lead | 3 | Source equivalent | — |
-| [WIR-HAR-003](#wir-har-003) | Two-wire home-switch harnesses | 2 | Source equivalent | — |
-| [WIR-PWR-001](#wir-pwr-001) | Main AC cord for AC-14 inlet | 1 | Existing stock | — |
-| [WIR-PWR-002](#wir-pwr-002) | Three-core AC cord to Dell charger | 1 | Source equivalent | — |
-| [WIR-USB-001](#wir-usb-001) | OAK-D to Pi USB data cable | 1 | Source equivalent | — |
-| [WIR-USB-002](#wir-usb-002) | MKS controller to Pi USB data cable | 1 | Source equivalent | — |
+| Preview | Model | Part | Quantity per build | How to obtain | Supplier or donor |
+| :---: | --- | --- | ---: | --- | --- |
+| [<img src="previews/ACT-STP-001.png" width="64" alt="Enlarge CAD view of FLSUN 42SHDC4047Z-23B stepper motor">](previews/ACT-STP-001.png) | [ACT-STP-001](#act-stp-001) | FLSUN 42SHDC4047Z-23B stepper motor | 3 | Existing stock | — |
+| [<img src="previews/ELE-CMP-001.png" width="64" alt="Enlarge CAD view of Raspberry Pi 5, 8 GB">](previews/ELE-CMP-001.png) | [ELE-CMP-001](#ele-cmp-001) | Raspberry Pi 5, 8 GB | 1 | Buy | RaspberryPi.dk |
+| [<img src="previews/ELE-CTL-001.png" width="64" alt="Enlarge CAD view of Makerbase MKS Gen_L V1.0 motion controller">](previews/ELE-CTL-001.png) | [ELE-CTL-001](#ele-ctl-001) | Makerbase MKS Gen_L V1.0 motion controller | 1 | Existing stock | — |
+| — | [ELE-DRV-001](#ele-drv-001) | Socketed stepper-driver carriers | 4 | Existing stock | — |
+| — | [ELE-JMP-001](#ele-jmp-001) | Configuration jumper shunts | Unknown | Existing stock | — |
+| — | [ELE-LGT-001](#ele-lgt-001) | Temporary always-on work light | 1 | Source equivalent | — |
+| [<img src="previews/ELE-RFD-001.png" width="64" alt="Enlarge CAD view of NTAG215 circular tag insert">](previews/ELE-RFD-001.png) | [ELE-RFD-001](#ele-rfd-001) | NTAG215 circular tag insert | 1 | Source equivalent | AliExpress |
+| [<img src="previews/ELE-SWI-001.png" width="64" alt="Enlarge CAD view of KCD4 mains rocker switch">](previews/ELE-SWI-001.png) | [ELE-SWI-001](#ele-swi-001) | KCD4 mains rocker switch | 1 | Existing stock | — |
+| — | [ELE-TRM-001](#ele-trm-001) | Three-position protective-earth termination rack | 1 | Source equivalent | — |
+| [<img src="previews/FST-NUT-001.png" width="64" alt="Enlarge CAD view of M4 hex nut">](previews/FST-NUT-001.png) | [FST-NUT-001](#fst-nut-001) | M4 hex nut | 10 | Source equivalent | — |
+| [<img src="previews/FST-NUT-002.png" width="64" alt="Enlarge CAD view of M5 hex nut">](previews/FST-NUT-002.png) | [FST-NUT-002](#fst-nut-002) | M5 hex nut | 22 | Existing stock | — |
+| [<img src="previews/FST-NUT-003.png" width="64" alt="Enlarge CAD view of M5 T-slot nut">](previews/FST-NUT-003.png) | [FST-NUT-003](#fst-nut-003) | M5 T-slot nut | 43 | Source equivalent | ZeptoBit |
+| [<img src="previews/FST-NUT-004.png" width="64" alt="Enlarge CAD view of M3 hex nut">](previews/FST-NUT-004.png) | [FST-NUT-004](#fst-nut-004) | M3 hex nut | 6 | Existing stock | — |
+| [<img src="previews/FST-NUT-005.png" width="64" alt="Enlarge CAD view of M2 hex nut">](previews/FST-NUT-005.png) | [FST-NUT-005](#fst-nut-005) | M2 hex nut | 4 | Existing stock | — |
+| [<img src="previews/FST-NUT-006.png" width="64" alt="Enlarge CAD view of M4 jam nut">](previews/FST-NUT-006.png) | [FST-NUT-006](#fst-nut-006) | M4 jam nut | 1 | Source equivalent | — |
+| [<img src="previews/FST-NUT-007.png" width="64" alt="Enlarge CAD view of M4 T-slot nut">](previews/FST-NUT-007.png) | [FST-NUT-007](#fst-nut-007) | M4 T-slot nut | 2 | Source equivalent | ZeptoBit |
+| — | [FST-NUT-008](#fst-nut-008) | M2.5 ordinary hex nut | 4 | Existing stock | — |
+| [<img src="previews/FST-SCR-001.png" width="64" alt="Enlarge CAD view of M4 × 25 screw">](previews/FST-SCR-001.png) | [FST-SCR-001](#fst-scr-001) | M4 × 25 screw | 2 | Source equivalent | — |
+| [<img src="previews/FST-SCR-002.png" width="64" alt="Enlarge CAD view of M5 × 8 screw">](previews/FST-SCR-002.png) | [FST-SCR-002](#fst-scr-002) | M5 × 8 screw | 40 | Existing stock | — |
+| [<img src="previews/FST-SCR-003.png" width="64" alt="Enlarge CAD view of M5 × 50 screw">](previews/FST-SCR-003.png) | [FST-SCR-003](#fst-scr-003) | M5 × 50 screw | 3 | Source equivalent | — |
+| [<img src="previews/FST-SCR-004.png" width="64" alt="Enlarge CAD view of M4 × 8 screw">](previews/FST-SCR-004.png) | [FST-SCR-004](#fst-scr-004) | M4 × 8 screw | 2 | Source equivalent | — |
+| [<img src="previews/FST-SCR-005.png" width="64" alt="Enlarge CAD view of M3 × 8 screw">](previews/FST-SCR-005.png) | [FST-SCR-005](#fst-scr-005) | M3 × 8 screw | 8 | Existing stock | — |
+| [<img src="previews/FST-SCR-006.png" width="64" alt="Enlarge CAD view of M5 × 20 screw">](previews/FST-SCR-006.png) | [FST-SCR-006](#fst-scr-006) | M5 × 20 screw | 15 | Existing stock | — |
+| [<img src="previews/FST-SCR-007.png" width="64" alt="Enlarge CAD view of M5 × 70 screw">](previews/FST-SCR-007.png) | [FST-SCR-007](#fst-scr-007) | M5 × 70 screw | 2 | Existing stock | — |
+| [<img src="previews/FST-SCR-008.png" width="64" alt="Enlarge CAD view of M5 × 16 screw">](previews/FST-SCR-008.png) | [FST-SCR-008](#fst-scr-008) | M5 × 16 screw | 1 | Existing stock | — |
+| [<img src="previews/FST-SCR-009.png" width="64" alt="Enlarge CAD view of M4 × 35 screw">](previews/FST-SCR-009.png) | [FST-SCR-009](#fst-scr-009) | M4 × 35 screw | 4 | Source equivalent | — |
+| [<img src="previews/FST-SCR-010.png" width="64" alt="Enlarge CAD view of M5 × 55 screw">](previews/FST-SCR-010.png) | [FST-SCR-010](#fst-scr-010) | M5 × 55 screw | 1 | Source equivalent | — |
+| [<img src="previews/FST-SCR-011.png" width="64" alt="Enlarge CAD view of M5 × 35 screw">](previews/FST-SCR-011.png) | [FST-SCR-011](#fst-scr-011) | M5 × 35 screw | 3 | Existing stock | — |
+| [<img src="previews/FST-SCR-012.png" width="64" alt="Enlarge CAD view of M3 × 25 screw">](previews/FST-SCR-012.png) | [FST-SCR-012](#fst-scr-012) | M3 × 25 screw | 2 | Source equivalent | — |
+| [<img src="previews/FST-SCR-013.png" width="64" alt="Enlarge CAD view of M3 × 10 screw">](previews/FST-SCR-013.png) | [FST-SCR-013](#fst-scr-013) | M3 × 10 screw | 1 | Source equivalent | — |
+| [<img src="previews/FST-SCR-014.png" width="64" alt="Enlarge CAD view of M2 × 16 screw">](previews/FST-SCR-014.png) | [FST-SCR-014](#fst-scr-014) | M2 × 16 screw | 4 | Existing stock | — |
+| [<img src="previews/FST-SCR-015.png" width="64" alt="Enlarge CAD view of M4 × 12 screw">](previews/FST-SCR-015.png) | [FST-SCR-015](#fst-scr-015) | M4 × 12 screw | 1 | Source equivalent | — |
+| [<img src="previews/FST-SCR-016.png" width="64" alt="Enlarge CAD view of M5 × 45 low-head screw">](previews/FST-SCR-016.png) | [FST-SCR-016](#fst-scr-016) | M5 × 45 low-head screw | 1 | Existing stock | — |
+| [<img src="previews/FST-SCR-017.png" width="64" alt="Enlarge CAD view of M5 × 30 screw">](previews/FST-SCR-017.png) | [FST-SCR-017](#fst-scr-017) | M5 × 30 screw | 1 | Source equivalent | — |
+| [<img src="previews/FST-SCR-018.png" width="64" alt="Enlarge CAD view of M5 × 10 screw">](previews/FST-SCR-018.png) | [FST-SCR-018](#fst-scr-018) | M5 × 10 screw | 1 | Existing stock | — |
+| [<img src="previews/FST-SCR-019.png" width="64" alt="Enlarge CAD view of M5 × 40 screw">](previews/FST-SCR-019.png) | [FST-SCR-019](#fst-scr-019) | M5 × 40 screw | 2 | Existing stock | — |
+| [<img src="previews/FST-SCR-020.png" width="64" alt="Enlarge CAD view of M3 × 40 screw">](previews/FST-SCR-020.png) | [FST-SCR-020](#fst-scr-020) | M3 × 40 screw | 3 | Source equivalent | — |
+| [<img src="previews/FST-SCR-021.png" width="64" alt="Enlarge CAD view of M4 × 10 screw">](previews/FST-SCR-021.png) | [FST-SCR-021](#fst-scr-021) | M4 × 10 screw | 6 | Existing stock | — |
+| [<img src="previews/FST-SCR-022.png" width="64" alt="Enlarge CAD view of Wood screw 4 × 16 mm">](previews/FST-SCR-022.png) | [FST-SCR-022](#fst-scr-022) | Wood screw 4 × 16 mm | 6 | Existing stock | — |
+| [<img src="previews/FST-SCR-024.png" width="64" alt="Enlarge CAD view of M4 × 80 screw">](previews/FST-SCR-024.png) | [FST-SCR-024](#fst-scr-024) | M4 × 80 screw | 3 | Existing stock | — |
+| [<img src="previews/FST-SCR-025.png" width="64" alt="Enlarge CAD view of M5 × 25 screw">](previews/FST-SCR-025.png) | [FST-SCR-025](#fst-scr-025) | M5 × 25 screw | 6 | Source equivalent | — |
+| [<img src="previews/FST-SCR-026.png" width="64" alt="Enlarge CAD view of Theta skirt lip screw, dimensions unconfirmed">](previews/FST-SCR-026.png) | [FST-SCR-026](#fst-scr-026) | Theta skirt lip screw, dimensions unconfirmed | 3 | Source equivalent | — |
+| [<img src="previews/FST-SCR-027.png" width="64" alt="Enlarge CAD view of Wood screw 4 × 12 mm">](previews/FST-SCR-027.png) | [FST-SCR-027](#fst-scr-027) | Wood screw 4 × 12 mm | 4 | Existing stock | — |
+| — | [FST-SCR-028](#fst-scr-028) | Controller carrier M3 × 12 mm board bolt | 4 | Existing stock | — |
+| — | [FST-SCR-029](#fst-scr-029) | Pi carrier M2.5 × 12 mm board bolt | 4 | Existing stock | — |
+| [<img src="previews/FST-SPC-001.png" width="64" alt="Enlarge CAD view of Steel top-block spacer stack, 5 mm">](previews/FST-SPC-001.png) | [FST-SPC-001](#fst-spc-001) | Steel top-block spacer stack, 5 mm | 3 | Source equivalent | — |
+| [<img src="previews/FST-WSH-001.png" width="64" alt="Enlarge CAD view of M4 washer, nominal stack">](previews/FST-WSH-001.png) | [FST-WSH-001](#fst-wsh-001) | M4 washer, nominal stack | 4 | Source equivalent | — |
+| [<img src="previews/FST-WSH-002.png" width="64" alt="Enlarge CAD view of M5 washer, nominal stack">](previews/FST-WSH-002.png) | [FST-WSH-002](#fst-wsh-002) | M5 washer, nominal stack | 2 | Source equivalent | — |
+| [<img src="previews/FST-WSH-003.png" width="64" alt="Enlarge CAD view of M3 washer, nominal stack">](previews/FST-WSH-003.png) | [FST-WSH-003](#fst-wsh-003) | M3 washer, nominal stack | 4 | Source equivalent | — |
+| [<img src="previews/FST-WSH-004.png" width="64" alt="Enlarge CAD view of M4 washer, dimensions unconfirmed">](previews/FST-WSH-004.png) | [FST-WSH-004](#fst-wsh-004) | M4 washer, dimensions unconfirmed | 8 | Source equivalent | — |
+| [<img src="previews/FST-WSH-005.png" width="64" alt="Enlarge CAD view of M3 washer, 0.5 mm thick">](previews/FST-WSH-005.png) | [FST-WSH-005](#fst-wsh-005) | M3 washer, 0.5 mm thick | 4 | Existing stock | — |
+| [<img src="previews/FST-WSH-006.png" width="64" alt="Enlarge CAD view of M5 washer, 1 mm thick">](previews/FST-WSH-006.png) | [FST-WSH-006](#fst-wsh-006) | M5 washer, 1 mm thick | 24 | Existing stock | — |
+| [<img src="previews/FST-WSH-007.png" width="64" alt="Enlarge CAD view of M5 washer, dimensions unconfirmed">](previews/FST-WSH-007.png) | [FST-WSH-007](#fst-wsh-007) | M5 washer, dimensions unconfirmed | 34 | Source equivalent | — |
+| [<img src="previews/FST-WSH-008.png" width="64" alt="Enlarge CAD view of M3 washer, OD 7 / 0.5 mm (see CAD)">](previews/FST-WSH-008.png) | [FST-WSH-008](#fst-wsh-008) | M3 washer, OD 7 / 0.5 mm (see CAD) | 4 | Source equivalent | — |
+| [<img src="previews/FST-WSH-009.png" width="64" alt="Enlarge CAD view of M2 washer, dimensions unconfirmed">](previews/FST-WSH-009.png) | [FST-WSH-009](#fst-wsh-009) | M2 washer, dimensions unconfirmed | 4 | Source equivalent | — |
+| [<img src="previews/FST-WSH-010.png" width="64" alt="Enlarge CAD view of M5 washer, 1.5 mm stack">](previews/FST-WSH-010.png) | [FST-WSH-010](#fst-wsh-010) | M5 washer, 1.5 mm stack | 1 | Source equivalent | — |
+| [<img src="previews/FST-WSH-011.png" width="64" alt="Enlarge CAD view of washer, OD 10 / 5.5 mm (see CAD)">](previews/FST-WSH-011.png) | [FST-WSH-011](#fst-wsh-011) | washer, OD 10 / 5.5 mm (see CAD) | 1 | Existing stock | — |
+| [<img src="previews/FST-WSH-012.png" width="64" alt="Enlarge CAD view of M3 washer, dimensions unconfirmed">](previews/FST-WSH-012.png) | [FST-WSH-012](#fst-wsh-012) | M3 washer, dimensions unconfirmed | 3 | Source equivalent | — |
+| [<img src="previews/FST-WSH-013.png" width="64" alt="Enlarge CAD view of M3 washer, 1 mm thick">](previews/FST-WSH-013.png) | [FST-WSH-013](#fst-wsh-013) | M3 washer, 1 mm thick | 4 | Source equivalent | — |
+| [<img src="previews/FST-WSH-014.png" width="64" alt="Enlarge CAD view of Ø4 washer, 1 mm thick">](previews/FST-WSH-014.png) | [FST-WSH-014](#fst-wsh-014) | Ø4 washer, 1 mm thick | 6 | Source equivalent | — |
+| [<img src="previews/PWR-INL-001.png" width="64" alt="Enlarge CAD view of AC-14 mains inlet">](previews/PWR-INL-001.png) | [PWR-INL-001](#pwr-inl-001) | AC-14 mains inlet | 1 | Existing stock | — |
+| [<img src="previews/PWR-PSU-001.png" width="64" alt="Enlarge CAD view of JGY-360-12 12 V power supply">](previews/PWR-PSU-001.png) | [PWR-PSU-001](#pwr-psu-001) | JGY-360-12 12 V power supply | 1 | Existing stock | — |
+| — | [PWR-SUP-001](#pwr-sup-001) | Dell 65 W USB-C GaN AC adapter (9430J) | 1 | Buy | Dell |
+| [<img src="previews/SEN-CAM-001.png" width="64" alt="Enlarge CAD view of MakerBot Replicator Z18 donor camera, DMM-1118 V1.0">](previews/SEN-CAM-001.png) | [SEN-CAM-001](#sen-cam-001) | MakerBot Replicator Z18 donor camera, DMM-1118 V1.0 | 1 | Salvage | MakerBot Replicator Z18 donor |
+| [<img src="previews/SEN-CAM-002.png" width="64" alt="Enlarge CAD view of Luxonis OAK-D Pro autofocus, DM9098 enclosure">](previews/SEN-CAM-002.png) | [SEN-CAM-002](#sen-cam-002) | Luxonis OAK-D Pro autofocus, DM9098 enclosure | 1 | Source equivalent | — |
+| [<img src="previews/SEN-LIM-001.png" width="64" alt="Enlarge CAD view of Lever home switch, 20 × 9.8 × 6 mm">](previews/SEN-LIM-001.png) | [SEN-LIM-001](#sen-lim-001) | Lever home switch, 20 × 9.8 × 6 mm | 2 | Existing stock | — |
+| — | [SEN-TGT-001](#sen-tgt-001) | Platter-mounted CALTag reference sheet | 1 | Print on paper | — |
+| [<img src="previews/STR-BRK-001.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 cast angle">](previews/STR-BRK-001.png) | [STR-BRK-001](#str-brk-001) | ZeptoBit A1001 cast angle | 43 | Buy | ZeptoBit |
+| [<img src="previews/STR-BRK-002.png" width="64" alt="Enlarge CAD view of VA5002 concealed frame corner set">](previews/STR-BRK-002.png) | [STR-BRK-002](#str-brk-002) | VA5002 concealed frame corner set | 16 | Buy | ZeptoBit |
+| [<img src="previews/STR-BRK-003.png" width="64" alt="Enlarge CAD view of BRK-001 steel motor mount">](previews/STR-BRK-003.png) | [STR-BRK-003](#str-brk-003) | BRK-001 steel motor mount | 2 | Existing stock | — |
+| [<img src="previews/STR-BRK-004.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 filed support ledge">](previews/STR-BRK-004.png) | [STR-BRK-004](#str-brk-004) | ZeptoBit A1001 filed support ledge | 26 | Buy and modify | ZeptoBit |
+| [<img src="previews/STR-CAP-001.png" width="64" alt="Enlarge CAD view of EC-P01 reinforced 40 × 40 end cap">](previews/STR-CAP-001.png) | [STR-CAP-001](#str-cap-001) | EC-P01 reinforced 40 × 40 end cap | 8 | Print | — |
+| [<img src="previews/STR-CAP-002.png" width="64" alt="Enlarge CAD view of EC-P02 reinforced 20 × 40 end cap">](previews/STR-CAP-002.png) | [STR-CAP-002](#str-cap-002) | EC-P02 reinforced 20 × 40 end cap | 2 | Print | — |
+| [<img src="previews/STR-EXT-001.png" width="64" alt="Enlarge CAD view of T4040-C vertical post, 750 mm">](previews/STR-EXT-001.png) | [STR-EXT-001](#str-ext-001) | T4040-C vertical post, 750 mm | 4 | Buy | ZeptoBit |
+| [<img src="previews/STR-EXT-002.png" width="64" alt="Enlarge CAD view of T4040-C frame rail, 420 mm">](previews/STR-EXT-002.png) | [STR-EXT-002](#str-ext-002) | T4040-C frame rail, 420 mm | 8 | Buy | ZeptoBit |
+| [<img src="previews/STR-EXT-003.png" width="64" alt="Enlarge CAD view of T2040-C lower H crossrail, physical stock 500 mm">](previews/STR-EXT-003.png) | [STR-EXT-003](#str-ext-003) | T2040-C lower H crossrail, physical stock 500 mm | 1 | Existing stock | — |
+| [<img src="previews/STR-EXT-004.png" width="64" alt="Enlarge CAD view of T2020-C moving radial rail, 420 mm finished">](previews/STR-EXT-004.png) | [STR-EXT-004](#str-ext-004) | T2020-C moving radial rail, 420 mm finished | 1 | Buy and cut | ZeptoBit |
+| [<img src="previews/STR-EXT-005.png" width="64" alt="Enlarge CAD view of T2020-C support rail, 420 mm">](previews/STR-EXT-005.png) | [STR-EXT-005](#str-ext-005) | T2020-C support rail, 420 mm | 3 | Buy | ZeptoBit |
+| [<img src="previews/STR-EXT-006.png" width="64" alt="Enlarge CAD view of T2040-C front panel crossrail, 420 mm">](previews/STR-EXT-006.png) | [STR-EXT-006](#str-ext-006) | T2040-C front panel crossrail, 420 mm | 1 | Buy | ZeptoBit |
+| [<img src="previews/STR-GRD-001.png" width="64" alt="Enlarge CAD view of Removable platter splash skirt">](previews/STR-GRD-001.png) | [STR-GRD-001](#str-grd-001) | Removable platter splash skirt | 1 | Print | — |
+| [<img src="previews/STR-MNT-001.png" width="64" alt="Enlarge CAD view of HR5-T13 H upper guide and switch mount">](previews/STR-MNT-001.png) | [STR-MNT-001](#str-mnt-001) | HR5-T13 H upper guide and switch mount | 1 | Print | — |
+| [<img src="previews/STR-MNT-002.png" width="64" alt="Enlarge CAD view of HR5-C lower bridge cradle">](previews/STR-MNT-002.png) | [STR-MNT-002](#str-mnt-002) | HR5-C lower bridge cradle | 1 | Print | — |
+| [<img src="previews/STR-MNT-003.png" width="64" alt="Enlarge CAD view of HR5-D upper saddle and home cam">](previews/STR-MNT-003.png) | [STR-MNT-003](#str-mnt-003) | HR5-D upper saddle and home cam | 1 | Print | — |
+| [<img src="previews/STR-MNT-004.png" width="64" alt="Enlarge CAD view of HR5-B far bridge cheek">](previews/STR-MNT-004.png) | [STR-MNT-004](#str-mnt-004) | HR5-B far bridge cheek | 1 | Print | — |
+| [<img src="previews/STR-MNT-005.png" width="64" alt="Enlarge CAD view of HR5-A near bridge cheek with long-bolt cap">](previews/STR-MNT-005.png) | [STR-MNT-005](#str-mnt-005) | HR5-A near bridge cheek with long-bolt cap | 1 | Print | — |
+| [<img src="previews/STR-MNT-006.png" width="64" alt="Enlarge CAD view of HR5 H fixed chain mount">](previews/STR-MNT-006.png) | [STR-MNT-006](#str-mnt-006) | HR5 H fixed chain mount | 1 | Print | — |
+| [<img src="previews/STR-MNT-007.png" width="64" alt="Enlarge CAD view of R-P01 gantry base">](previews/STR-MNT-007.png) | [STR-MNT-007](#str-mnt-007) | R-P01 gantry base | 1 | Print | — |
+| [<img src="previews/STR-MNT-008.png" width="64" alt="Enlarge CAD view of R-P02 passive gantry side">](previews/STR-MNT-008.png) | [STR-MNT-008](#str-mnt-008) | R-P02 passive gantry side | 1 | Print | — |
+| [<img src="previews/STR-MNT-009.png" width="64" alt="Enlarge CAD view of R-P03 motor and idler gantry side">](previews/STR-MNT-009.png) | [STR-MNT-009](#str-mnt-009) | R-P03 motor and idler gantry side | 1 | Print | — |
+| [<img src="previews/STR-MNT-010.png" width="64" alt="Enlarge CAD view of R-P04 stationary four-hole adapter">](previews/STR-MNT-010.png) | [STR-MNT-010](#str-mnt-010) | R-P04 stationary four-hole adapter | 1 | Print | — |
+| [<img src="previews/STR-MNT-011.png" width="64" alt="Enlarge CAD view of R-P06 upper belt anchor">](previews/STR-MNT-011.png) | [STR-MNT-011](#str-mnt-011) | R-P06 upper belt anchor | 1 | Print | — |
+| [<img src="previews/STR-MNT-012.png" width="64" alt="Enlarge CAD view of R-P08 upper toothed belt cap">](previews/STR-MNT-012.png) | [STR-MNT-012](#str-mnt-012) | R-P08 upper toothed belt cap | 1 | Print | — |
+| [<img src="previews/STR-MNT-013.png" width="64" alt="Enlarge CAD view of R-P10 radial home trigger">](previews/STR-MNT-013.png) | [STR-MNT-013](#str-mnt-013) | R-P10 radial home trigger | 1 | Print | — |
+| [<img src="previews/STR-MNT-015.png" width="64" alt="Enlarge CAD view of UD-M removable MKS controller carrier">](previews/STR-MNT-015.png) | [STR-MNT-015](#str-mnt-015) | UD-M removable MKS controller carrier | 1 | Print | — |
+| [<img src="previews/STR-MNT-016.png" width="64" alt="Enlarge CAD view of UD-M removable Raspberry Pi carrier">](previews/STR-MNT-016.png) | [STR-MNT-016](#str-mnt-016) | UD-M removable Raspberry Pi carrier | 1 | Print | — |
+| [<img src="previews/STR-MNT-017.png" width="64" alt="Enlarge CAD view of CAM-M01 OAK-D Pro corner mount">](previews/STR-MNT-017.png) | [STR-MNT-017](#str-mnt-017) | CAM-M01 OAK-D Pro corner mount | 1 | Print | — |
+| [<img src="previews/STR-MNT-018.png" width="64" alt="Enlarge CAD view of R-P08 lower toothed belt cap">](previews/STR-MNT-018.png) | [STR-MNT-018](#str-mnt-018) | R-P08 lower toothed belt cap | 1 | Print | — |
+| [<img src="previews/STR-PAD-001.png" width="64" alt="Enlarge CAD view of Theta deck flat ledge pad">](previews/STR-PAD-001.png) | [STR-PAD-001](#str-pad-001) | Theta deck flat ledge pad | 6 | Print | — |
+| [<img src="previews/STR-PLT-001.png" width="64" alt="Enlarge CAD view of Radial tension end spreader, 20 × 20 × 2 mm aluminium">](previews/STR-PLT-001.png) | [STR-PLT-001](#str-plt-001) | Radial tension end spreader, 20 × 20 × 2 mm aluminium | 1 | Fabricate | — |
+| [<img src="previews/STR-PLT-002.png" width="64" alt="Enlarge CAD view of Theta base deck, 418 × 418 × 15 mm">](previews/STR-PLT-002.png) | [STR-PLT-002](#str-plt-002) | Theta base deck, 418 × 418 × 15 mm | 1 | Fabricate | — |
+| [<img src="previews/STR-PLT-003.png" width="64" alt="Enlarge CAD view of Theta pulley clamp plate, 40 × 4 mm aluminium">](previews/STR-PLT-003.png) | [STR-PLT-003](#str-plt-003) | Theta pulley clamp plate, 40 × 4 mm aluminium | 1 | Fabricate | — |
+| [<img src="previews/STR-PNL-001.png" width="64" alt="Enlarge CAD view of UD-P1 power controls panel">](previews/STR-PNL-001.png) | [STR-PNL-001](#str-pnl-001) | UD-P1 power controls panel | 1 | Print | — |
+| [<img src="previews/STR-PNL-002.png" width="64" alt="Enlarge CAD view of UD-P2 / UD-P3 interchangeable blank panel">](previews/STR-PNL-002.png) | [STR-PNL-002](#str-pnl-002) | UD-P2 / UD-P3 interchangeable blank panel | 2 | Print | — |
+| [<img src="previews/TLS-CUT-001.png" width="64" alt="Enlarge CAD view of Rounded ribbon cutter with retained handle section">](previews/TLS-CUT-001.png) | [TLS-CUT-001](#tls-cut-001) | Rounded ribbon cutter with retained handle section | 1 | Modify existing tool | — |
+| [<img src="previews/TLS-HLD-001.png" width="64" alt="Enlarge CAD view of CUT-R rounded cartridge holder r5">](previews/TLS-HLD-001.png) | [TLS-HLD-001](#tls-hld-001) | CUT-R rounded cartridge holder r5 | 1 | Print | — |
+| [<img src="previews/TLS-HLD-002.png" width="64" alt="Enlarge CAD view of CUT-R rounded cartridge clamp cap r5">](previews/TLS-HLD-002.png) | [TLS-HLD-002](#tls-hld-002) | CUT-R rounded cartridge clamp cap r5 | 1 | Print | — |
+| [<img src="previews/TLS-HLD-003.png" width="64" alt="Enlarge CAD view of CUT-001 shared cartridge receiver">](previews/TLS-HLD-003.png) | [TLS-HLD-003](#tls-hld-003) | CUT-001 shared cartridge receiver | 1 | Print | — |
+| [<img src="previews/TRN-BLT-001.png" width="64" alt="Enlarge CAD view of Radial open GT2 belt, nominal 9 mm wide">](previews/TRN-BLT-001.png) | [TRN-BLT-001](#trn-blt-001) | Radial open GT2 belt, nominal 9 mm wide | 1 | Existing stock | — |
+| [<img src="previews/TRN-BLT-002.png" width="64" alt="Enlarge CAD view of H screw drive belt, nominal 9 mm wide">](previews/TRN-BLT-002.png) | [TRN-BLT-002](#trn-blt-002) | H screw drive belt, nominal 9 mm wide | 1 | Existing stock | — |
+| [<img src="previews/TRN-BLT-003.png" width="64" alt="Enlarge CAD view of Theta platter timing belt">](previews/TRN-BLT-003.png) | [TRN-BLT-003](#trn-blt-003) | Theta platter timing belt | 1 | Existing stock | — |
+| [<img src="previews/TRN-BRG-001.png" width="64" alt="Enlarge CAD view of R gantry radial bearing, 5 × 16 × 5 mm">](previews/TRN-BRG-001.png) | [TRN-BRG-001](#trn-brg-001) | R gantry radial bearing, 5 × 16 × 5 mm | 10 | Existing stock | — |
+| [<img src="previews/TRN-BRG-002.png" width="64" alt="Enlarge CAD view of Theta main 6009 bearing, 45 × 75 × 16 mm">](previews/TRN-BRG-002.png) | [TRN-BRG-002](#trn-brg-002) | Theta main 6009 bearing, 45 × 75 × 16 mm | 1 | Existing stock | — |
+| [<img src="previews/TRN-CAR-001.png" width="64" alt="Enlarge CAD view of CAR-001 guide carriage with bearings">](previews/TRN-CAR-001.png) | [TRN-CAR-001](#trn-car-001) | CAR-001 guide carriage with bearings | 2 | Salvage | — |
+| [<img src="previews/TRN-HOU-001.png" width="64" alt="Enlarge CAD view of Theta main bearing housing">](previews/TRN-HOU-001.png) | [TRN-HOU-001](#trn-hou-001) | Theta main bearing housing | 1 | Print | — |
+| [<img src="previews/TRN-HUB-001.png" width="64" alt="Enlarge CAD view of Theta upper hub and platter flange">](previews/TRN-HUB-001.png) | [TRN-HUB-001](#trn-hub-001) | Theta upper hub and platter flange | 1 | Print | — |
+| [<img src="previews/TRN-HUB-002.png" width="64" alt="Enlarge CAD view of Theta lower keyed hub and inner retainer">](previews/TRN-HUB-002.png) | [TRN-HUB-002](#trn-hub-002) | Theta lower keyed hub and inner retainer | 1 | Print | — |
+| [<img src="previews/TRN-IDL-001.png" width="64" alt="Enlarge CAD view of R smooth belt idler">](previews/TRN-IDL-001.png) | [TRN-IDL-001](#trn-idl-001) | R smooth belt idler | 2 | Source equivalent | ZeptoBit |
+| [<img src="previews/TRN-NUT-001.png" width="64" alt="Enlarge CAD view of NUT-001 lead screw flange nut">](previews/TRN-NUT-001.png) | [TRN-NUT-001](#trn-nut-001) | NUT-001 lead screw flange nut | 2 | Salvage | — |
+| [<img src="previews/TRN-PLT-001.png" width="64" alt="Enlarge CAD view of Birch plywood clay platter">](previews/TRN-PLT-001.png) | [TRN-PLT-001](#trn-plt-001) | Birch plywood clay platter | 1 | Fabricate | — |
+| [<img src="previews/TRN-PUL-001.png" width="64" alt="Enlarge CAD view of H motor pulley, design 20T / 5 mm bore">](previews/TRN-PUL-001.png) | [TRN-PUL-001](#trn-pul-001) | H motor pulley, design 20T / 5 mm bore | 1 | Existing stock | — |
+| [<img src="previews/TRN-PUL-002.png" width="64" alt="Enlarge CAD view of H screw pulley, design 20T / 6 mm bore">](previews/TRN-PUL-002.png) | [TRN-PUL-002](#trn-pul-002) | H screw pulley, design 20T / 6 mm bore | 1 | Existing stock | — |
+| [<img src="previews/TRN-PUL-003.png" width="64" alt="Enlarge CAD view of R motor pulley, 20T GT2 design">](previews/TRN-PUL-003.png) | [TRN-PUL-003](#trn-pul-003) | R motor pulley, 20T GT2 design | 1 | Source equivalent | ZeptoBit |
+| [<img src="previews/TRN-PUL-004.png" width="64" alt="Enlarge CAD view of Theta motor pulley, modeled 20T; fitted count unverified">](previews/TRN-PUL-004.png) | [TRN-PUL-004](#trn-pul-004) | Theta motor pulley, modeled 20T; fitted count unverified | 1 | Source equivalent | ZeptoBit (specified model) |
+| [<img src="previews/TRN-PUL-005.png" width="64" alt="Enlarge CAD view of Theta driven 160T GT2 platter pulley">](previews/TRN-PUL-005.png) | [TRN-PUL-005](#trn-pul-005) | Theta driven 160T GT2 platter pulley | 1 | Print | — |
+| [<img src="previews/TRN-RET-001.png" width="64" alt="Enlarge CAD view of Theta bearing outer race retainer">](previews/TRN-RET-001.png) | [TRN-RET-001](#trn-ret-001) | Theta bearing outer race retainer | 1 | Print | — |
+| [<img src="previews/TRN-ROD-001.png" width="64" alt="Enlarge CAD view of ROD-001 steel guide, Ø12 × 542 mm">](previews/TRN-ROD-001.png) | [TRN-ROD-001](#trn-rod-001) | ROD-001 steel guide, Ø12 × 542 mm | 2 | Salvage | MakerBot Replicator donor |
+| [<img src="previews/TRN-SCR-001.png" width="64" alt="Enlarge CAD view of LSC-001 trapezoidal lead screw, 580 mm">](previews/TRN-SCR-001.png) | [TRN-SCR-001](#trn-scr-001) | LSC-001 trapezoidal lead screw, 580 mm | 1 | Salvage | — |
+| [<img src="previews/TRN-SPC-001.png" width="64" alt="Enlarge CAD view of H steel inner-race spacer">](previews/TRN-SPC-001.png) | [TRN-SPC-001](#trn-spc-001) | H steel inner-race spacer | 1 | Fabricate | — |
+| [<img src="previews/TRN-SPC-002.png" width="64" alt="Enlarge CAD view of R idler rear metal spacer">](previews/TRN-SPC-002.png) | [TRN-SPC-002](#trn-spc-002) | R idler rear metal spacer | 2 | Fabricate | — |
+| [<img src="previews/TRN-SPC-003.png" width="64" alt="Enlarge CAD view of R idler front metal spacer">](previews/TRN-SPC-003.png) | [TRN-SPC-003](#trn-spc-003) | R idler front metal spacer | 2 | Fabricate | — |
+| [<img src="previews/TRN-SUP-001.png" width="64" alt="Enlarge CAD view of SUP-001 screw end support with bearing inserts">](previews/TRN-SUP-001.png) | [TRN-SUP-001](#trn-sup-001) | SUP-001 screw end support with bearing inserts | 1 | Salvage | — |
+| [<img src="previews/WIR-CHN-001.png" width="64" alt="Enlarge CAD view of H cable carrier, fixed and moving ends included">](previews/WIR-CHN-001.png) | [WIR-CHN-001](#wir-chn-001) | H cable carrier, fixed and moving ends included | 1 | Existing stock | ZeptoBit |
+| — | [WIR-HAR-001](#wir-har-001) | Fabricated USB-A to MakerBot camera harness | 1 | Fabricate | MakerBot Replicator Z18 donor |
+| — | [WIR-HAR-002](#wir-har-002) | Four-core stepper motor lead | 3 | Source equivalent | — |
+| — | [WIR-HAR-003](#wir-har-003) | Two-wire home-switch harnesses | 2 | Source equivalent | — |
+| — | [WIR-PWR-001](#wir-pwr-001) | Main AC cord for AC-14 inlet | 1 | Existing stock | — |
+| — | [WIR-PWR-002](#wir-pwr-002) | Three-core AC cord to Dell charger | 1 | Source equivalent | — |
+| — | [WIR-USB-001](#wir-usb-001) | OAK-D to Pi USB data cable | 1 | Source equivalent | — |
+| — | [WIR-USB-002](#wir-usb-002) | MKS controller to Pi USB data cable | 1 | Source equivalent | — |
 
 ## Options, spares and earlier models
 
 These entries are outside the baseline build quantities. Some options have tagged positions in CAD.
 
-| Model | Part | Scope |
-| --- | --- | --- |
-| [FST-SCR-023](#fst-scr-023) | Hall bracket screw, 3 × 16 mm | Assembly design option |
-| [FST-SCR-030](#fst-scr-030) | M1.6 × 16 mm camera fixing screw | Candidate |
-| [PWR-CNV-001](#pwr-cnv-001) | 12 V to USB-C 5 V / 5 A Pi converter | Candidate |
-| [SEN-HAL-001](#sen-hal-001) | Theta home Hall sensor, design option | Assembly design option |
-| [SEN-MAG-001](#sen-mag-001) | Theta index magnet, 5 × 3 mm, design option | Assembly design option |
-| [SEN-NFC-001](#sen-nfc-001) | Grove PN532 NFC reader with separate antenna | Candidate |
-| [STR-GRD-002](#str-grd-002) | ROT-G17 optional belt guard | Historical / alternate |
-| [STR-MNT-014](#str-mnt-014) | Theta Hall sensor bracket, design option | Assembly design option |
-| [STR-MNT-019](#str-mnt-019) | HR-S13 removable radial-axis saddle | Legacy / alternate |
-| [STR-MNT-020](#str-mnt-020) | Blank DC equipment carrier | Candidate |
-| [STR-MNT-021](#str-mnt-021) | CAM-M02 MakerBot camera rail adapter | Bench-fit prototype |
-| [STR-MNT-022](#str-mnt-022) | UD-M PD converter provisional carrier | Historical / alternate |
-| [STR-MNT-023](#str-mnt-023) | UD DC distribution seat | Historical / alternate |
-| [STR-MNT-024](#str-mnt-024) | UD-M2F front PSU end bracket | Historical / alternate |
-| [STR-MNT-025](#str-mnt-025) | UD-M2R rear PSU end bracket | Historical / alternate |
-| [STR-PLT-004](#str-plt-004) | Spare flat motor plate | Owned spare |
-| [TLS-CUT-002](#tls-cut-002) | Angled CUT-001 ribbon tool with retained handle section | Alternate / stock |
-| [TLS-CUT-003](#tls-cut-003) | Whole double-ended ribbon tool before cutting | Retired donor |
-| [TLS-HLD-004](#tls-hld-004) | R-P07 former M4 compact receiver | Legacy / alternate |
-| [TLS-HLD-005](#tls-hld-005) | R-P09 blank tool adapter | Legacy / alternate |
-| [TLS-HLD-006](#tls-hld-006) | Angled tool main holder | Alternate tool |
-| [TLS-HLD-007](#tls-hld-007) | Angled tool side cap | Alternate tool |
-| [TRN-BLT-004](#trn-blt-004) | 600-2GT-6 former theta timing belt | Superseded / owned |
-| [TRN-PUL-006](#trn-pul-006) | Unidentified pulley with Ø16 mm flanges | Unassigned specimen |
-| [TRN-PUL-007](#trn-pul-007) | Unidentified pulley with Ø13 mm flanges | Unassigned specimen |
+| Preview | Model | Part | Scope |
+| :---: | --- | --- | --- |
+| [<img src="previews/FST-SCR-023.png" width="64" alt="Enlarge CAD view of Hall bracket screw, 3 × 16 mm">](previews/FST-SCR-023.png) | [FST-SCR-023](#fst-scr-023) | Hall bracket screw, 3 × 16 mm | Assembly design option |
+| [<img src="previews/FST-SCR-030.png" width="64" alt="Enlarge CAD view of M1.6 × 16 mm camera fixing screw">](previews/FST-SCR-030.png) | [FST-SCR-030](#fst-scr-030) | M1.6 × 16 mm camera fixing screw | Candidate |
+| [<img src="previews/PWR-CNV-001.png" width="64" alt="Enlarge CAD view of 12 V to USB-C 5 V / 5 A Pi converter">](previews/PWR-CNV-001.png) | [PWR-CNV-001](#pwr-cnv-001) | 12 V to USB-C 5 V / 5 A Pi converter | Candidate |
+| [<img src="previews/SEN-HAL-001.png" width="64" alt="Enlarge CAD view of Theta home Hall sensor, design option">](previews/SEN-HAL-001.png) | [SEN-HAL-001](#sen-hal-001) | Theta home Hall sensor, design option | Assembly design option |
+| [<img src="previews/SEN-MAG-001.png" width="64" alt="Enlarge CAD view of Theta index magnet, 5 × 3 mm, design option">](previews/SEN-MAG-001.png) | [SEN-MAG-001](#sen-mag-001) | Theta index magnet, 5 × 3 mm, design option | Assembly design option |
+| — | [SEN-NFC-001](#sen-nfc-001) | Grove PN532 NFC reader with separate antenna | Candidate |
+| [<img src="previews/STR-GRD-002.png" width="64" alt="Enlarge CAD view of ROT-G17 optional belt guard">](previews/STR-GRD-002.png) | [STR-GRD-002](#str-grd-002) | ROT-G17 optional belt guard | Historical / alternate |
+| [<img src="previews/STR-MNT-014.png" width="64" alt="Enlarge CAD view of Theta Hall sensor bracket, design option">](previews/STR-MNT-014.png) | [STR-MNT-014](#str-mnt-014) | Theta Hall sensor bracket, design option | Assembly design option |
+| [<img src="previews/STR-MNT-019.png" width="64" alt="Enlarge CAD view of HR-S13 removable radial-axis saddle">](previews/STR-MNT-019.png) | [STR-MNT-019](#str-mnt-019) | HR-S13 removable radial-axis saddle | Legacy / alternate |
+| [<img src="previews/STR-MNT-020.png" width="64" alt="Enlarge CAD view of Blank DC equipment carrier">](previews/STR-MNT-020.png) | [STR-MNT-020](#str-mnt-020) | Blank DC equipment carrier | Candidate |
+| [<img src="previews/STR-MNT-021.png" width="64" alt="Enlarge CAD view of CAM-M02 MakerBot camera rail adapter">](previews/STR-MNT-021.png) | [STR-MNT-021](#str-mnt-021) | CAM-M02 MakerBot camera rail adapter | Bench-fit prototype |
+| [<img src="previews/STR-MNT-022.png" width="64" alt="Enlarge CAD view of UD-M PD converter provisional carrier">](previews/STR-MNT-022.png) | [STR-MNT-022](#str-mnt-022) | UD-M PD converter provisional carrier | Historical / alternate |
+| [<img src="previews/STR-MNT-023.png" width="64" alt="Enlarge CAD view of UD DC distribution seat">](previews/STR-MNT-023.png) | [STR-MNT-023](#str-mnt-023) | UD DC distribution seat | Historical / alternate |
+| [<img src="previews/STR-MNT-024.png" width="64" alt="Enlarge CAD view of UD-M2F front PSU end bracket">](previews/STR-MNT-024.png) | [STR-MNT-024](#str-mnt-024) | UD-M2F front PSU end bracket | Historical / alternate |
+| [<img src="previews/STR-MNT-025.png" width="64" alt="Enlarge CAD view of UD-M2R rear PSU end bracket">](previews/STR-MNT-025.png) | [STR-MNT-025](#str-mnt-025) | UD-M2R rear PSU end bracket | Historical / alternate |
+| [<img src="previews/STR-PLT-004.png" width="64" alt="Enlarge CAD view of Spare flat motor plate">](previews/STR-PLT-004.png) | [STR-PLT-004](#str-plt-004) | Spare flat motor plate | Owned spare |
+| [<img src="previews/TLS-CUT-002.png" width="64" alt="Enlarge CAD view of Angled CUT-001 ribbon tool with retained handle section">](previews/TLS-CUT-002.png) | [TLS-CUT-002](#tls-cut-002) | Angled CUT-001 ribbon tool with retained handle section | Alternate / stock |
+| [<img src="previews/TLS-CUT-003.png" width="64" alt="Enlarge CAD view of Whole double-ended ribbon tool before cutting">](previews/TLS-CUT-003.png) | [TLS-CUT-003](#tls-cut-003) | Whole double-ended ribbon tool before cutting | Retired donor |
+| [<img src="previews/TLS-HLD-004.png" width="64" alt="Enlarge CAD view of R-P07 former M4 compact receiver">](previews/TLS-HLD-004.png) | [TLS-HLD-004](#tls-hld-004) | R-P07 former M4 compact receiver | Legacy / alternate |
+| [<img src="previews/TLS-HLD-005.png" width="64" alt="Enlarge CAD view of R-P09 blank tool adapter">](previews/TLS-HLD-005.png) | [TLS-HLD-005](#tls-hld-005) | R-P09 blank tool adapter | Legacy / alternate |
+| [<img src="previews/TLS-HLD-006.png" width="64" alt="Enlarge CAD view of Angled tool main holder">](previews/TLS-HLD-006.png) | [TLS-HLD-006](#tls-hld-006) | Angled tool main holder | Alternate tool |
+| [<img src="previews/TLS-HLD-007.png" width="64" alt="Enlarge CAD view of Angled tool side cap">](previews/TLS-HLD-007.png) | [TLS-HLD-007](#tls-hld-007) | Angled tool side cap | Alternate tool |
+| [<img src="previews/TRN-BLT-004.png" width="64" alt="Enlarge CAD view of 600-2GT-6 former theta timing belt">](previews/TRN-BLT-004.png) | [TRN-BLT-004](#trn-blt-004) | 600-2GT-6 former theta timing belt | Superseded / owned |
+| — | [TRN-PUL-006](#trn-pul-006) | Unidentified pulley with Ø16 mm flanges | Unassigned specimen |
+| — | [TRN-PUL-007](#trn-pul-007) | Unidentified pulley with Ø13 mm flanges | Unassigned specimen |
 
 ## Model details
 

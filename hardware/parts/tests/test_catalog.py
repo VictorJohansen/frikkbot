@@ -21,6 +21,29 @@ class BuilderDownloadTests(unittest.TestCase):
                 self.assertEqual(build_category(rows[tag]), category)
 
 
+class CatalogPreviewTests(unittest.TestCase):
+    def test_previews_share_one_model_row_and_keep_both_cad_placements(self):
+        with (PARTS / "parts-list.csv").open(encoding="utf-8", newline="") as stream:
+            fields = csv.DictReader(stream).fieldnames
+        switch = dict.fromkeys(fields, "")
+        switch.update(model_tag="SEN-LIM-001", part='Lever "A" & spring | switch',
+                      scope="Assembly model", used_in="SEN-LIM-001-001 SEN-LIM-001-002")
+        spare = dict(switch, model_tag="SEN-LIM-002", scope="Owned spare", used_in="")
+        missing = dict(switch, model_tag="SEN-LIM-003", used_in="")
+        available = {"SEN-LIM-001.png", "SEN-LIM-002.png", "sen-lim-003.png"}
+        catalog = render_catalog([switch, spare, missing], {}, set(), preview_names=available)
+        build, options = catalog.split("## Options, spares and earlier models")
+        for table, tag in ((build, "SEN-LIM-001"), (options, "SEN-LIM-002")):
+            path = f"previews/{tag}.png"
+            self.assertIn(f'<img src="{path}" width="64"', table)
+            self.assertIn(f'>]({path}) | [{tag}](#{tag.lower()})', table)
+        self.assertIn('alt="Enlarge CAD view of Lever &quot;A&quot; &amp; spring &#124; switch"', build)
+        self.assertIn("| — | [SEN-LIM-003](#sen-lim-003)", build)
+        self.assertEqual(catalog.count("<img "), 2)
+        for tag in switch["used_in"].split():
+            self.assertIn(f"[{tag}](../cad/placement-index.md#{tag.lower()})", catalog)
+
+
 class BuildQuantityTests(unittest.TestCase):
     def test_placed_option_and_spare_do_not_add_to_build_quantity(self):
         with tempfile.TemporaryDirectory() as folder:

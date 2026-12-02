@@ -1,6 +1,6 @@
 # Parts
 
-Open the [parts catalog](catalog.md) for the parts to buy, salvage, print or fabricate for one frikkbot. Select a model tag for its specification, source, available files and registered placements.
+Open the [parts catalog](catalog.md) for the parts to buy, salvage, print or fabricate for one frikkbot. Select a preview to enlarge it or a model tag for its specification, source, available files and registered placements.
 
 [Download printable, structural and wooden parts](downloads/README.md)
 
@@ -16,6 +16,10 @@ Open the [parts catalog](catalog.md) for the parts to buy, salvage, print or fab
 | Which details are known for the installed machine? | [Machine record](../../machine/as-built.md) and [wiring connections](../wiring/connections.md) |
 
 ## Read and maintain a row
+
+To refresh CAD previews, run `uv run --script hardware/parts/render_previews.py <stl-directory>` from the repository root. Give the [renderer](render_previews.py) a directory of STLs named by model tag. It writes one PNG per model to `hardware/parts/previews/`. Run `just parts` to include the available images in the catalog.
+
+For the Raspberry Pi 5, pass a second STL directory containing `ELE-CMP-001.stl` exported from supplier model RP-010083-CA-1. Later directories take precedence for matching tags. Board model © 2026 Raspberry Pi Ltd. [Source register](../cad/standalone-references.csv) · [Model license](../cad/models/library/ELE-CMP-001-supplier-RP-010083-CA-1-LICENSE.txt)
 
 To include a build file, check its source and redistribution terms, then copy the tagged assembly export into `downloads/print/`, `downloads/structure/` or `downloads/wood/`. Keep both formats of a printed part together in `print/`. The filename must match the [export manifest](../cad/model-files.csv). For a printable STL, also check the matching tagged record in the [print manifest](print-files/print-index.json). Run `just parts` to refresh the download list, part entries and print guide. Run `just parts-check` to verify the files and indexes.
 
