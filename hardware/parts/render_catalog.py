@@ -9,6 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
+from builder_files import builder_files, render_downloads
 from catalog_io import atomic_write, catalog_lock
 
 PARTS = Path(__file__).resolve().parent
@@ -96,12 +97,11 @@ def local_link(label, path):
     return f"[{label}]({url}{'#' + quote(anchor) if anchor else ''})"
 
 
-def render_catalog(records, acquisitions, wiring_tags):
-    references = defaultdict(lambda: defaultdict(list))
+def render_catalog(records, acquisitions, wiring_tags, downloads=None):
+    downloads = downloads or {}
+    references = defaultdict(list)
     for ref in read_rows(CAD / "standalone-references.csv"):
-        file = ref["file"]
-        references[ref["model_tag"]][ref["basis"]].append(
-            local_link(Path(file).name, f"hardware/cad/{file}"))
+        references[ref["model_tag"]].append(ref)
     groups = defaultdict(list)
     for row in sorted(records, key=lambda r: r["model_tag"]):
         groups[row["model_tag"].rsplit("-", 1)[0]].append(row)
@@ -113,7 +113,7 @@ def render_catalog(records, acquisitions, wiring_tags):
         "sources, print files and the tags of its individual placements.", "",
         "[Tag guide](../../docs/part-tags.md) · [Sortable parts list](parts-list.csv) · "
         "[Placement index](../cad/placement-index.md) · [Materials and fixing sets](acquiring.csv) · "
-        "[Print files](print-files/README.md)", "",
+        "[Builder downloads](downloads/README.md) · [Print records](print-files/README.md)", "",
         "[Parts for one machine](#parts-for-one-machine) · "
         "[Options, spares and earlier models](#options-spares-and-earlier-models) · "
         "[Model details](#model-details)", "",
@@ -155,17 +155,19 @@ def render_catalog(records, acquisitions, wiring_tags):
                     anchor = key.lower()
                     links.append(f'<a name="{anchor}"></a>[{key}]({index}#{anchor})')
                 lines += ["**Used in** · " + " · ".join(links), ""]
-            if row["cad_file"]:
-                lines += [local_link("Download local part geometry", row["cad_file"])
-                          + " · [CAD access](../cad/README.md)", ""]
+            if tag in downloads:
+                files = [f"[{p.suffix[1:].upper()}]({p.relative_to(PARTS)})" for p in downloads[tag]]
+                lines += ["**Builder files** · " + " · ".join(files), ""]
+            elif row["cad_file"]:
+                lines += [f"**Archived CAD file** · `{row['cad_file']}` · [CAD access](../cad/README.md)", ""]
             if row["cad_basis"]:
                 lines += [row["cad_basis"], ""]
             if references[tag]:
                 lines += ["**Standalone part references** · [Source and verification register](../cad/standalone-references.csv)", ""]
-                for basis, downloads in references[tag].items():
-                    lines += [basis, "", " · ".join(downloads), ""]
+                for ref in references[tag]:
+                    lines += [ref["basis"] + f" · `{ref['file']}`", ""]
             if row["print_record"]:
-                lines += [local_link("Print record and files", row["print_record"]), ""]
+                lines += [local_link("Print record", row["print_record"]), ""]
             supplier = row["purchase_source"]
             url = row["purchase_url"]
             if supplier or url:
@@ -250,9 +252,11 @@ def refresh_catalog(check):
     unknown = set(acquisitions) - {model["model_tag"] for model in models}
     if unknown:
         raise ValueError(f"acquiring.csv refers to unknown model tags: {sorted(unknown)}")
+    downloads = builder_files()
     outputs = {
         parts_csv: refreshed_parts,
-        PARTS / "catalog.md": render_catalog(models, acquisitions, {p["placement_tag"] for p in wiring_placements}),
+        PARTS / "catalog.md": render_catalog(models, acquisitions, {p["placement_tag"] for p in wiring_placements}, downloads),
+        PARTS / "downloads/README.md": render_downloads(models, downloads),
         CAD / "placement-index.md": render_placements(placements),
     }
     stale = [path for path, text in outputs.items()

@@ -10,7 +10,7 @@ A standalone 3D model describes a part’s shape. A placement in the Fusion asse
 | --- | --- |
 | `SEN` | The sensor category, which includes switches and cameras. |
 | `SEN-LIM` | Every limit-switch model. |
-| `SEN-LIM-001` | The lever switch used on frikkbot. Its two positions share one parts-list row and one [STEP file](../hardware/cad/models/SEN-LIM-001.step). |
+| `SEN-LIM-001` | The lever switch used on frikkbot. Both positions share one [model record](../hardware/parts/catalog.md#sen-lim-001). |
 | `SEN-LIM-001-001` | Height-axis home switch. The original CAD role is `H-HOME`. |
 | `SEN-LIM-001-002` | Radial-axis home switch. The original CAD role is `R-HOME`. The H module owns its CAD geometry. |
 | `PWR-SUP-001-001` | Installed Dell USB-C adapter that powers the Pi. Its [wiring entry](../hardware/wiring/connections.md#pwr-sup-001-001) identifies the charger even without a Fusion placement. |

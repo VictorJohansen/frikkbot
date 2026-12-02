@@ -2,6 +2,8 @@
 
 Open the [parts catalog](catalog.md) for the parts to buy, salvage, print or fabricate for one frikkbot. Select a model tag for its specification, source, available files and registered placements.
 
+[Download printable, structural and wooden parts](downloads/README.md)
+
 | Question | Record |
 | --- | --- |
 | What do I need for this build? | [Parts for one machine](catalog.md#parts-for-one-machine) or [filter the parts CSV](parts-list.csv) |
@@ -15,6 +17,8 @@ Open the [parts catalog](catalog.md) for the parts to buy, salvage, print or fab
 
 ## Read and maintain a row
 
+To include a build file, check its source and redistribution terms, then copy the tagged assembly export into `downloads/print/`, `downloads/structure/` or `downloads/wood/`. Keep both formats of a printed part together in `print/`. The filename must match the [export manifest](../cad/model-files.csv). For a printable STL, also check the matching tagged record in the [print manifest](print-files/print-index.json). Run `just parts` to refresh the download list, part entries and print guide. Run `just parts-check` to verify the files and indexes.
+
 In the [parts CSV](parts-list.csv), filter **scope** to `Assembly model`, `Documented design` and `Physical build` for the baseline list. **Quantity** is the number required for one build. A blank in a baseline row means the total is unknown. Other scopes have a blank build quantity. An optional design can have Fusion placements.
 
 For assembly models, `just parts` derives **quantity** from the registered placements. It fills **used_in** with tags from the CAD placement register and installed wiring devices. A wired device awaiting placement in the Fusion assembly links directly to its wiring row, even when its model already has a STEP file. An off-assembly design or physical item can have an explicitly documented build quantity. Use **basis** for the basis of that quantity and **specification** for the dimensions, identity or limitations a builder needs. [CAD placement register](../cad/placements.csv) · [Wiring record](../wiring/wiring.json)
@@ -23,4 +27,4 @@ For assembly models, `just parts` derives **quantity** from the registered place
 
 New models registered with `just part-add` start as candidates. When a model is selected, set the appropriate build scope, update the placement or build quantity, and run `just parts`. Run `just parts-check` to verify that the CSV and both indexes agree. Use the [machine evidence guide](../../machine/evidence/README.md) for a subsequent change to the fitted machine.
 
-The **cad_file**, **source_record** and **print_record** paths are relative to the repository root. Product and manufacturer references can also use HTTPS links. During the review, large geometry and print files are available locally and ignored by Git. A fresh clone contains the indices.
+The **cad_file**, **source_record** and **print_record** paths are relative to the repository root. Product and manufacturer references can also use HTTPS links. A checkout contains the builder downloads and archive manifests. A filename marked as archived identifies a file in the local archive.

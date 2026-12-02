@@ -7,6 +7,18 @@ import unittest
 PARTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PARTS))
 from render_catalog import derive_placed_parts, render_catalog
+from builder_files import build_category
+
+
+class BuilderDownloadTests(unittest.TestCase):
+    def test_printed_and_wooden_parts_keep_one_category_across_families(self):
+        with (PARTS / "parts-list.csv").open(encoding="utf-8", newline="") as stream:
+            rows = {row["model_tag"]: row for row in csv.DictReader(stream)}
+        expected = {"STR-CAP-001": "print", "STR-PLT-002": "wood", "TRN-PLT-001": "wood",
+                    "STR-EXT-002": "structure", "SEN-CAM-002": None}
+        for tag, category in expected.items():
+            with self.subTest(tag=tag):
+                self.assertEqual(build_category(rows[tag]), category)
 
 
 class BuildQuantityTests(unittest.TestCase):

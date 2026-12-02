@@ -1,4 +1,12 @@
 * text=auto
+# Preserve the recorded SHA-256 of each builder download on every Git checkout.
+hardware/parts/downloads/**/*.step binary
+hardware/parts/downloads/**/*.stl binary
+# These Markdown pages are compared byte-for-byte with their generated output.
+hardware/parts/catalog.md text eol=lf
+hardware/parts/downloads/README.md text eol=lf
+hardware/parts/print-files/README.md text eol=lf
+hardware/cad/placement-index.md text eol=lf
 # The firmware recipe verifies these source bytes on each supported host.
 firmware/** text eol=lf
 # Empty context lines in a unified diff carry a significant leading space.

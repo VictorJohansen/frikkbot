@@ -2,7 +2,7 @@
 
 The build list gives the quantity to obtain for one machine. CAD placements supply the quantities for modeled parts. An unknown quantity marks an installed item whose total is unresolved. Design options, spares and earlier models are listed separately. Select a model tag for specifications, sources, print files and the tags of its individual placements.
 
-[Tag guide](../../docs/part-tags.md) · [Sortable parts list](parts-list.csv) · [Placement index](../cad/placement-index.md) · [Materials and fixing sets](acquiring.csv) · [Print files](print-files/README.md)
+[Tag guide](../../docs/part-tags.md) · [Sortable parts list](parts-list.csv) · [Placement index](../cad/placement-index.md) · [Materials and fixing sets](acquiring.csv) · [Builder downloads](downloads/README.md) · [Print records](print-files/README.md)
 
 [Parts for one machine](#parts-for-one-machine) · [Options, spares and earlier models](#options-spares-and-earlier-models) · [Model details](#model-details)
 
@@ -200,7 +200,7 @@ FLSUN 42SHDC4047Z-23B on H, R and theta. Factory pin numbering and polarity, ful
 
 **Used in** · <a name="act-stp-001-001"></a>[ACT-STP-001-001](../cad/placement-index.md#act-stp-001-001) · <a name="act-stp-001-002"></a>[ACT-STP-001-002](../cad/placement-index.md#act-stp-001-002) · <a name="act-stp-001-003"></a>[ACT-STP-001-003](../cad/placement-index.md#act-stp-001-003)
 
-[Download local part geometry](../cad/models/ACT-STP-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/ACT-STP-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -220,15 +220,13 @@ Pi 5 8 GB. The linked supplier offers the board specified for this build.
 
 **Used in** · <a name="ele-cmp-001-001"></a>[ELE-CMP-001-001](../cad/placement-index.md#ele-cmp-001-001)
 
-[Download local part geometry](../cad/models/ELE-CMP-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/ELE-CMP-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Raspberry Pi Ltd Pi 5B board model (no graphics), RP-010083-CA-1, issued 2026-06-11. Byte-identical rpi-5b_no_graphics.step from ZIP SHA-256 6841637b4cfa97637bf34b529bfe896f24d9634b2c40b57a156781f55d88f06f. This is a Pi 5 family fit reference. RAM variant, board subrevision and lab accessories are unverified by this geometry. Accompanying supplier license: ELE-CMP-001-supplier-RP-010083-CA-1-LICENSE.txt (MIT).
-
-[ELE-CMP-001-supplier-RP-010083-CA-1.step](../cad/models/library/ELE-CMP-001-supplier-RP-010083-CA-1.step)
+Raspberry Pi Ltd Pi 5B board model (no graphics), RP-010083-CA-1, issued 2026-06-11. Byte-identical rpi-5b_no_graphics.step from ZIP SHA-256 6841637b4cfa97637bf34b529bfe896f24d9634b2c40b57a156781f55d88f06f. This is a Pi 5 family fit reference. RAM variant, board subrevision and lab accessories are unverified by this geometry. Accompanying supplier license: ELE-CMP-001-supplier-RP-010083-CA-1-LICENSE.txt (MIT). · `models/library/ELE-CMP-001-supplier-RP-010083-CA-1.step`
 
 **Supplier or donor** · [RaspberryPi.dk](https://raspberrypi.dk/produkt/raspberry-pi-5-8-gb/)
 
@@ -248,7 +246,7 @@ ATmega2560, CH340G, 110×84 mm, mounting pitch 102×76. Supplier and installed d
 
 **Used in** · <a name="ele-ctl-001-001"></a>[ELE-CTL-001-001](../cad/placement-index.md#ele-ctl-001-001)
 
-[Download local part geometry](../cad/models/ELE-CTL-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/ELE-CTL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -320,7 +318,7 @@ NTAG215 wet inlay, Ø25 mm, 13.56 MHz, ISO14443A.
 
 **Used in** · <a name="ele-rfd-001-001"></a>[ELE-RFD-001-001](../cad/placement-index.md#ele-rfd-001-001)
 
-[Download local part geometry](../cad/models/ELE-RFD-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/ELE-RFD-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -342,15 +340,15 @@ Body 25.80×21.25 mm; 29×22 mm opening and 1.2 mm lip fit. Seller, exact varian
 
 **Used in** · <a name="ele-swi-001-001"></a>[ELE-SWI-001-001](../cad/placement-index.md#ele-swi-001-001)
 
-[Download local part geometry](../cad/models/ELE-SWI-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/ELE-SWI-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Rocker switch fitting reference. Retention clips and surface details are approximate.
+Rocker switch fitting reference. Retention clips and surface details are approximate. · `models/library/ELE-SWI-001-library.f3d`
 
-[ELE-SWI-001-library.f3d](../cad/models/library/ELE-SWI-001-library.f3d) · [ELE-SWI-001-library.step](../cad/models/library/ELE-SWI-001-library.step)
+Rocker switch fitting reference. Retention clips and surface details are approximate. · `models/library/ELE-SWI-001-library.step`
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 
@@ -386,7 +384,7 @@ M4 hex nut.
 
 **Used in** · <a name="fst-nut-001-001"></a>[FST-NUT-001-001](../cad/placement-index.md#fst-nut-001-001) · <a name="fst-nut-001-002"></a>[FST-NUT-001-002](../cad/placement-index.md#fst-nut-001-002) · <a name="fst-nut-001-003"></a>[FST-NUT-001-003](../cad/placement-index.md#fst-nut-001-003) · <a name="fst-nut-001-004"></a>[FST-NUT-001-004](../cad/placement-index.md#fst-nut-001-004) · <a name="fst-nut-001-005"></a>[FST-NUT-001-005](../cad/placement-index.md#fst-nut-001-005) · <a name="fst-nut-001-006"></a>[FST-NUT-001-006](../cad/placement-index.md#fst-nut-001-006) · <a name="fst-nut-001-007"></a>[FST-NUT-001-007](../cad/placement-index.md#fst-nut-001-007) · <a name="fst-nut-001-008"></a>[FST-NUT-001-008](../cad/placement-index.md#fst-nut-001-008) · <a name="fst-nut-001-009"></a>[FST-NUT-001-009](../cad/placement-index.md#fst-nut-001-009) · <a name="fst-nut-001-010"></a>[FST-NUT-001-010](../cad/placement-index.md#fst-nut-001-010)
 
-[Download local part geometry](../cad/models/FST-NUT-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -404,7 +402,7 @@ Ordinary M5 nut, 8 mm across flats and 4 mm thick. Two per tool cap and two at t
 
 **Used in** · <a name="fst-nut-002-001"></a>[FST-NUT-002-001](../cad/placement-index.md#fst-nut-002-001) · <a name="fst-nut-002-002"></a>[FST-NUT-002-002](../cad/placement-index.md#fst-nut-002-002) · <a name="fst-nut-002-003"></a>[FST-NUT-002-003](../cad/placement-index.md#fst-nut-002-003) · <a name="fst-nut-002-004"></a>[FST-NUT-002-004](../cad/placement-index.md#fst-nut-002-004) · <a name="fst-nut-002-005"></a>[FST-NUT-002-005](../cad/placement-index.md#fst-nut-002-005) · <a name="fst-nut-002-006"></a>[FST-NUT-002-006](../cad/placement-index.md#fst-nut-002-006) · <a name="fst-nut-002-007"></a>[FST-NUT-002-007](../cad/placement-index.md#fst-nut-002-007) · <a name="fst-nut-002-008"></a>[FST-NUT-002-008](../cad/placement-index.md#fst-nut-002-008) · <a name="fst-nut-002-009"></a>[FST-NUT-002-009](../cad/placement-index.md#fst-nut-002-009) · <a name="fst-nut-002-010"></a>[FST-NUT-002-010](../cad/placement-index.md#fst-nut-002-010) · <a name="fst-nut-002-011"></a>[FST-NUT-002-011](../cad/placement-index.md#fst-nut-002-011) · <a name="fst-nut-002-012"></a>[FST-NUT-002-012](../cad/placement-index.md#fst-nut-002-012) · <a name="fst-nut-002-013"></a>[FST-NUT-002-013](../cad/placement-index.md#fst-nut-002-013) · <a name="fst-nut-002-014"></a>[FST-NUT-002-014](../cad/placement-index.md#fst-nut-002-014) · <a name="fst-nut-002-015"></a>[FST-NUT-002-015](../cad/placement-index.md#fst-nut-002-015) · <a name="fst-nut-002-016"></a>[FST-NUT-002-016](../cad/placement-index.md#fst-nut-002-016) · <a name="fst-nut-002-017"></a>[FST-NUT-002-017](../cad/placement-index.md#fst-nut-002-017) · <a name="fst-nut-002-018"></a>[FST-NUT-002-018](../cad/placement-index.md#fst-nut-002-018) · <a name="fst-nut-002-019"></a>[FST-NUT-002-019](../cad/placement-index.md#fst-nut-002-019) · <a name="fst-nut-002-020"></a>[FST-NUT-002-020](../cad/placement-index.md#fst-nut-002-020) · <a name="fst-nut-002-021"></a>[FST-NUT-002-021](../cad/placement-index.md#fst-nut-002-021) · <a name="fst-nut-002-022"></a>[FST-NUT-002-022](../cad/placement-index.md#fst-nut-002-022)
 
-[Download local part geometry](../cad/models/FST-NUT-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -426,7 +424,7 @@ M5 drop-in nut for a 6 mm profile slot.
 
 **Used in** · <a name="fst-nut-003-001"></a>[FST-NUT-003-001](../cad/placement-index.md#fst-nut-003-001) · <a name="fst-nut-003-002"></a>[FST-NUT-003-002](../cad/placement-index.md#fst-nut-003-002) · <a name="fst-nut-003-003"></a>[FST-NUT-003-003](../cad/placement-index.md#fst-nut-003-003) · <a name="fst-nut-003-004"></a>[FST-NUT-003-004](../cad/placement-index.md#fst-nut-003-004) · <a name="fst-nut-003-005"></a>[FST-NUT-003-005](../cad/placement-index.md#fst-nut-003-005) · <a name="fst-nut-003-006"></a>[FST-NUT-003-006](../cad/placement-index.md#fst-nut-003-006) · <a name="fst-nut-003-007"></a>[FST-NUT-003-007](../cad/placement-index.md#fst-nut-003-007) · <a name="fst-nut-003-008"></a>[FST-NUT-003-008](../cad/placement-index.md#fst-nut-003-008) · <a name="fst-nut-003-009"></a>[FST-NUT-003-009](../cad/placement-index.md#fst-nut-003-009) · <a name="fst-nut-003-010"></a>[FST-NUT-003-010](../cad/placement-index.md#fst-nut-003-010) · <a name="fst-nut-003-011"></a>[FST-NUT-003-011](../cad/placement-index.md#fst-nut-003-011) · <a name="fst-nut-003-012"></a>[FST-NUT-003-012](../cad/placement-index.md#fst-nut-003-012) · <a name="fst-nut-003-013"></a>[FST-NUT-003-013](../cad/placement-index.md#fst-nut-003-013) · <a name="fst-nut-003-014"></a>[FST-NUT-003-014](../cad/placement-index.md#fst-nut-003-014) · <a name="fst-nut-003-015"></a>[FST-NUT-003-015](../cad/placement-index.md#fst-nut-003-015) · <a name="fst-nut-003-016"></a>[FST-NUT-003-016](../cad/placement-index.md#fst-nut-003-016) · <a name="fst-nut-003-017"></a>[FST-NUT-003-017](../cad/placement-index.md#fst-nut-003-017) · <a name="fst-nut-003-018"></a>[FST-NUT-003-018](../cad/placement-index.md#fst-nut-003-018) · <a name="fst-nut-003-019"></a>[FST-NUT-003-019](../cad/placement-index.md#fst-nut-003-019) · <a name="fst-nut-003-020"></a>[FST-NUT-003-020](../cad/placement-index.md#fst-nut-003-020) · <a name="fst-nut-003-021"></a>[FST-NUT-003-021](../cad/placement-index.md#fst-nut-003-021) · <a name="fst-nut-003-022"></a>[FST-NUT-003-022](../cad/placement-index.md#fst-nut-003-022) · <a name="fst-nut-003-023"></a>[FST-NUT-003-023](../cad/placement-index.md#fst-nut-003-023) · <a name="fst-nut-003-024"></a>[FST-NUT-003-024](../cad/placement-index.md#fst-nut-003-024) · <a name="fst-nut-003-025"></a>[FST-NUT-003-025](../cad/placement-index.md#fst-nut-003-025) · <a name="fst-nut-003-026"></a>[FST-NUT-003-026](../cad/placement-index.md#fst-nut-003-026) · <a name="fst-nut-003-027"></a>[FST-NUT-003-027](../cad/placement-index.md#fst-nut-003-027) · <a name="fst-nut-003-028"></a>[FST-NUT-003-028](../cad/placement-index.md#fst-nut-003-028) · <a name="fst-nut-003-029"></a>[FST-NUT-003-029](../cad/placement-index.md#fst-nut-003-029) · <a name="fst-nut-003-030"></a>[FST-NUT-003-030](../cad/placement-index.md#fst-nut-003-030) · <a name="fst-nut-003-031"></a>[FST-NUT-003-031](../cad/placement-index.md#fst-nut-003-031) · <a name="fst-nut-003-032"></a>[FST-NUT-003-032](../cad/placement-index.md#fst-nut-003-032) · <a name="fst-nut-003-033"></a>[FST-NUT-003-033](../cad/placement-index.md#fst-nut-003-033) · <a name="fst-nut-003-034"></a>[FST-NUT-003-034](../cad/placement-index.md#fst-nut-003-034) · <a name="fst-nut-003-035"></a>[FST-NUT-003-035](../cad/placement-index.md#fst-nut-003-035) · <a name="fst-nut-003-036"></a>[FST-NUT-003-036](../cad/placement-index.md#fst-nut-003-036) · <a name="fst-nut-003-037"></a>[FST-NUT-003-037](../cad/placement-index.md#fst-nut-003-037) · <a name="fst-nut-003-038"></a>[FST-NUT-003-038](../cad/placement-index.md#fst-nut-003-038) · <a name="fst-nut-003-039"></a>[FST-NUT-003-039](../cad/placement-index.md#fst-nut-003-039) · <a name="fst-nut-003-040"></a>[FST-NUT-003-040](../cad/placement-index.md#fst-nut-003-040) · <a name="fst-nut-003-041"></a>[FST-NUT-003-041](../cad/placement-index.md#fst-nut-003-041) · <a name="fst-nut-003-042"></a>[FST-NUT-003-042](../cad/placement-index.md#fst-nut-003-042) · <a name="fst-nut-003-043"></a>[FST-NUT-003-043](../cad/placement-index.md#fst-nut-003-043)
 
-[Download local part geometry](../cad/models/FST-NUT-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -452,7 +450,7 @@ Ordinary M3 hex nut in the printed controller carrier pocket. The nominal board 
 
 **Used in** · <a name="fst-nut-004-001"></a>[FST-NUT-004-001](../cad/placement-index.md#fst-nut-004-001) · <a name="fst-nut-004-002"></a>[FST-NUT-004-002](../cad/placement-index.md#fst-nut-004-002) · <a name="fst-nut-004-003"></a>[FST-NUT-004-003](../cad/placement-index.md#fst-nut-004-003) · <a name="fst-nut-004-004"></a>[FST-NUT-004-004](../cad/placement-index.md#fst-nut-004-004) · <a name="fst-nut-004-005"></a>[FST-NUT-004-005](../cad/placement-index.md#fst-nut-004-005) · <a name="fst-nut-004-006"></a>[FST-NUT-004-006](../cad/placement-index.md#fst-nut-004-006)
 
-[Download local part geometry](../cad/models/FST-NUT-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-004.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -474,7 +472,7 @@ M2 hex nut. M2×16 and M2×20 design support with matching M2 nuts and washers. 
 
 **Used in** · <a name="fst-nut-005-001"></a>[FST-NUT-005-001](../cad/placement-index.md#fst-nut-005-001) · <a name="fst-nut-005-002"></a>[FST-NUT-005-002](../cad/placement-index.md#fst-nut-005-002) · <a name="fst-nut-005-003"></a>[FST-NUT-005-003](../cad/placement-index.md#fst-nut-005-003) · <a name="fst-nut-005-004"></a>[FST-NUT-005-004](../cad/placement-index.md#fst-nut-005-004)
 
-[Download local part geometry](../cad/models/FST-NUT-005.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-005.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -496,7 +494,7 @@ M4 jam nut.
 
 **Used in** · <a name="fst-nut-006-001"></a>[FST-NUT-006-001](../cad/placement-index.md#fst-nut-006-001)
 
-[Download local part geometry](../cad/models/FST-NUT-006.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-006.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -514,7 +512,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="fst-nut-007-001"></a>[FST-NUT-007-001](../cad/placement-index.md#fst-nut-007-001) · <a name="fst-nut-007-002"></a>[FST-NUT-007-002](../cad/placement-index.md#fst-nut-007-002)
 
-[Download local part geometry](../cad/models/FST-NUT-007.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-NUT-007.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -556,7 +554,7 @@ M4 × 25 screw.
 
 **Used in** · <a name="fst-scr-001-001"></a>[FST-SCR-001-001](../cad/placement-index.md#fst-scr-001-001) · <a name="fst-scr-001-002"></a>[FST-SCR-001-002](../cad/placement-index.md#fst-scr-001-002)
 
-[Download local part geometry](../cad/models/FST-SCR-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -574,7 +572,7 @@ M5×8, 1 mm washer and T6 M5 profile nut. Includes eight visible bracket positio
 
 **Used in** · <a name="fst-scr-002-001"></a>[FST-SCR-002-001](../cad/placement-index.md#fst-scr-002-001) · <a name="fst-scr-002-002"></a>[FST-SCR-002-002](../cad/placement-index.md#fst-scr-002-002) · <a name="fst-scr-002-003"></a>[FST-SCR-002-003](../cad/placement-index.md#fst-scr-002-003) · <a name="fst-scr-002-004"></a>[FST-SCR-002-004](../cad/placement-index.md#fst-scr-002-004) · <a name="fst-scr-002-005"></a>[FST-SCR-002-005](../cad/placement-index.md#fst-scr-002-005) · <a name="fst-scr-002-006"></a>[FST-SCR-002-006](../cad/placement-index.md#fst-scr-002-006) · <a name="fst-scr-002-007"></a>[FST-SCR-002-007](../cad/placement-index.md#fst-scr-002-007) · <a name="fst-scr-002-008"></a>[FST-SCR-002-008](../cad/placement-index.md#fst-scr-002-008) · <a name="fst-scr-002-009"></a>[FST-SCR-002-009](../cad/placement-index.md#fst-scr-002-009) · <a name="fst-scr-002-010"></a>[FST-SCR-002-010](../cad/placement-index.md#fst-scr-002-010) · <a name="fst-scr-002-011"></a>[FST-SCR-002-011](../cad/placement-index.md#fst-scr-002-011) · <a name="fst-scr-002-012"></a>[FST-SCR-002-012](../cad/placement-index.md#fst-scr-002-012) · <a name="fst-scr-002-013"></a>[FST-SCR-002-013](../cad/placement-index.md#fst-scr-002-013) · <a name="fst-scr-002-014"></a>[FST-SCR-002-014](../cad/placement-index.md#fst-scr-002-014) · <a name="fst-scr-002-015"></a>[FST-SCR-002-015](../cad/placement-index.md#fst-scr-002-015) · <a name="fst-scr-002-016"></a>[FST-SCR-002-016](../cad/placement-index.md#fst-scr-002-016) · <a name="fst-scr-002-017"></a>[FST-SCR-002-017](../cad/placement-index.md#fst-scr-002-017) · <a name="fst-scr-002-018"></a>[FST-SCR-002-018](../cad/placement-index.md#fst-scr-002-018) · <a name="fst-scr-002-019"></a>[FST-SCR-002-019](../cad/placement-index.md#fst-scr-002-019) · <a name="fst-scr-002-020"></a>[FST-SCR-002-020](../cad/placement-index.md#fst-scr-002-020) · <a name="fst-scr-002-021"></a>[FST-SCR-002-021](../cad/placement-index.md#fst-scr-002-021) · <a name="fst-scr-002-022"></a>[FST-SCR-002-022](../cad/placement-index.md#fst-scr-002-022) · <a name="fst-scr-002-023"></a>[FST-SCR-002-023](../cad/placement-index.md#fst-scr-002-023) · <a name="fst-scr-002-024"></a>[FST-SCR-002-024](../cad/placement-index.md#fst-scr-002-024) · <a name="fst-scr-002-025"></a>[FST-SCR-002-025](../cad/placement-index.md#fst-scr-002-025) · <a name="fst-scr-002-026"></a>[FST-SCR-002-026](../cad/placement-index.md#fst-scr-002-026) · <a name="fst-scr-002-027"></a>[FST-SCR-002-027](../cad/placement-index.md#fst-scr-002-027) · <a name="fst-scr-002-028"></a>[FST-SCR-002-028](../cad/placement-index.md#fst-scr-002-028) · <a name="fst-scr-002-029"></a>[FST-SCR-002-029](../cad/placement-index.md#fst-scr-002-029) · <a name="fst-scr-002-030"></a>[FST-SCR-002-030](../cad/placement-index.md#fst-scr-002-030) · <a name="fst-scr-002-031"></a>[FST-SCR-002-031](../cad/placement-index.md#fst-scr-002-031) · <a name="fst-scr-002-032"></a>[FST-SCR-002-032](../cad/placement-index.md#fst-scr-002-032) · <a name="fst-scr-002-033"></a>[FST-SCR-002-033](../cad/placement-index.md#fst-scr-002-033) · <a name="fst-scr-002-034"></a>[FST-SCR-002-034](../cad/placement-index.md#fst-scr-002-034) · <a name="fst-scr-002-035"></a>[FST-SCR-002-035](../cad/placement-index.md#fst-scr-002-035) · <a name="fst-scr-002-036"></a>[FST-SCR-002-036](../cad/placement-index.md#fst-scr-002-036) · <a name="fst-scr-002-037"></a>[FST-SCR-002-037](../cad/placement-index.md#fst-scr-002-037) · <a name="fst-scr-002-038"></a>[FST-SCR-002-038](../cad/placement-index.md#fst-scr-002-038) · <a name="fst-scr-002-039"></a>[FST-SCR-002-039](../cad/placement-index.md#fst-scr-002-039) · <a name="fst-scr-002-040"></a>[FST-SCR-002-040](../cad/placement-index.md#fst-scr-002-040)
 
-[Download local part geometry](../cad/models/FST-SCR-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -596,7 +594,7 @@ M5 × 50 screw.
 
 **Used in** · <a name="fst-scr-003-001"></a>[FST-SCR-003-001](../cad/placement-index.md#fst-scr-003-001) · <a name="fst-scr-003-002"></a>[FST-SCR-003-002](../cad/placement-index.md#fst-scr-003-002) · <a name="fst-scr-003-003"></a>[FST-SCR-003-003](../cad/placement-index.md#fst-scr-003-003)
 
-[Download local part geometry](../cad/models/FST-SCR-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -614,7 +612,7 @@ M4 × 8 screw.
 
 **Used in** · <a name="fst-scr-004-001"></a>[FST-SCR-004-001](../cad/placement-index.md#fst-scr-004-001) · <a name="fst-scr-004-002"></a>[FST-SCR-004-002](../cad/placement-index.md#fst-scr-004-002)
 
-[Download local part geometry](../cad/models/FST-SCR-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-004.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -632,7 +630,7 @@ M3×8 with 1 mm total washer stack per screw (two 0.5 mm washers). Fitted fasten
 
 **Used in** · <a name="fst-scr-005-001"></a>[FST-SCR-005-001](../cad/placement-index.md#fst-scr-005-001) · <a name="fst-scr-005-002"></a>[FST-SCR-005-002](../cad/placement-index.md#fst-scr-005-002) · <a name="fst-scr-005-003"></a>[FST-SCR-005-003](../cad/placement-index.md#fst-scr-005-003) · <a name="fst-scr-005-004"></a>[FST-SCR-005-004](../cad/placement-index.md#fst-scr-005-004) · <a name="fst-scr-005-005"></a>[FST-SCR-005-005](../cad/placement-index.md#fst-scr-005-005) · <a name="fst-scr-005-006"></a>[FST-SCR-005-006](../cad/placement-index.md#fst-scr-005-006) · <a name="fst-scr-005-007"></a>[FST-SCR-005-007](../cad/placement-index.md#fst-scr-005-007) · <a name="fst-scr-005-008"></a>[FST-SCR-005-008](../cad/placement-index.md#fst-scr-005-008)
 
-[Download local part geometry](../cad/models/FST-SCR-005.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-005.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -654,7 +652,7 @@ Nominal carriage bolt in the H bridge set (seven M5 × 20 and one M5 × 16). The
 
 **Used in** · <a name="fst-scr-006-001"></a>[FST-SCR-006-001](../cad/placement-index.md#fst-scr-006-001) · <a name="fst-scr-006-002"></a>[FST-SCR-006-002](../cad/placement-index.md#fst-scr-006-002) · <a name="fst-scr-006-003"></a>[FST-SCR-006-003](../cad/placement-index.md#fst-scr-006-003) · <a name="fst-scr-006-004"></a>[FST-SCR-006-004](../cad/placement-index.md#fst-scr-006-004) · <a name="fst-scr-006-005"></a>[FST-SCR-006-005](../cad/placement-index.md#fst-scr-006-005) · <a name="fst-scr-006-006"></a>[FST-SCR-006-006](../cad/placement-index.md#fst-scr-006-006) · <a name="fst-scr-006-007"></a>[FST-SCR-006-007](../cad/placement-index.md#fst-scr-006-007) · <a name="fst-scr-006-008"></a>[FST-SCR-006-008](../cad/placement-index.md#fst-scr-006-008) · <a name="fst-scr-006-009"></a>[FST-SCR-006-009](../cad/placement-index.md#fst-scr-006-009) · <a name="fst-scr-006-010"></a>[FST-SCR-006-010](../cad/placement-index.md#fst-scr-006-010) · <a name="fst-scr-006-011"></a>[FST-SCR-006-011](../cad/placement-index.md#fst-scr-006-011) · <a name="fst-scr-006-012"></a>[FST-SCR-006-012](../cad/placement-index.md#fst-scr-006-012) · <a name="fst-scr-006-013"></a>[FST-SCR-006-013](../cad/placement-index.md#fst-scr-006-013) · <a name="fst-scr-006-014"></a>[FST-SCR-006-014](../cad/placement-index.md#fst-scr-006-014) · <a name="fst-scr-006-015"></a>[FST-SCR-006-015](../cad/placement-index.md#fst-scr-006-015)
 
-[Download local part geometry](../cad/models/FST-SCR-006.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-006.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -676,7 +674,7 @@ Nominal M5×70 in accepted CAD. The fitted length is unknown.
 
 **Used in** · <a name="fst-scr-007-001"></a>[FST-SCR-007-001](../cad/placement-index.md#fst-scr-007-001) · <a name="fst-scr-007-002"></a>[FST-SCR-007-002](../cad/placement-index.md#fst-scr-007-002)
 
-[Download local part geometry](../cad/models/FST-SCR-007.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-007.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -698,7 +696,7 @@ Nominal carriage bolt in the H bridge set (seven M5 × 20 and one M5 × 16). The
 
 **Used in** · <a name="fst-scr-008-001"></a>[FST-SCR-008-001](../cad/placement-index.md#fst-scr-008-001)
 
-[Download local part geometry](../cad/models/FST-SCR-008.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-008.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -720,7 +718,7 @@ M4 × 35 screw.
 
 **Used in** · <a name="fst-scr-009-001"></a>[FST-SCR-009-001](../cad/placement-index.md#fst-scr-009-001) · <a name="fst-scr-009-002"></a>[FST-SCR-009-002](../cad/placement-index.md#fst-scr-009-002) · <a name="fst-scr-009-003"></a>[FST-SCR-009-003](../cad/placement-index.md#fst-scr-009-003) · <a name="fst-scr-009-004"></a>[FST-SCR-009-004](../cad/placement-index.md#fst-scr-009-004)
 
-[Download local part geometry](../cad/models/FST-SCR-009.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-009.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -738,7 +736,7 @@ M5 × 55 screw.
 
 **Used in** · <a name="fst-scr-010-001"></a>[FST-SCR-010-001](../cad/placement-index.md#fst-scr-010-001)
 
-[Download local part geometry](../cad/models/FST-SCR-010.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-010.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -756,7 +754,7 @@ M5×35 nominal; four across both interchangeable heads.
 
 **Used in** · <a name="fst-scr-011-001"></a>[FST-SCR-011-001](../cad/placement-index.md#fst-scr-011-001) · <a name="fst-scr-011-002"></a>[FST-SCR-011-002](../cad/placement-index.md#fst-scr-011-002) · <a name="fst-scr-011-003"></a>[FST-SCR-011-003](../cad/placement-index.md#fst-scr-011-003)
 
-[Download local part geometry](../cad/models/FST-SCR-011.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-011.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -778,7 +776,7 @@ M3 × 25 screw.
 
 **Used in** · <a name="fst-scr-012-001"></a>[FST-SCR-012-001](../cad/placement-index.md#fst-scr-012-001) · <a name="fst-scr-012-002"></a>[FST-SCR-012-002](../cad/placement-index.md#fst-scr-012-002)
 
-[Download local part geometry](../cad/models/FST-SCR-012.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-012.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -796,7 +794,7 @@ M3 × 10 screw.
 
 **Used in** · <a name="fst-scr-013-001"></a>[FST-SCR-013-001](../cad/placement-index.md#fst-scr-013-001)
 
-[Download local part geometry](../cad/models/FST-SCR-013.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-013.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -814,7 +812,7 @@ M2×16 and M2×20 design support with matching M2 nuts and washers. Physical H s
 
 **Used in** · <a name="fst-scr-014-001"></a>[FST-SCR-014-001](../cad/placement-index.md#fst-scr-014-001) · <a name="fst-scr-014-002"></a>[FST-SCR-014-002](../cad/placement-index.md#fst-scr-014-002) · <a name="fst-scr-014-003"></a>[FST-SCR-014-003](../cad/placement-index.md#fst-scr-014-003) · <a name="fst-scr-014-004"></a>[FST-SCR-014-004](../cad/placement-index.md#fst-scr-014-004)
 
-[Download local part geometry](../cad/models/FST-SCR-014.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-014.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -836,7 +834,7 @@ M4 × 12 screw.
 
 **Used in** · <a name="fst-scr-015-001"></a>[FST-SCR-015-001](../cad/placement-index.md#fst-scr-015-001)
 
-[Download local part geometry](../cad/models/FST-SCR-015.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-015.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -854,7 +852,7 @@ M5×45, head Ø9.5 × 2.75. Fitted length and head form are unconfirmed.
 
 **Used in** · <a name="fst-scr-016-001"></a>[FST-SCR-016-001](../cad/placement-index.md#fst-scr-016-001)
 
-[Download local part geometry](../cad/models/FST-SCR-016.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-016.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -876,7 +874,7 @@ M5 × 30 screw.
 
 **Used in** · <a name="fst-scr-017-001"></a>[FST-SCR-017-001](../cad/placement-index.md#fst-scr-017-001)
 
-[Download local part geometry](../cad/models/FST-SCR-017.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-017.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -894,7 +892,7 @@ M5×10 plus Ø10 / Ø5.5 × 0.8 washer and M5 T-nut. Hidden T-nut is unmodelled.
 
 **Used in** · <a name="fst-scr-018-001"></a>[FST-SCR-018-001](../cad/placement-index.md#fst-scr-018-001)
 
-[Download local part geometry](../cad/models/FST-SCR-018.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-018.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -916,7 +914,7 @@ M5 × 40 retention bolts for the M5 receiver, two per head.
 
 **Used in** · <a name="fst-scr-019-001"></a>[FST-SCR-019-001](../cad/placement-index.md#fst-scr-019-001) · <a name="fst-scr-019-002"></a>[FST-SCR-019-002](../cad/placement-index.md#fst-scr-019-002)
 
-[Download local part geometry](../cad/models/FST-SCR-019.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-019.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -938,7 +936,7 @@ M3 × 40 screw.
 
 **Used in** · <a name="fst-scr-020-001"></a>[FST-SCR-020-001](../cad/placement-index.md#fst-scr-020-001) · <a name="fst-scr-020-002"></a>[FST-SCR-020-002](../cad/placement-index.md#fst-scr-020-002) · <a name="fst-scr-020-003"></a>[FST-SCR-020-003](../cad/placement-index.md#fst-scr-020-003)
 
-[Download local part geometry](../cad/models/FST-SCR-020.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-020.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -956,7 +954,7 @@ Four M4 × 10 bolts fasten the metal angle brackets to the power supply.
 
 **Used in** · <a name="fst-scr-021-001"></a>[FST-SCR-021-001](../cad/placement-index.md#fst-scr-021-001) · <a name="fst-scr-021-002"></a>[FST-SCR-021-002](../cad/placement-index.md#fst-scr-021-002) · <a name="fst-scr-021-003"></a>[FST-SCR-021-003](../cad/placement-index.md#fst-scr-021-003) · <a name="fst-scr-021-004"></a>[FST-SCR-021-004](../cad/placement-index.md#fst-scr-021-004) · <a name="fst-scr-021-005"></a>[FST-SCR-021-005](../cad/placement-index.md#fst-scr-021-005) · <a name="fst-scr-021-006"></a>[FST-SCR-021-006](../cad/placement-index.md#fst-scr-021-006)
 
-[Download local part geometry](../cad/models/FST-SCR-021.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-021.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -974,7 +972,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="fst-scr-022-001"></a>[FST-SCR-022-001](../cad/placement-index.md#fst-scr-022-001) · <a name="fst-scr-022-002"></a>[FST-SCR-022-002](../cad/placement-index.md#fst-scr-022-002) · <a name="fst-scr-022-003"></a>[FST-SCR-022-003](../cad/placement-index.md#fst-scr-022-003) · <a name="fst-scr-022-004"></a>[FST-SCR-022-004](../cad/placement-index.md#fst-scr-022-004) · <a name="fst-scr-022-005"></a>[FST-SCR-022-005](../cad/placement-index.md#fst-scr-022-005) · <a name="fst-scr-022-006"></a>[FST-SCR-022-006](../cad/placement-index.md#fst-scr-022-006)
 
-[Download local part geometry](../cad/models/FST-SCR-022.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-022.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -994,7 +992,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="fst-scr-023-001"></a>[FST-SCR-023-001](../cad/placement-index.md#fst-scr-023-001) · <a name="fst-scr-023-002"></a>[FST-SCR-023-002](../cad/placement-index.md#fst-scr-023-002)
 
-[Download local part geometry](../cad/models/FST-SCR-023.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-023.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1012,7 +1010,7 @@ Secures platter gear, keyed hub and inner ring stack. Installed fastener dimensi
 
 **Used in** · <a name="fst-scr-024-001"></a>[FST-SCR-024-001](../cad/placement-index.md#fst-scr-024-001) · <a name="fst-scr-024-002"></a>[FST-SCR-024-002](../cad/placement-index.md#fst-scr-024-002) · <a name="fst-scr-024-003"></a>[FST-SCR-024-003](../cad/placement-index.md#fst-scr-024-003)
 
-[Download local part geometry](../cad/models/FST-SCR-024.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-024.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1034,7 +1032,7 @@ M5 × 25 screw.
 
 **Used in** · <a name="fst-scr-025-001"></a>[FST-SCR-025-001](../cad/placement-index.md#fst-scr-025-001) · <a name="fst-scr-025-002"></a>[FST-SCR-025-002](../cad/placement-index.md#fst-scr-025-002) · <a name="fst-scr-025-003"></a>[FST-SCR-025-003](../cad/placement-index.md#fst-scr-025-003) · <a name="fst-scr-025-004"></a>[FST-SCR-025-004](../cad/placement-index.md#fst-scr-025-004) · <a name="fst-scr-025-005"></a>[FST-SCR-025-005](../cad/placement-index.md#fst-scr-025-005) · <a name="fst-scr-025-006"></a>[FST-SCR-025-006](../cad/placement-index.md#fst-scr-025-006)
 
-[Download local part geometry](../cad/models/FST-SCR-025.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-025.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1052,7 +1050,7 @@ Theta skirt lip screw, dimensions unconfirmed.
 
 **Used in** · <a name="fst-scr-026-001"></a>[FST-SCR-026-001](../cad/placement-index.md#fst-scr-026-001) · <a name="fst-scr-026-002"></a>[FST-SCR-026-002](../cad/placement-index.md#fst-scr-026-002) · <a name="fst-scr-026-003"></a>[FST-SCR-026-003](../cad/placement-index.md#fst-scr-026-003)
 
-[Download local part geometry](../cad/models/FST-SCR-026.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-026.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1070,7 +1068,7 @@ CAD uses a Ø4 × 12 mm envelope for the 4 wood screws securing the PSU angles. 
 
 **Used in** · <a name="fst-scr-027-001"></a>[FST-SCR-027-001](../cad/placement-index.md#fst-scr-027-001) · <a name="fst-scr-027-002"></a>[FST-SCR-027-002](../cad/placement-index.md#fst-scr-027-002) · <a name="fst-scr-027-003"></a>[FST-SCR-027-003](../cad/placement-index.md#fst-scr-027-003) · <a name="fst-scr-027-004"></a>[FST-SCR-027-004](../cad/placement-index.md#fst-scr-027-004)
 
-[Download local part geometry](../cad/models/FST-SCR-027.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-027.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1120,7 +1118,7 @@ CAM-M02 fitting proposal uses four M1.6 × 16 mm screws. The physical fixing and
 
 **How to obtain** · Existing stock
 
-[Download local part geometry](../cad/models/FST-SCR-030.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SCR-030.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Nominal collision envelope using the proposed Ø1.6 × 16 mm shank and Ø3 × 1.6 mm cap. Thread and drive are omitted. Actual screw stock and head geometry are unverified.
 
@@ -1144,7 +1142,7 @@ Steel top-block spacer stack, 5 mm.
 
 **Used in** · <a name="fst-spc-001-001"></a>[FST-SPC-001-001](../cad/placement-index.md#fst-spc-001-001) · <a name="fst-spc-001-002"></a>[FST-SPC-001-002](../cad/placement-index.md#fst-spc-001-002) · <a name="fst-spc-001-003"></a>[FST-SPC-001-003](../cad/placement-index.md#fst-spc-001-003)
 
-[Download local part geometry](../cad/models/FST-SPC-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-SPC-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1164,7 +1162,7 @@ M4 washer, nominal stack.
 
 **Used in** · <a name="fst-wsh-001-001"></a>[FST-WSH-001-001](../cad/placement-index.md#fst-wsh-001-001) · <a name="fst-wsh-001-002"></a>[FST-WSH-001-002](../cad/placement-index.md#fst-wsh-001-002) · <a name="fst-wsh-001-003"></a>[FST-WSH-001-003](../cad/placement-index.md#fst-wsh-001-003) · <a name="fst-wsh-001-004"></a>[FST-WSH-001-004](../cad/placement-index.md#fst-wsh-001-004)
 
-[Download local part geometry](../cad/models/FST-WSH-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1182,7 +1180,7 @@ M5 washer, nominal stack.
 
 **Used in** · <a name="fst-wsh-002-001"></a>[FST-WSH-002-001](../cad/placement-index.md#fst-wsh-002-001) · <a name="fst-wsh-002-002"></a>[FST-WSH-002-002](../cad/placement-index.md#fst-wsh-002-002)
 
-[Download local part geometry](../cad/models/FST-WSH-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1200,7 +1198,7 @@ M3 washer, nominal stack.
 
 **Used in** · <a name="fst-wsh-003-001"></a>[FST-WSH-003-001](../cad/placement-index.md#fst-wsh-003-001) · <a name="fst-wsh-003-002"></a>[FST-WSH-003-002](../cad/placement-index.md#fst-wsh-003-002) · <a name="fst-wsh-003-003"></a>[FST-WSH-003-003](../cad/placement-index.md#fst-wsh-003-003) · <a name="fst-wsh-003-004"></a>[FST-WSH-003-004](../cad/placement-index.md#fst-wsh-003-004)
 
-[Download local part geometry](../cad/models/FST-WSH-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1218,7 +1216,7 @@ M4 washer, dimensions unconfirmed.
 
 **Used in** · <a name="fst-wsh-004-001"></a>[FST-WSH-004-001](../cad/placement-index.md#fst-wsh-004-001) · <a name="fst-wsh-004-002"></a>[FST-WSH-004-002](../cad/placement-index.md#fst-wsh-004-002) · <a name="fst-wsh-004-003"></a>[FST-WSH-004-003](../cad/placement-index.md#fst-wsh-004-003) · <a name="fst-wsh-004-004"></a>[FST-WSH-004-004](../cad/placement-index.md#fst-wsh-004-004) · <a name="fst-wsh-004-005"></a>[FST-WSH-004-005](../cad/placement-index.md#fst-wsh-004-005) · <a name="fst-wsh-004-006"></a>[FST-WSH-004-006](../cad/placement-index.md#fst-wsh-004-006) · <a name="fst-wsh-004-007"></a>[FST-WSH-004-007](../cad/placement-index.md#fst-wsh-004-007) · <a name="fst-wsh-004-008"></a>[FST-WSH-004-008](../cad/placement-index.md#fst-wsh-004-008)
 
-[Download local part geometry](../cad/models/FST-WSH-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-004.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1236,7 +1234,7 @@ M3 washer, 0.5 mm thick. M3×8 with 1 mm total washer stack per screw (two 0.5 m
 
 **Used in** · <a name="fst-wsh-005-001"></a>[FST-WSH-005-001](../cad/placement-index.md#fst-wsh-005-001) · <a name="fst-wsh-005-002"></a>[FST-WSH-005-002](../cad/placement-index.md#fst-wsh-005-002) · <a name="fst-wsh-005-003"></a>[FST-WSH-005-003](../cad/placement-index.md#fst-wsh-005-003) · <a name="fst-wsh-005-004"></a>[FST-WSH-005-004](../cad/placement-index.md#fst-wsh-005-004)
 
-[Download local part geometry](../cad/models/FST-WSH-005.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-005.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1258,7 +1256,7 @@ M5 washer, 1 mm thick. M5×8, 1 mm washer and T6 M5 profile nut. Includes eight 
 
 **Used in** · <a name="fst-wsh-006-001"></a>[FST-WSH-006-001](../cad/placement-index.md#fst-wsh-006-001) · <a name="fst-wsh-006-002"></a>[FST-WSH-006-002](../cad/placement-index.md#fst-wsh-006-002) · <a name="fst-wsh-006-003"></a>[FST-WSH-006-003](../cad/placement-index.md#fst-wsh-006-003) · <a name="fst-wsh-006-004"></a>[FST-WSH-006-004](../cad/placement-index.md#fst-wsh-006-004) · <a name="fst-wsh-006-005"></a>[FST-WSH-006-005](../cad/placement-index.md#fst-wsh-006-005) · <a name="fst-wsh-006-006"></a>[FST-WSH-006-006](../cad/placement-index.md#fst-wsh-006-006) · <a name="fst-wsh-006-007"></a>[FST-WSH-006-007](../cad/placement-index.md#fst-wsh-006-007) · <a name="fst-wsh-006-008"></a>[FST-WSH-006-008](../cad/placement-index.md#fst-wsh-006-008) · <a name="fst-wsh-006-009"></a>[FST-WSH-006-009](../cad/placement-index.md#fst-wsh-006-009) · <a name="fst-wsh-006-010"></a>[FST-WSH-006-010](../cad/placement-index.md#fst-wsh-006-010) · <a name="fst-wsh-006-011"></a>[FST-WSH-006-011](../cad/placement-index.md#fst-wsh-006-011) · <a name="fst-wsh-006-012"></a>[FST-WSH-006-012](../cad/placement-index.md#fst-wsh-006-012) · <a name="fst-wsh-006-013"></a>[FST-WSH-006-013](../cad/placement-index.md#fst-wsh-006-013) · <a name="fst-wsh-006-014"></a>[FST-WSH-006-014](../cad/placement-index.md#fst-wsh-006-014) · <a name="fst-wsh-006-015"></a>[FST-WSH-006-015](../cad/placement-index.md#fst-wsh-006-015) · <a name="fst-wsh-006-016"></a>[FST-WSH-006-016](../cad/placement-index.md#fst-wsh-006-016) · <a name="fst-wsh-006-017"></a>[FST-WSH-006-017](../cad/placement-index.md#fst-wsh-006-017) · <a name="fst-wsh-006-018"></a>[FST-WSH-006-018](../cad/placement-index.md#fst-wsh-006-018) · <a name="fst-wsh-006-019"></a>[FST-WSH-006-019](../cad/placement-index.md#fst-wsh-006-019) · <a name="fst-wsh-006-020"></a>[FST-WSH-006-020](../cad/placement-index.md#fst-wsh-006-020) · <a name="fst-wsh-006-021"></a>[FST-WSH-006-021](../cad/placement-index.md#fst-wsh-006-021) · <a name="fst-wsh-006-022"></a>[FST-WSH-006-022](../cad/placement-index.md#fst-wsh-006-022) · <a name="fst-wsh-006-023"></a>[FST-WSH-006-023](../cad/placement-index.md#fst-wsh-006-023) · <a name="fst-wsh-006-024"></a>[FST-WSH-006-024](../cad/placement-index.md#fst-wsh-006-024)
 
-[Download local part geometry](../cad/models/FST-WSH-006.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-006.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1280,7 +1278,7 @@ M5 washer, dimensions unconfirmed.
 
 **Used in** · <a name="fst-wsh-007-001"></a>[FST-WSH-007-001](../cad/placement-index.md#fst-wsh-007-001) · <a name="fst-wsh-007-002"></a>[FST-WSH-007-002](../cad/placement-index.md#fst-wsh-007-002) · <a name="fst-wsh-007-003"></a>[FST-WSH-007-003](../cad/placement-index.md#fst-wsh-007-003) · <a name="fst-wsh-007-004"></a>[FST-WSH-007-004](../cad/placement-index.md#fst-wsh-007-004) · <a name="fst-wsh-007-005"></a>[FST-WSH-007-005](../cad/placement-index.md#fst-wsh-007-005) · <a name="fst-wsh-007-006"></a>[FST-WSH-007-006](../cad/placement-index.md#fst-wsh-007-006) · <a name="fst-wsh-007-007"></a>[FST-WSH-007-007](../cad/placement-index.md#fst-wsh-007-007) · <a name="fst-wsh-007-008"></a>[FST-WSH-007-008](../cad/placement-index.md#fst-wsh-007-008) · <a name="fst-wsh-007-009"></a>[FST-WSH-007-009](../cad/placement-index.md#fst-wsh-007-009) · <a name="fst-wsh-007-010"></a>[FST-WSH-007-010](../cad/placement-index.md#fst-wsh-007-010) · <a name="fst-wsh-007-011"></a>[FST-WSH-007-011](../cad/placement-index.md#fst-wsh-007-011) · <a name="fst-wsh-007-012"></a>[FST-WSH-007-012](../cad/placement-index.md#fst-wsh-007-012) · <a name="fst-wsh-007-013"></a>[FST-WSH-007-013](../cad/placement-index.md#fst-wsh-007-013) · <a name="fst-wsh-007-014"></a>[FST-WSH-007-014](../cad/placement-index.md#fst-wsh-007-014) · <a name="fst-wsh-007-015"></a>[FST-WSH-007-015](../cad/placement-index.md#fst-wsh-007-015) · <a name="fst-wsh-007-016"></a>[FST-WSH-007-016](../cad/placement-index.md#fst-wsh-007-016) · <a name="fst-wsh-007-017"></a>[FST-WSH-007-017](../cad/placement-index.md#fst-wsh-007-017) · <a name="fst-wsh-007-018"></a>[FST-WSH-007-018](../cad/placement-index.md#fst-wsh-007-018) · <a name="fst-wsh-007-019"></a>[FST-WSH-007-019](../cad/placement-index.md#fst-wsh-007-019) · <a name="fst-wsh-007-020"></a>[FST-WSH-007-020](../cad/placement-index.md#fst-wsh-007-020) · <a name="fst-wsh-007-021"></a>[FST-WSH-007-021](../cad/placement-index.md#fst-wsh-007-021) · <a name="fst-wsh-007-022"></a>[FST-WSH-007-022](../cad/placement-index.md#fst-wsh-007-022) · <a name="fst-wsh-007-023"></a>[FST-WSH-007-023](../cad/placement-index.md#fst-wsh-007-023) · <a name="fst-wsh-007-024"></a>[FST-WSH-007-024](../cad/placement-index.md#fst-wsh-007-024) · <a name="fst-wsh-007-025"></a>[FST-WSH-007-025](../cad/placement-index.md#fst-wsh-007-025) · <a name="fst-wsh-007-026"></a>[FST-WSH-007-026](../cad/placement-index.md#fst-wsh-007-026) · <a name="fst-wsh-007-027"></a>[FST-WSH-007-027](../cad/placement-index.md#fst-wsh-007-027) · <a name="fst-wsh-007-028"></a>[FST-WSH-007-028](../cad/placement-index.md#fst-wsh-007-028) · <a name="fst-wsh-007-029"></a>[FST-WSH-007-029](../cad/placement-index.md#fst-wsh-007-029) · <a name="fst-wsh-007-030"></a>[FST-WSH-007-030](../cad/placement-index.md#fst-wsh-007-030) · <a name="fst-wsh-007-031"></a>[FST-WSH-007-031](../cad/placement-index.md#fst-wsh-007-031) · <a name="fst-wsh-007-032"></a>[FST-WSH-007-032](../cad/placement-index.md#fst-wsh-007-032) · <a name="fst-wsh-007-033"></a>[FST-WSH-007-033](../cad/placement-index.md#fst-wsh-007-033) · <a name="fst-wsh-007-034"></a>[FST-WSH-007-034](../cad/placement-index.md#fst-wsh-007-034)
 
-[Download local part geometry](../cad/models/FST-WSH-007.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-007.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1298,7 +1296,7 @@ M3 washer, OD 7 / 0.5 mm (see CAD).
 
 **Used in** · <a name="fst-wsh-008-001"></a>[FST-WSH-008-001](../cad/placement-index.md#fst-wsh-008-001) · <a name="fst-wsh-008-002"></a>[FST-WSH-008-002](../cad/placement-index.md#fst-wsh-008-002) · <a name="fst-wsh-008-003"></a>[FST-WSH-008-003](../cad/placement-index.md#fst-wsh-008-003) · <a name="fst-wsh-008-004"></a>[FST-WSH-008-004](../cad/placement-index.md#fst-wsh-008-004)
 
-[Download local part geometry](../cad/models/FST-WSH-008.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-008.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1316,7 +1314,7 @@ M2 washer, dimensions unconfirmed.
 
 **Used in** · <a name="fst-wsh-009-001"></a>[FST-WSH-009-001](../cad/placement-index.md#fst-wsh-009-001) · <a name="fst-wsh-009-002"></a>[FST-WSH-009-002](../cad/placement-index.md#fst-wsh-009-002) · <a name="fst-wsh-009-003"></a>[FST-WSH-009-003](../cad/placement-index.md#fst-wsh-009-003) · <a name="fst-wsh-009-004"></a>[FST-WSH-009-004](../cad/placement-index.md#fst-wsh-009-004)
 
-[Download local part geometry](../cad/models/FST-WSH-009.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-009.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1334,7 +1332,7 @@ M5 washer, 1.5 mm stack.
 
 **Used in** · <a name="fst-wsh-010-001"></a>[FST-WSH-010-001](../cad/placement-index.md#fst-wsh-010-001)
 
-[Download local part geometry](../cad/models/FST-WSH-010.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-010.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1352,7 +1350,7 @@ M5×10 plus Ø10 / Ø5.5 × 0.8 washer and M5 T-nut. Hidden T-nut is unmodelled.
 
 **Used in** · <a name="fst-wsh-011-001"></a>[FST-WSH-011-001](../cad/placement-index.md#fst-wsh-011-001)
 
-[Download local part geometry](../cad/models/FST-WSH-011.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-011.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1375,7 +1373,7 @@ M3 washer, dimensions unconfirmed.
 
 **Used in** · <a name="fst-wsh-012-001"></a>[FST-WSH-012-001](../cad/placement-index.md#fst-wsh-012-001) · <a name="fst-wsh-012-002"></a>[FST-WSH-012-002](../cad/placement-index.md#fst-wsh-012-002) · <a name="fst-wsh-012-003"></a>[FST-WSH-012-003](../cad/placement-index.md#fst-wsh-012-003)
 
-[Download local part geometry](../cad/models/FST-WSH-012.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-012.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1393,7 +1391,7 @@ M3 washer, 1 mm thick.
 
 **Used in** · <a name="fst-wsh-013-001"></a>[FST-WSH-013-001](../cad/placement-index.md#fst-wsh-013-001) · <a name="fst-wsh-013-002"></a>[FST-WSH-013-002](../cad/placement-index.md#fst-wsh-013-002) · <a name="fst-wsh-013-003"></a>[FST-WSH-013-003](../cad/placement-index.md#fst-wsh-013-003) · <a name="fst-wsh-013-004"></a>[FST-WSH-013-004](../cad/placement-index.md#fst-wsh-013-004)
 
-[Download local part geometry](../cad/models/FST-WSH-013.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-013.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1411,7 +1409,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="fst-wsh-014-001"></a>[FST-WSH-014-001](../cad/placement-index.md#fst-wsh-014-001) · <a name="fst-wsh-014-002"></a>[FST-WSH-014-002](../cad/placement-index.md#fst-wsh-014-002) · <a name="fst-wsh-014-003"></a>[FST-WSH-014-003](../cad/placement-index.md#fst-wsh-014-003) · <a name="fst-wsh-014-004"></a>[FST-WSH-014-004](../cad/placement-index.md#fst-wsh-014-004) · <a name="fst-wsh-014-005"></a>[FST-WSH-014-005](../cad/placement-index.md#fst-wsh-014-005) · <a name="fst-wsh-014-006"></a>[FST-WSH-014-006](../cad/placement-index.md#fst-wsh-014-006)
 
-[Download local part geometry](../cad/models/FST-WSH-014.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/FST-WSH-014.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1427,7 +1425,7 @@ Alternative converter with a nominal 9–24 V DC input and a 5 V / 5 A USB-C PD 
 
 **How to obtain** · Candidate supplier
 
-[Download local part geometry](../cad/models/PWR-CNV-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/PWR-CNV-001.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference for the proposed converter. Two provisional envelope solids represent the 55 × 44 mm board and its cooling/plug allowance.
 
@@ -1449,15 +1447,15 @@ Marked AC-14 10 A 250 V. 26.5×20.2 opening, 1.2 mm lip. Exact manufacturer unkn
 
 **Used in** · <a name="pwr-inl-001-001"></a>[PWR-INL-001-001](../cad/placement-index.md#pwr-inl-001-001)
 
-[Download local part geometry](../cad/models/PWR-INL-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/PWR-INL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-AC-14 fitting reference. Front rim and rigid body dimensions were measured. Socket profile and contact layout are nominal. Rear tabs are nominal 6.3 × 0.8 mm.
+AC-14 fitting reference. Front rim and rigid body dimensions were measured. Socket profile and contact layout are nominal. Rear tabs are nominal 6.3 × 0.8 mm. · `models/library/PWR-INL-001-library.f3d`
 
-[PWR-INL-001-library.f3d](../cad/models/library/PWR-INL-001-library.f3d) · [PWR-INL-001-library.step](../cad/models/library/PWR-INL-001-library.step)
+AC-14 fitting reference. Front rim and rigid body dimensions were measured. Socket profile and contact layout are nominal. Rear tabs are nominal 6.3 × 0.8 mm. · `models/library/PWR-INL-001-library.step`
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 
@@ -1475,15 +1473,13 @@ Nameplate: 110/220 V AC ±15% input, 12 V DC / 30 A output. Exact manufacturer d
 
 **Used in** · <a name="pwr-psu-001-001"></a>[PWR-PSU-001-001](../cad/placement-index.md#pwr-psu-001-001)
 
-[Download local part geometry](../cad/models/PWR-PSU-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/PWR-PSU-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Library source with the measured bottom openings and edge gaps. Thread and insertion depth are unverified.
-
-[PWR-PSU-001-measured-bottom.f3d](../cad/models/library/PWR-PSU-001-measured-bottom.f3d)
+Library source with the measured bottom openings and edge gaps. Thread and insertion depth are unverified. · `models/library/PWR-PSU-001-measured-bottom.f3d`
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 
@@ -1521,7 +1517,7 @@ DMM-1118 V1.0 PCB 25×25×1 mm, Ø2 mounting holes, approximate 21 mm square pit
 
 **Used in** · <a name="sen-cam-001-001"></a>[SEN-CAM-001-001](../wiring/connections.md#sen-cam-001-001)
 
-[Download local part geometry](../cad/models/SEN-CAM-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/SEN-CAM-001.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. V1 measured PCB/lens envelope; donor camera used on the machine and absent from the assembly snapshot.
 
@@ -1541,19 +1537,15 @@ Device reports OAK-D-PRO-AF / DM9098. Standard OAK-D Pro enclosure model from Lu
 
 **Used in** · <a name="sen-cam-002-001"></a>[SEN-CAM-002-001](../cad/placement-index.md#sen-cam-002-001)
 
-[Download local part geometry](../cad/models/SEN-CAM-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/SEN-CAM-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Native supplier-import enclosure library v1. The source model carries no parametric construction history.
+Native supplier-import enclosure library v1. The source model carries no parametric construction history. · `models/library/SEN-CAM-002-library.f3d`
 
-[SEN-CAM-002-library.f3d](../cad/models/library/SEN-CAM-002-library.f3d)
-
-Original supplier enclosure STEP from Luxonis. Its SHA-256 is recorded in the host source manifest. Supplier redistribution terms await review.
-
-[SEN-CAM-002-supplier.stp](../cad/models/library/SEN-CAM-002-supplier.stp)
+Original supplier enclosure STEP from Luxonis. Its SHA-256 is recorded in the host source manifest. Supplier redistribution terms await review. · `models/library/SEN-CAM-002-supplier.stp`
 
 [Reference](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Pro/DM9098Pro_enclosure.stp)
 
@@ -1569,7 +1561,7 @@ KY-003/A3144 digital 5 V Hall candidate. No selected / confirmed installation.
 
 **Used in** · <a name="sen-hal-001-001"></a>[SEN-HAL-001-001](../cad/placement-index.md#sen-hal-001-001)
 
-[Download local part geometry](../cad/models/SEN-HAL-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/SEN-HAL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1591,15 +1583,15 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="sen-lim-001-001"></a>[SEN-LIM-001-001](../cad/placement-index.md#sen-lim-001-001) · <a name="sen-lim-001-002"></a>[SEN-LIM-001-002](../cad/placement-index.md#sen-lim-001-002)
 
-[Download local part geometry](../cad/models/SEN-LIM-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/SEN-LIM-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Measured native v1 fitting reference with six solids, two mounting bores and three tabs. Wires, plug and switch internals omitted. Assembly uses separate simplified fit copies.
+Measured native v1 fitting reference with six solids, two mounting bores and three tabs. Wires, plug and switch internals omitted. Assembly uses separate simplified fit copies. · `models/library/SEN-LIM-001-library.f3d`
 
-[SEN-LIM-001-library.f3d](../cad/models/library/SEN-LIM-001-library.f3d) · [SEN-LIM-001-library.step](../cad/models/library/SEN-LIM-001-library.step)
+Measured native v1 fitting reference with six solids, two mounting bores and three tabs. Wires, plug and switch internals omitted. Assembly uses separate simplified fit copies. · `models/library/SEN-LIM-001-library.step`
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 
@@ -1615,7 +1607,7 @@ Measured native v1 fitting reference with six solids, two mounting bores and thr
 
 **Used in** · <a name="sen-mag-001-001"></a>[SEN-MAG-001-001](../cad/placement-index.md#sen-mag-001-001)
 
-[Download local part geometry](../cad/models/SEN-MAG-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/SEN-MAG-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1653,7 +1645,7 @@ Paper CALTag target on the platter. The available A4 artwork has a 14 × 11 grid
 
 Standalone geometry unavailable.
 
-[Print record and files](paper-targets/README.md)
+[Print record](paper-targets/README.md)
 
 [hardware/parts/paper-targets/README.md](paper-targets/README.md)
 
@@ -1671,15 +1663,13 @@ Standalone geometry unavailable.
 
 **Used in** · <a name="str-brk-001-001"></a>[STR-BRK-001-001](../cad/placement-index.md#str-brk-001-001) · <a name="str-brk-001-002"></a>[STR-BRK-001-002](../cad/placement-index.md#str-brk-001-002) · <a name="str-brk-001-003"></a>[STR-BRK-001-003](../cad/placement-index.md#str-brk-001-003) · <a name="str-brk-001-004"></a>[STR-BRK-001-004](../cad/placement-index.md#str-brk-001-004) · <a name="str-brk-001-005"></a>[STR-BRK-001-005](../cad/placement-index.md#str-brk-001-005) · <a name="str-brk-001-006"></a>[STR-BRK-001-006](../cad/placement-index.md#str-brk-001-006) · <a name="str-brk-001-007"></a>[STR-BRK-001-007](../cad/placement-index.md#str-brk-001-007) · <a name="str-brk-001-008"></a>[STR-BRK-001-008](../cad/placement-index.md#str-brk-001-008) · <a name="str-brk-001-009"></a>[STR-BRK-001-009](../cad/placement-index.md#str-brk-001-009) · <a name="str-brk-001-010"></a>[STR-BRK-001-010](../cad/placement-index.md#str-brk-001-010) · <a name="str-brk-001-011"></a>[STR-BRK-001-011](../cad/placement-index.md#str-brk-001-011) · <a name="str-brk-001-012"></a>[STR-BRK-001-012](../cad/placement-index.md#str-brk-001-012) · <a name="str-brk-001-013"></a>[STR-BRK-001-013](../cad/placement-index.md#str-brk-001-013) · <a name="str-brk-001-014"></a>[STR-BRK-001-014](../cad/placement-index.md#str-brk-001-014) · <a name="str-brk-001-015"></a>[STR-BRK-001-015](../cad/placement-index.md#str-brk-001-015) · <a name="str-brk-001-016"></a>[STR-BRK-001-016](../cad/placement-index.md#str-brk-001-016) · <a name="str-brk-001-017"></a>[STR-BRK-001-017](../cad/placement-index.md#str-brk-001-017) · <a name="str-brk-001-018"></a>[STR-BRK-001-018](../cad/placement-index.md#str-brk-001-018) · <a name="str-brk-001-019"></a>[STR-BRK-001-019](../cad/placement-index.md#str-brk-001-019) · <a name="str-brk-001-020"></a>[STR-BRK-001-020](../cad/placement-index.md#str-brk-001-020) · <a name="str-brk-001-021"></a>[STR-BRK-001-021](../cad/placement-index.md#str-brk-001-021) · <a name="str-brk-001-022"></a>[STR-BRK-001-022](../cad/placement-index.md#str-brk-001-022) · <a name="str-brk-001-023"></a>[STR-BRK-001-023](../cad/placement-index.md#str-brk-001-023) · <a name="str-brk-001-024"></a>[STR-BRK-001-024](../cad/placement-index.md#str-brk-001-024) · <a name="str-brk-001-025"></a>[STR-BRK-001-025](../cad/placement-index.md#str-brk-001-025) · <a name="str-brk-001-026"></a>[STR-BRK-001-026](../cad/placement-index.md#str-brk-001-026) · <a name="str-brk-001-027"></a>[STR-BRK-001-027](../cad/placement-index.md#str-brk-001-027) · <a name="str-brk-001-028"></a>[STR-BRK-001-028](../cad/placement-index.md#str-brk-001-028) · <a name="str-brk-001-029"></a>[STR-BRK-001-029](../cad/placement-index.md#str-brk-001-029) · <a name="str-brk-001-030"></a>[STR-BRK-001-030](../cad/placement-index.md#str-brk-001-030) · <a name="str-brk-001-031"></a>[STR-BRK-001-031](../cad/placement-index.md#str-brk-001-031) · <a name="str-brk-001-032"></a>[STR-BRK-001-032](../cad/placement-index.md#str-brk-001-032) · <a name="str-brk-001-033"></a>[STR-BRK-001-033](../cad/placement-index.md#str-brk-001-033) · <a name="str-brk-001-034"></a>[STR-BRK-001-034](../cad/placement-index.md#str-brk-001-034) · <a name="str-brk-001-035"></a>[STR-BRK-001-035](../cad/placement-index.md#str-brk-001-035) · <a name="str-brk-001-036"></a>[STR-BRK-001-036](../cad/placement-index.md#str-brk-001-036) · <a name="str-brk-001-037"></a>[STR-BRK-001-037](../cad/placement-index.md#str-brk-001-037) · <a name="str-brk-001-038"></a>[STR-BRK-001-038](../cad/placement-index.md#str-brk-001-038) · <a name="str-brk-001-039"></a>[STR-BRK-001-039](../cad/placement-index.md#str-brk-001-039) · <a name="str-brk-001-040"></a>[STR-BRK-001-040](../cad/placement-index.md#str-brk-001-040) · <a name="str-brk-001-041"></a>[STR-BRK-001-041](../cad/placement-index.md#str-brk-001-041) · <a name="str-brk-001-042"></a>[STR-BRK-001-042](../cad/placement-index.md#str-brk-001-042) · <a name="str-brk-001-043"></a>[STR-BRK-001-043](../cad/placement-index.md#str-brk-001-043)
 
-[Download local part geometry](../cad/models/STR-BRK-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-BRK-001.step)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Cloud-reopened v2 common cast angle reference. Gussets and slots are modeled. Cast dimensions remain provisional.
-
-[STR-BRK-001-library.f3d](../cad/models/library/STR-BRK-001-library.f3d)
+Cloud-reopened v2 common cast angle reference. Gussets and slots are modeled. Cast dimensions remain provisional. · `models/library/STR-BRK-001-library.f3d`
 
 **Supplier or donor** · [ZeptoBit](https://www.zeptobit.com/index.php?product=13)
 
@@ -1701,7 +1691,7 @@ Steel connector for 20-series profiles with 6 mm slots. A VA5002 kit includes tw
 
 **Used in** · <a name="str-brk-002-001"></a>[STR-BRK-002-001](../cad/placement-index.md#str-brk-002-001) · <a name="str-brk-002-002"></a>[STR-BRK-002-002](../cad/placement-index.md#str-brk-002-002) · <a name="str-brk-002-003"></a>[STR-BRK-002-003](../cad/placement-index.md#str-brk-002-003) · <a name="str-brk-002-004"></a>[STR-BRK-002-004](../cad/placement-index.md#str-brk-002-004) · <a name="str-brk-002-005"></a>[STR-BRK-002-005](../cad/placement-index.md#str-brk-002-005) · <a name="str-brk-002-006"></a>[STR-BRK-002-006](../cad/placement-index.md#str-brk-002-006) · <a name="str-brk-002-007"></a>[STR-BRK-002-007](../cad/placement-index.md#str-brk-002-007) · <a name="str-brk-002-008"></a>[STR-BRK-002-008](../cad/placement-index.md#str-brk-002-008) · <a name="str-brk-002-009"></a>[STR-BRK-002-009](../cad/placement-index.md#str-brk-002-009) · <a name="str-brk-002-010"></a>[STR-BRK-002-010](../cad/placement-index.md#str-brk-002-010) · <a name="str-brk-002-011"></a>[STR-BRK-002-011](../cad/placement-index.md#str-brk-002-011) · <a name="str-brk-002-012"></a>[STR-BRK-002-012](../cad/placement-index.md#str-brk-002-012) · <a name="str-brk-002-013"></a>[STR-BRK-002-013](../cad/placement-index.md#str-brk-002-013) · <a name="str-brk-002-014"></a>[STR-BRK-002-014](../cad/placement-index.md#str-brk-002-014) · <a name="str-brk-002-015"></a>[STR-BRK-002-015](../cad/placement-index.md#str-brk-002-015) · <a name="str-brk-002-016"></a>[STR-BRK-002-016](../cad/placement-index.md#str-brk-002-016)
 
-[Download local part geometry](../cad/models/STR-BRK-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-BRK-002.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1726,15 +1716,15 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-brk-003-001"></a>[STR-BRK-003-001](../cad/placement-index.md#str-brk-003-001) · <a name="str-brk-003-002"></a>[STR-BRK-003-002](../cad/placement-index.md#str-brk-003-002)
 
-[Download local part geometry](../cad/models/STR-BRK-003.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-BRK-003.step)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Measured steel motor bracket. Slots and edge details are approximate. Gusset thickness is assumed equal to the measured main plate thickness.
+Measured steel motor bracket. Slots and edge details are approximate. Gusset thickness is assumed equal to the measured main plate thickness. · `models/library/STR-BRK-003-library.f3d`
 
-[STR-BRK-003-library.f3d](../cad/models/library/STR-BRK-003-library.f3d) · [STR-BRK-003-library.step](../cad/models/library/STR-BRK-003-library.step)
+Measured steel motor bracket. Slots and edge details are approximate. Gusset thickness is assumed equal to the measured main plate thickness. · `models/library/STR-BRK-003-library.step`
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -1750,7 +1740,7 @@ A1001 angle with a filed ledge for the H support. Two H-support brackets are kno
 
 **Used in** · <a name="str-brk-004-001"></a>[STR-BRK-004-001](../cad/placement-index.md#str-brk-004-001) · <a name="str-brk-004-002"></a>[STR-BRK-004-002](../cad/placement-index.md#str-brk-004-002) · <a name="str-brk-004-003"></a>[STR-BRK-004-003](../cad/placement-index.md#str-brk-004-003) · <a name="str-brk-004-004"></a>[STR-BRK-004-004](../cad/placement-index.md#str-brk-004-004) · <a name="str-brk-004-005"></a>[STR-BRK-004-005](../cad/placement-index.md#str-brk-004-005) · <a name="str-brk-004-006"></a>[STR-BRK-004-006](../cad/placement-index.md#str-brk-004-006) · <a name="str-brk-004-007"></a>[STR-BRK-004-007](../cad/placement-index.md#str-brk-004-007) · <a name="str-brk-004-008"></a>[STR-BRK-004-008](../cad/placement-index.md#str-brk-004-008) · <a name="str-brk-004-009"></a>[STR-BRK-004-009](../cad/placement-index.md#str-brk-004-009) · <a name="str-brk-004-010"></a>[STR-BRK-004-010](../cad/placement-index.md#str-brk-004-010) · <a name="str-brk-004-011"></a>[STR-BRK-004-011](../cad/placement-index.md#str-brk-004-011) · <a name="str-brk-004-012"></a>[STR-BRK-004-012](../cad/placement-index.md#str-brk-004-012) · <a name="str-brk-004-013"></a>[STR-BRK-004-013](../cad/placement-index.md#str-brk-004-013) · <a name="str-brk-004-014"></a>[STR-BRK-004-014](../cad/placement-index.md#str-brk-004-014) · <a name="str-brk-004-015"></a>[STR-BRK-004-015](../cad/placement-index.md#str-brk-004-015) · <a name="str-brk-004-016"></a>[STR-BRK-004-016](../cad/placement-index.md#str-brk-004-016) · <a name="str-brk-004-017"></a>[STR-BRK-004-017](../cad/placement-index.md#str-brk-004-017) · <a name="str-brk-004-018"></a>[STR-BRK-004-018](../cad/placement-index.md#str-brk-004-018) · <a name="str-brk-004-019"></a>[STR-BRK-004-019](../cad/placement-index.md#str-brk-004-019) · <a name="str-brk-004-020"></a>[STR-BRK-004-020](../cad/placement-index.md#str-brk-004-020) · <a name="str-brk-004-021"></a>[STR-BRK-004-021](../cad/placement-index.md#str-brk-004-021) · <a name="str-brk-004-022"></a>[STR-BRK-004-022](../cad/placement-index.md#str-brk-004-022) · <a name="str-brk-004-023"></a>[STR-BRK-004-023](../cad/placement-index.md#str-brk-004-023) · <a name="str-brk-004-024"></a>[STR-BRK-004-024](../cad/placement-index.md#str-brk-004-024) · <a name="str-brk-004-025"></a>[STR-BRK-004-025](../cad/placement-index.md#str-brk-004-025) · <a name="str-brk-004-026"></a>[STR-BRK-004-026](../cad/placement-index.md#str-brk-004-026)
 
-[Download local part geometry](../cad/models/STR-BRK-004.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-BRK-004.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1776,11 +1766,11 @@ Reinforced PETG HF design follows weak original roots. Installed count unreporte
 
 **Used in** · <a name="str-cap-001-001"></a>[STR-CAP-001-001](../cad/placement-index.md#str-cap-001-001) · <a name="str-cap-001-002"></a>[STR-CAP-001-002](../cad/placement-index.md#str-cap-001-002) · <a name="str-cap-001-003"></a>[STR-CAP-001-003](../cad/placement-index.md#str-cap-001-003) · <a name="str-cap-001-004"></a>[STR-CAP-001-004](../cad/placement-index.md#str-cap-001-004) · <a name="str-cap-001-005"></a>[STR-CAP-001-005](../cad/placement-index.md#str-cap-001-005) · <a name="str-cap-001-006"></a>[STR-CAP-001-006](../cad/placement-index.md#str-cap-001-006) · <a name="str-cap-001-007"></a>[STR-CAP-001-007](../cad/placement-index.md#str-cap-001-007) · <a name="str-cap-001-008"></a>[STR-CAP-001-008](../cad/placement-index.md#str-cap-001-008)
 
-[Download local part geometry](../cad/models/STR-CAP-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-CAP-001.step) · [STL](downloads/print/STR-CAP-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-cap-001)
+[Print record](print-files/README.md#model-str-cap-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -1796,11 +1786,11 @@ Pair of half-width H crossrail end caps. The fitted material is unknown.
 
 **Used in** · <a name="str-cap-002-001"></a>[STR-CAP-002-001](../cad/placement-index.md#str-cap-002-001) · <a name="str-cap-002-002"></a>[STR-CAP-002-002](../cad/placement-index.md#str-cap-002-002)
 
-[Download local part geometry](../cad/models/STR-CAP-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-CAP-002.step) · [STL](downloads/print/STR-CAP-002.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-cap-002)
+[Print record](print-files/README.md#model-str-cap-002)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -1818,7 +1808,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-ext-001-001"></a>[STR-EXT-001-001](../cad/placement-index.md#str-ext-001-001) · <a name="str-ext-001-002"></a>[STR-EXT-001-002](../cad/placement-index.md#str-ext-001-002) · <a name="str-ext-001-003"></a>[STR-EXT-001-003](../cad/placement-index.md#str-ext-001-003) · <a name="str-ext-001-004"></a>[STR-EXT-001-004](../cad/placement-index.md#str-ext-001-004)
 
-[Download local part geometry](../cad/models/STR-EXT-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-EXT-001.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1842,7 +1832,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-ext-002-001"></a>[STR-EXT-002-001](../cad/placement-index.md#str-ext-002-001) · <a name="str-ext-002-002"></a>[STR-EXT-002-002](../cad/placement-index.md#str-ext-002-002) · <a name="str-ext-002-003"></a>[STR-EXT-002-003](../cad/placement-index.md#str-ext-002-003) · <a name="str-ext-002-004"></a>[STR-EXT-002-004](../cad/placement-index.md#str-ext-002-004) · <a name="str-ext-002-005"></a>[STR-EXT-002-005](../cad/placement-index.md#str-ext-002-005) · <a name="str-ext-002-006"></a>[STR-EXT-002-006](../cad/placement-index.md#str-ext-002-006) · <a name="str-ext-002-007"></a>[STR-EXT-002-007](../cad/placement-index.md#str-ext-002-007) · <a name="str-ext-002-008"></a>[STR-EXT-002-008](../cad/placement-index.md#str-ext-002-008)
 
-[Download local part geometry](../cad/models/STR-EXT-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-EXT-002.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1866,7 +1856,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-ext-003-001"></a>[STR-EXT-003-001](../cad/placement-index.md#str-ext-003-001)
 
-[Download local part geometry](../cad/models/STR-EXT-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-EXT-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1884,7 +1874,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-ext-004-001"></a>[STR-EXT-004-001](../cad/placement-index.md#str-ext-004-001)
 
-[Download local part geometry](../cad/models/STR-EXT-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-EXT-004.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1908,7 +1898,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-ext-005-001"></a>[STR-EXT-005-001](../cad/placement-index.md#str-ext-005-001) · <a name="str-ext-005-002"></a>[STR-EXT-005-002](../cad/placement-index.md#str-ext-005-002) · <a name="str-ext-005-003"></a>[STR-EXT-005-003](../cad/placement-index.md#str-ext-005-003)
 
-[Download local part geometry](../cad/models/STR-EXT-005.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-EXT-005.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1932,7 +1922,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-ext-006-001"></a>[STR-EXT-006-001](../cad/placement-index.md#str-ext-006-001)
 
-[Download local part geometry](../cad/models/STR-EXT-006.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-EXT-006.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -1958,11 +1948,11 @@ Printed splash skirt around the platter.
 
 **Used in** · <a name="str-grd-001-001"></a>[STR-GRD-001-001](../cad/placement-index.md#str-grd-001-001)
 
-[Download local part geometry](../cad/models/STR-GRD-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-GRD-001.step) · [STL](downloads/print/STR-GRD-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-grd-001)
+[Print record](print-files/README.md#model-str-grd-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -1974,11 +1964,11 @@ Optional earlier platter guard. The local mesh documents its geometry.
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-GRD-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-GRD-002.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Optional guard from the D17 design, archived with the D18 model. Its geometry does not establish installation.
 
-[Print record and files](print-files/README.md#model-str-grd-002)
+[Print record](print-files/README.md#model-str-grd-002)
 
 ### STR-MNT
 
@@ -1994,11 +1984,11 @@ Locates the guide rods, screw clearance and H switch. The fitted upper guide blo
 
 **Used in** · <a name="str-mnt-001-001"></a>[STR-MNT-001-001](../cad/placement-index.md#str-mnt-001-001)
 
-[Download local part geometry](../cad/models/STR-MNT-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-001.step) · [STL](downloads/print/STR-MNT-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-001)
+[Print record](print-files/README.md#model-str-mnt-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2014,11 +2004,11 @@ Lower carriage support and radial home-switch seat on the height bridge.
 
 **Used in** · <a name="str-mnt-002-001"></a>[STR-MNT-002-001](../cad/placement-index.md#str-mnt-002-001)
 
-[Download local part geometry](../cad/models/STR-MNT-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-002.step) · [STL](downloads/print/STR-MNT-002.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-002)
+[Print record](print-files/README.md#model-str-mnt-002)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2034,11 +2024,11 @@ Upper height carriage support with switch cam.
 
 **Used in** · <a name="str-mnt-003-001"></a>[STR-MNT-003-001](../cad/placement-index.md#str-mnt-003-001)
 
-[Download local part geometry](../cad/models/STR-MNT-003.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-003.step) · [STL](downloads/print/STR-MNT-003.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-003)
+[Print record](print-files/README.md#model-str-mnt-003)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2054,11 +2044,11 @@ Far height-carriage cheek, black PETG design. Fitted revision unknown.
 
 **Used in** · <a name="str-mnt-004-001"></a>[STR-MNT-004-001](../cad/placement-index.md#str-mnt-004-001)
 
-[Download local part geometry](../cad/models/STR-MNT-004.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-004.step) · [STL](downloads/print/STR-MNT-004.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-004)
+[Print record](print-files/README.md#model-str-mnt-004)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2074,11 +2064,11 @@ Near cheek and radial gantry seat. H v23 specifies the continuous solid cap. A r
 
 **Used in** · <a name="str-mnt-005-001"></a>[STR-MNT-005-001](../cad/placement-index.md#str-mnt-005-001)
 
-[Download local part geometry](../cad/models/STR-MNT-005.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-005.step) · [STL](downloads/print/STR-MNT-005.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-005)
+[Print record](print-files/README.md#model-str-mnt-005)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2094,11 +2084,11 @@ Fixed-end mount for the single height cable carrier.
 
 **Used in** · <a name="str-mnt-006-001"></a>[STR-MNT-006-001](../cad/placement-index.md#str-mnt-006-001)
 
-[Download local part geometry](../cad/models/STR-MNT-006.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-006.step) · [STL](downloads/print/STR-MNT-006.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-006)
+[Print record](print-files/README.md#model-str-mnt-006)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2114,11 +2104,11 @@ R-P01 gantry base. Leondex-derived radial gantry design. The fitted revision is 
 
 **Used in** · <a name="str-mnt-007-001"></a>[STR-MNT-007-001](../cad/placement-index.md#str-mnt-007-001)
 
-[Download local part geometry](../cad/models/STR-MNT-007.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-007.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-007)
+[Print record](print-files/README.md#model-str-mnt-007)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2134,11 +2124,11 @@ R-P02 passive gantry side. Leondex-derived radial gantry design. The fitted revi
 
 **Used in** · <a name="str-mnt-008-001"></a>[STR-MNT-008-001](../cad/placement-index.md#str-mnt-008-001)
 
-[Download local part geometry](../cad/models/STR-MNT-008.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-008.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-008)
+[Print record](print-files/README.md#model-str-mnt-008)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2154,11 +2144,11 @@ R-P03 motor and idler gantry side. Leondex-derived radial gantry design. The fit
 
 **Used in** · <a name="str-mnt-009-001"></a>[STR-MNT-009-001](../cad/placement-index.md#str-mnt-009-001)
 
-[Download local part geometry](../cad/models/STR-MNT-009.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-009.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-009)
+[Print record](print-files/README.md#model-str-mnt-009)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2174,11 +2164,11 @@ R-P04 stationary four-hole adapter. Leondex-derived radial gantry design. The fi
 
 **Used in** · <a name="str-mnt-010-001"></a>[STR-MNT-010-001](../cad/placement-index.md#str-mnt-010-001)
 
-[Download local part geometry](../cad/models/STR-MNT-010.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-010.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-010)
+[Print record](print-files/README.md#model-str-mnt-010)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2194,11 +2184,11 @@ R-P06 upper belt anchor. Leondex-derived radial gantry design. The fitted revisi
 
 **Used in** · <a name="str-mnt-011-001"></a>[STR-MNT-011-001](../cad/placement-index.md#str-mnt-011-001)
 
-[Download local part geometry](../cad/models/STR-MNT-011.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-011.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-011)
+[Print record](print-files/README.md#model-str-mnt-011)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2214,11 +2204,11 @@ R-P08 upper toothed belt cap. Leondex-derived radial gantry design. The fitted r
 
 **Used in** · <a name="str-mnt-012-001"></a>[STR-MNT-012-001](../cad/placement-index.md#str-mnt-012-001)
 
-[Download local part geometry](../cad/models/STR-MNT-012.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-012.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-012)
+[Print record](print-files/README.md#model-str-mnt-012)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2234,11 +2224,11 @@ Radial home-switch trigger with one fixing in this design revision.
 
 **Used in** · <a name="str-mnt-013-001"></a>[STR-MNT-013-001](../cad/placement-index.md#str-mnt-013-001)
 
-[Download local part geometry](../cad/models/STR-MNT-013.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-013.step) · [STL](downloads/print/STR-MNT-013.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-013)
+[Print record](print-files/README.md#model-str-mnt-013)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2252,11 +2242,11 @@ Printed bracket for the optional theta Hall sensor.
 
 **Used in** · <a name="str-mnt-014-001"></a>[STR-MNT-014-001](../cad/placement-index.md#str-mnt-014-001)
 
-[Download local part geometry](../cad/models/STR-MNT-014.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-014.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-014)
+[Print record](print-files/README.md#model-str-mnt-014)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2272,11 +2262,11 @@ Printed carrier for the MKS board. Fitted revision unknown.
 
 **Used in** · <a name="str-mnt-015-001"></a>[STR-MNT-015-001](../cad/placement-index.md#str-mnt-015-001)
 
-[Download local part geometry](../cad/models/STR-MNT-015.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-015.step) · [STL](downloads/print/STR-MNT-015.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-015)
+[Print record](print-files/README.md#model-str-mnt-015)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2292,11 +2282,11 @@ Printed carrier for the Raspberry Pi. Fitted revision unknown.
 
 **Used in** · <a name="str-mnt-016-001"></a>[STR-MNT-016-001](../cad/placement-index.md#str-mnt-016-001)
 
-[Download local part geometry](../cad/models/STR-MNT-016.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-016.step) · [STL](downloads/print/STR-MNT-016.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-016)
+[Print record](print-files/README.md#model-str-mnt-016)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2312,17 +2302,17 @@ Reported fitted; fastener stack/pose unmeasured.
 
 **Used in** · <a name="str-mnt-017-001"></a>[STR-MNT-017-001](../cad/placement-index.md#str-mnt-017-001)
 
-[Download local part geometry](../cad/models/STR-MNT-017.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-MNT-017.step) · [STL](downloads/print/STR-MNT-017.stl)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Historical v3 parametric study imported into Electronics v11. Use the assembly export for the mounted geometry and orientation.
+Historical v3 parametric study imported into Electronics v11. Use the assembly export for the mounted geometry and orientation. · `models/library/STR-MNT-017-library.f3d`
 
-[STR-MNT-017-library.f3d](../cad/models/library/STR-MNT-017-library.f3d) · [STR-MNT-017-library.step](../cad/models/library/STR-MNT-017-library.step)
+Historical v3 parametric study imported into Electronics v11. Use the assembly export for the mounted geometry and orientation. · `models/library/STR-MNT-017-library.step`
 
-[Print record and files](print-files/README.md#model-str-mnt-017)
+[Print record](print-files/README.md#model-str-mnt-017)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2338,11 +2328,11 @@ R-P08 lower toothed belt cap. Leondex-derived radial gantry design. The fitted r
 
 **Used in** · <a name="str-mnt-018-001"></a>[STR-MNT-018-001](../cad/placement-index.md#str-mnt-018-001)
 
-[Download local part geometry](../cad/models/STR-MNT-018.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-018.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-mnt-018)
+[Print record](print-files/README.md#model-str-mnt-018)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2354,11 +2344,11 @@ Earlier removable saddle for the height-to-radial joint. The selected model uses
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-019.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-019.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Archived outboard saddle. The physical print and later corrected CAD differ.
 
-[Print record and files](print-files/README.md#model-str-mnt-019)
+[Print record](print-files/README.md#model-str-mnt-019)
 
 #### STR-MNT-020
 
@@ -2368,11 +2358,11 @@ Blank removable carrier for DC equipment. Fitted status unknown.
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-020.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-020.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Historical D28 provisional carrier. Use and fit are unconfirmed.
 
-[Print record and files](print-files/README.md#model-str-mnt-020)
+[Print record](print-files/README.md#model-str-mnt-020)
 
 #### STR-MNT-021
 
@@ -2382,11 +2372,11 @@ CAM-M02 MakerBot camera rail adapter. V1 was bench-fitted. The v2 model has exte
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-021.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-021.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. V2 design with extended connector clearance. Physical evidence identifies v1 as the bench-fitted print.
 
-[Print record and files](print-files/README.md#model-str-mnt-021)
+[Print record](print-files/README.md#model-str-mnt-021)
 
 [hardware/cad/off-assembly-models.csv](../cad/off-assembly-models.csv)
 
@@ -2398,11 +2388,11 @@ Provisional removable PETG carrier for an unselected converter.
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-022.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-022.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Historical D28 removable carrier for a proposed converter.
 
-[Print record and files](print-files/README.md#model-str-mnt-022)
+[Print record](print-files/README.md#model-str-mnt-022)
 
 #### STR-MNT-023
 
@@ -2412,11 +2402,11 @@ Provisional distribution seat; fastening and installed distribution unknown.
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-023.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-023.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Historical D28 seat geometry. Fastening is provisional.
 
-[Print record and files](print-files/README.md#model-str-mnt-023)
+[Print record](print-files/README.md#model-str-mnt-023)
 
 #### STR-MNT-024
 
@@ -2426,11 +2416,11 @@ Earlier printed front power-supply bracket design. The fitted supply uses four m
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-024.stl) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-024.stl` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Archived millimetre print mesh of the superseded mount. Four metal angles were installed.
 
-[Print record and files](print-files/README.md#model-str-mnt-024)
+[Print record](print-files/README.md#model-str-mnt-024)
 
 #### STR-MNT-025
 
@@ -2440,11 +2430,11 @@ Earlier printed rear power-supply bracket design. The fitted supply uses four me
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/STR-MNT-025.stl) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-MNT-025.stl` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Archived millimetre print mesh of the superseded mount. Four metal angles were installed.
 
-[Print record and files](print-files/README.md#model-str-mnt-025)
+[Print record](print-files/README.md#model-str-mnt-025)
 
 ### STR-PAD
 
@@ -2460,11 +2450,11 @@ Printed pad for levelling the stationary deck.
 
 **Used in** · <a name="str-pad-001-001"></a>[STR-PAD-001-001](../cad/placement-index.md#str-pad-001-001) · <a name="str-pad-001-002"></a>[STR-PAD-001-002](../cad/placement-index.md#str-pad-001-002) · <a name="str-pad-001-003"></a>[STR-PAD-001-003](../cad/placement-index.md#str-pad-001-003) · <a name="str-pad-001-004"></a>[STR-PAD-001-004](../cad/placement-index.md#str-pad-001-004) · <a name="str-pad-001-005"></a>[STR-PAD-001-005](../cad/placement-index.md#str-pad-001-005) · <a name="str-pad-001-006"></a>[STR-PAD-001-006](../cad/placement-index.md#str-pad-001-006)
 
-[Download local part geometry](../cad/models/STR-PAD-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-PAD-001.step) · [STL](downloads/print/STR-PAD-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-pad-001)
+[Print record](print-files/README.md#model-str-pad-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2482,7 +2472,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-plt-001-001"></a>[STR-PLT-001-001](../cad/placement-index.md#str-plt-001-001)
 
-[Download local part geometry](../cad/models/STR-PLT-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-PLT-001.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2500,7 +2490,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-plt-002-001"></a>[STR-PLT-002-001](../cad/placement-index.md#str-plt-002-001)
 
-[Download local part geometry](../cad/models/STR-PLT-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/wood/STR-PLT-002.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2523,11 +2513,11 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="str-plt-003-001"></a>[STR-PLT-003-001](../cad/placement-index.md#str-plt-003-001)
 
-[Download local part geometry](../cad/models/STR-PLT-003.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/structure/STR-PLT-003.step)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-plt-003)
+[Print record](print-files/README.md#model-str-plt-003)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2539,7 +2529,7 @@ Isolated geometry from the Fusion assembly.
 
 **How to obtain** · Existing stock
 
-[Download local part geometry](../cad/models/STR-PLT-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/STR-PLT-004.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Measured spare fit reference, 44 × 64 × 3 mm.
 
@@ -2557,11 +2547,11 @@ Switch and inlet in installed segmented wall. 139.4×140×3 mm panel design.
 
 **Used in** · <a name="str-pnl-001-001"></a>[STR-PNL-001-001](../cad/placement-index.md#str-pnl-001-001)
 
-[Download local part geometry](../cad/models/STR-PNL-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-PNL-001.step) · [STL](downloads/print/STR-PNL-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-pnl-001)
+[Print record](print-files/README.md#model-str-pnl-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2577,11 +2567,11 @@ Two interchangeable 139.4 × 140 × 3 mm blank panels.
 
 **Used in** · <a name="str-pnl-002-001"></a>[STR-PNL-002-001](../cad/placement-index.md#str-pnl-002-001) · <a name="str-pnl-002-002"></a>[STR-PNL-002-002](../cad/placement-index.md#str-pnl-002-002)
 
-[Download local part geometry](../cad/models/STR-PNL-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/STR-PNL-002.step) · [STL](downloads/print/STR-PNL-002.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-str-pnl-002)
+[Print record](print-files/README.md#model-str-pnl-002)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2599,7 +2589,7 @@ Handheld tool cut in middle. Rounded half is fitted, angled half loose. Both str
 
 **Used in** · <a name="tls-cut-001-001"></a>[TLS-CUT-001-001](../cad/placement-index.md#tls-cut-001-001)
 
-[Download local part geometry](../cad/models/TLS-CUT-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-CUT-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2617,7 +2607,7 @@ Angled half of the cut double-ended tool. The current setup uses the rounded hal
 
 **How to obtain** · Modify existing tool
 
-[Download local part geometry](../cad/models/TLS-CUT-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-CUT-002.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Three-solid nominal R5 alternative in a common local frame. Retained wood geometry is an estimate.
 
@@ -2633,7 +2623,7 @@ Intact double-ended donor tool, consumed to produce the rounded and angled halve
 
 **How to obtain** · Source equivalent
 
-[Download local part geometry](../cad/models/TLS-CUT-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-CUT-003.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Intact measured tool reference before separating the two ends; reference geometry.
 
@@ -2655,17 +2645,15 @@ Rounded tool assembly with M5 receiver. The fitted holder bore was filed to acce
 
 **Used in** · <a name="tls-hld-001-001"></a>[TLS-HLD-001-001](../cad/placement-index.md#tls-hld-001-001)
 
-[Download local part geometry](../cad/models/TLS-HLD-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TLS-HLD-001.step) · [STL](downloads/print/TLS-HLD-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Separated, locally saved native v1 source used for the rounded head integration. Archive hash matches its native integration record.
+Separated, locally saved native v1 source used for the rounded head integration. Archive hash matches its native integration record. · `models/library/TLS-HLD-001-library.f3d`
 
-[TLS-HLD-001-library.f3d](../cad/models/library/TLS-HLD-001-library.f3d)
-
-[Print record and files](print-files/README.md#model-tls-hld-001)
+[Print record](print-files/README.md#model-tls-hld-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2681,17 +2669,15 @@ Rounded tool assembly with M5 receiver. The fitted holder bore was filed to acce
 
 **Used in** · <a name="tls-hld-002-001"></a>[TLS-HLD-002-001](../cad/placement-index.md#tls-hld-002-001)
 
-[Download local part geometry](../cad/models/TLS-HLD-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TLS-HLD-002.step) · [STL](downloads/print/TLS-HLD-002.stl)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Separated, locally saved native v1 source used for the rounded head integration. Archive hash matches its native integration record.
+Separated, locally saved native v1 source used for the rounded head integration. Archive hash matches its native integration record. · `models/library/TLS-HLD-002-library.f3d`
 
-[TLS-HLD-002-library.f3d](../cad/models/library/TLS-HLD-002-library.f3d)
-
-[Print record and files](print-files/README.md#model-tls-hld-002)
+[Print record](print-files/README.md#model-tls-hld-002)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2707,17 +2693,15 @@ Rounded tool assembly with M5 receiver. The fitted holder bore was filed to acce
 
 **Used in** · <a name="tls-hld-003-001"></a>[TLS-HLD-003-001](../cad/placement-index.md#tls-hld-003-001)
 
-[Download local part geometry](../cad/models/TLS-HLD-003.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TLS-HLD-003.step) · [STL](downloads/print/TLS-HLD-003.stl)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Separated, locally saved native v1 source used for the rounded head integration. Archive hash matches its native integration record.
+Separated, locally saved native v1 source used for the rounded head integration. Archive hash matches its native integration record. · `models/library/TLS-HLD-003-library.f3d`
 
-[TLS-HLD-003-library.f3d](../cad/models/library/TLS-HLD-003-library.f3d)
-
-[Print record and files](print-files/README.md#model-tls-hld-003)
+[Print record](print-files/README.md#model-tls-hld-003)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2729,11 +2713,11 @@ Earlier compact M4 receiver. The selected assembly uses an M5 receiver.
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/TLS-HLD-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-HLD-004.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. Later standalone v7 fit/trigger geometry; earlier receiver prints may differ.
 
-[Print record and files](print-files/README.md#model-tls-hld-004)
+[Print record](print-files/README.md#model-tls-hld-004)
 
 #### TLS-HLD-005
 
@@ -2743,11 +2727,11 @@ Historical blank adapter; selected v37 uses rounded tool.
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/TLS-HLD-005.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-HLD-005.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. D18 geometry. The later rounded M5 tool replaces this blank in the selected assembly.
 
-[Print record and files](print-files/README.md#model-tls-hld-005)
+[Print record](print-files/README.md#model-tls-hld-005)
 
 #### TLS-HLD-006
 
@@ -2757,11 +2741,11 @@ Separate editable angled head model. Loose cut half exists, matching printed par
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/TLS-HLD-006.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-HLD-006.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. R5 alternative standalone holder extracted from the accepted study; separate native v1 source available.
 
-[Print record and files](print-files/README.md#model-tls-hld-006)
+[Print record](print-files/README.md#model-tls-hld-006)
 
 #### TLS-HLD-007
 
@@ -2771,11 +2755,11 @@ Separate editable angled head model. Loose cut half exists, matching printed par
 
 **How to obtain** · Print
 
-[Download local part geometry](../cad/models/TLS-HLD-007.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TLS-HLD-007.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. R5 alternative standalone cap extracted from the accepted study; separate native v1 source available.
 
-[Print record and files](print-files/README.md#model-tls-hld-007)
+[Print record](print-files/README.md#model-tls-hld-007)
 
 ### TRN-BLT
 
@@ -2791,7 +2775,7 @@ Nominal GT2 2 mm pitch, 9 mm wide, cut length unknown. Clamp compatibility with 
 
 **Used in** · <a name="trn-blt-001-001"></a>[TRN-BLT-001-001](../cad/placement-index.md#trn-blt-001-001)
 
-[Download local part geometry](../cad/models/TRN-BLT-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-BLT-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2809,7 +2793,7 @@ Closed loop. Replacement length fitted; fitted pitch, width and circumference un
 
 **Used in** · <a name="trn-blt-002-001"></a>[TRN-BLT-002-001](../cad/placement-index.md#trn-blt-002-001)
 
-[Download local part geometry](../cad/models/TRN-BLT-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-BLT-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2827,7 +2811,7 @@ Shorter closed loop. Physical pitch, width and length unknown. Do not buy based 
 
 **Used in** · <a name="trn-blt-003-001"></a>[TRN-BLT-003-001](../cad/placement-index.md#trn-blt-003-001)
 
-[Download local part geometry](../cad/models/TRN-BLT-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-BLT-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2841,7 +2825,7 @@ Earlier 600 mm pitch length, 2 mm pitch, 6 mm width. Distinct from the installed
 
 **How to obtain** · Existing stock
 
-[Download local part geometry](../cad/models/TRN-BLT-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-BLT-004.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. D20 four-solid backing reference for the superseded 600 mm 2GT loop. CAD pose only, without tooth detail. The fitted belt is shorter.
 
@@ -2859,7 +2843,7 @@ Off-assembly reference. D20 four-solid backing reference for the superseded 600 
 
 **Used in** · <a name="trn-brg-001-001"></a>[TRN-BRG-001-001](../cad/placement-index.md#trn-brg-001-001) · <a name="trn-brg-001-002"></a>[TRN-BRG-001-002](../cad/placement-index.md#trn-brg-001-002) · <a name="trn-brg-001-003"></a>[TRN-BRG-001-003](../cad/placement-index.md#trn-brg-001-003) · <a name="trn-brg-001-004"></a>[TRN-BRG-001-004](../cad/placement-index.md#trn-brg-001-004) · <a name="trn-brg-001-005"></a>[TRN-BRG-001-005](../cad/placement-index.md#trn-brg-001-005) · <a name="trn-brg-001-006"></a>[TRN-BRG-001-006](../cad/placement-index.md#trn-brg-001-006) · <a name="trn-brg-001-007"></a>[TRN-BRG-001-007](../cad/placement-index.md#trn-brg-001-007) · <a name="trn-brg-001-008"></a>[TRN-BRG-001-008](../cad/placement-index.md#trn-brg-001-008) · <a name="trn-brg-001-009"></a>[TRN-BRG-001-009](../cad/placement-index.md#trn-brg-001-009) · <a name="trn-brg-001-010"></a>[TRN-BRG-001-010](../cad/placement-index.md#trn-brg-001-010)
 
-[Download local part geometry](../cad/models/TRN-BRG-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-BRG-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2877,7 +2861,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="trn-brg-002-001"></a>[TRN-BRG-002-001](../cad/placement-index.md#trn-brg-002-001)
 
-[Download local part geometry](../cad/models/TRN-BRG-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-BRG-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -2897,19 +2881,17 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="trn-car-001-001"></a>[TRN-CAR-001-001](../cad/placement-index.md#trn-car-001-001) · <a name="trn-car-001-002"></a>[TRN-CAR-001-002](../cad/placement-index.md#trn-car-001-002)
 
-[Download local part geometry](../cad/models/TRN-CAR-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-CAR-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Original measured carriage reference. It preserves the measured guide pitch. The assembly planning model adopts the 139 mm support datum.
+Original measured carriage reference. It preserves the measured guide pitch. The assembly planning model adopts the 139 mm support datum. · `models/library/TRN-CAR-001-library.f3d`
 
-[TRN-CAR-001-library.f3d](../cad/models/library/TRN-CAR-001-library.f3d) · [TRN-CAR-001-library.step](../cad/models/library/TRN-CAR-001-library.step)
+Original measured carriage reference. It preserves the measured guide pitch. The assembly planning model adopts the 139 mm support datum. · `models/library/TRN-CAR-001-library.step`
 
-Planning reference adjusted to the 139 mm support datum. Both this and the original measured carriage are retained.
-
-[TRN-CAR-001-support-datum.f3d](../cad/models/library/TRN-CAR-001-support-datum.f3d)
+Planning reference adjusted to the 139 mm support datum. Both this and the original measured carriage are retained. · `models/library/TRN-CAR-001-support-datum.f3d`
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2927,11 +2909,11 @@ Printed housing for the platter main bearing.
 
 **Used in** · <a name="trn-hou-001-001"></a>[TRN-HOU-001-001](../cad/placement-index.md#trn-hou-001-001)
 
-[Download local part geometry](../cad/models/TRN-HOU-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TRN-HOU-001.step) · [STL](downloads/print/TRN-HOU-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-trn-hou-001)
+[Print record](print-files/README.md#model-trn-hou-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2949,11 +2931,11 @@ Upper keyed hub for the platter.
 
 **Used in** · <a name="trn-hub-001-001"></a>[TRN-HUB-001-001](../cad/placement-index.md#trn-hub-001-001)
 
-[Download local part geometry](../cad/models/TRN-HUB-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TRN-HUB-001.step) · [STL](downloads/print/TRN-HUB-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-trn-hub-001)
+[Print record](print-files/README.md#model-trn-hub-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2969,11 +2951,11 @@ Lower keyed hub for the platter.
 
 **Used in** · <a name="trn-hub-002-001"></a>[TRN-HUB-002-001](../cad/placement-index.md#trn-hub-002-001)
 
-[Download local part geometry](../cad/models/TRN-HUB-002.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TRN-HUB-002.step) · [STL](downloads/print/TRN-HUB-002.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-trn-hub-002)
+[Print record](print-files/README.md#model-trn-hub-002)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2991,7 +2973,7 @@ Smooth idler for a 5 mm axle. One measured specimen has Ø12 mm belt contact, Ø
 
 **Used in** · <a name="trn-idl-001-001"></a>[TRN-IDL-001-001](../cad/placement-index.md#trn-idl-001-001) · <a name="trn-idl-001-002"></a>[TRN-IDL-001-002](../cad/placement-index.md#trn-idl-001-002)
 
-[Download local part geometry](../cad/models/TRN-IDL-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-IDL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3017,15 +2999,15 @@ Triangular H-mechanism screw nut, 38 mm high with 5 mm flange. Three approximate
 
 **Used in** · <a name="trn-nut-001-001"></a>[TRN-NUT-001-001](../cad/placement-index.md#trn-nut-001-001) · <a name="trn-nut-001-002"></a>[TRN-NUT-001-002](../cad/placement-index.md#trn-nut-001-002)
 
-[Download local part geometry](../cad/models/TRN-NUT-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-NUT-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Revision 2 includes the measured underside recess. Internal thread is a nominal smooth bore.
+Revision 2 includes the measured underside recess. Internal thread is a nominal smooth bore. · `models/library/TRN-NUT-001-library.f3d`
 
-[TRN-NUT-001-library.f3d](../cad/models/library/TRN-NUT-001-library.f3d) · [TRN-NUT-001-library.step](../cad/models/library/TRN-NUT-001-library.step)
+Revision 2 includes the measured underside recess. Internal thread is a nominal smooth bore. · `models/library/TRN-NUT-001-library.step`
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -3043,7 +3025,7 @@ Revision 2 includes the measured underside recess. Internal thread is a nominal 
 
 **Used in** · <a name="trn-plt-001-001"></a>[TRN-PLT-001-001](../cad/placement-index.md#trn-plt-001-001)
 
-[Download local part geometry](../cad/models/TRN-PLT-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/wood/TRN-PLT-001.step)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3068,7 +3050,7 @@ Nominal 20-tooth H motor pulley. Fitted tooth count, pitch, belt width and shaft
 
 **Used in** · <a name="trn-pul-001-001"></a>[TRN-PUL-001-001](../cad/placement-index.md#trn-pul-001-001)
 
-[Download local part geometry](../cad/models/TRN-PUL-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-PUL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3086,7 +3068,7 @@ Nominal 20-tooth screw pulley for a Ø6 mm journal. Fitted tooth count is unknow
 
 **Used in** · <a name="trn-pul-002-001"></a>[TRN-PUL-002-001](../cad/placement-index.md#trn-pul-002-001)
 
-[Download local part geometry](../cad/models/TRN-PUL-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-PUL-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3104,7 +3086,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="trn-pul-003-001"></a>[TRN-PUL-003-001](../cad/placement-index.md#trn-pul-003-001)
 
-[Download local part geometry](../cad/models/TRN-PUL-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-PUL-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3128,7 +3110,7 @@ Nominal ZeptoBit 20-tooth GT2 motor pulley, 5 mm bore, for a 6 mm belt. A 16-too
 
 **Used in** · <a name="trn-pul-004-001"></a>[TRN-PUL-004-001](../cad/placement-index.md#trn-pul-004-001)
 
-[Download local part geometry](../cad/models/TRN-PUL-004.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-PUL-004.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3152,11 +3134,11 @@ GT2, 160 teeth. Separate from the small motor pulley.
 
 **Used in** · <a name="trn-pul-005-001"></a>[TRN-PUL-005-001](../cad/placement-index.md#trn-pul-005-001)
 
-[Download local part geometry](../cad/models/TRN-PUL-005.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-PUL-005.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-trn-pul-005)
+[Print record](print-files/README.md#model-trn-pul-005)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -3194,11 +3176,11 @@ Printed outer cap for the platter bearing.
 
 **Used in** · <a name="trn-ret-001-001"></a>[TRN-RET-001-001](../cad/placement-index.md#trn-ret-001-001)
 
-[Download local part geometry](../cad/models/TRN-RET-001.step) · [CAD access](../cad/README.md)
+**Builder files** · [STEP](downloads/print/TRN-RET-001.step) · [STL](downloads/print/TRN-RET-001.stl)
 
 Isolated geometry from the Fusion assembly.
 
-[Print record and files](print-files/README.md#model-trn-ret-001)
+[Print record](print-files/README.md#model-trn-ret-001)
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -3216,15 +3198,15 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="trn-rod-001-001"></a>[TRN-ROD-001-001](../cad/placement-index.md#trn-rod-001-001) · <a name="trn-rod-001-002"></a>[TRN-ROD-001-002](../cad/placement-index.md#trn-rod-001-002)
 
-[Download local part geometry](../cad/models/TRN-ROD-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-ROD-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Measured 12 × 542 mm rod reference.
+Measured 12 × 542 mm rod reference. · `models/library/TRN-ROD-001-library.f3d`
 
-[TRN-ROD-001-library.f3d](../cad/models/library/TRN-ROD-001-library.f3d) · [TRN-ROD-001-library.step](../cad/models/library/TRN-ROD-001-library.step)
+Measured 12 × 542 mm rod reference. · `models/library/TRN-ROD-001-library.step`
 
 **Supplier or donor** · MakerBot Replicator donor
 
@@ -3244,15 +3226,15 @@ Measured 12 × 542 mm rod reference.
 
 **Used in** · <a name="trn-scr-001-001"></a>[TRN-SCR-001-001](../cad/placement-index.md#trn-scr-001-001)
 
-[Download local part geometry](../cad/models/TRN-SCR-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-SCR-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Measured stepped lead-screw envelope. Thread profile is represented by a smooth envelope.
+Measured stepped lead-screw envelope. Thread profile is represented by a smooth envelope. · `models/library/TRN-SCR-001-library.f3d`
 
-[TRN-SCR-001-library.f3d](../cad/models/library/TRN-SCR-001-library.f3d) · [TRN-SCR-001-library.step](../cad/models/library/TRN-SCR-001-library.step)
+Measured stepped lead-screw envelope. Thread profile is represented by a smooth envelope. · `models/library/TRN-SCR-001-library.step`
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -3270,7 +3252,7 @@ Metal spacer, Ø9 OD / Ø6.2 ID × 6 mm. The spacer seats against the inner ring
 
 **Used in** · <a name="trn-spc-001-001"></a>[TRN-SPC-001-001](../cad/placement-index.md#trn-spc-001-001)
 
-[Download local part geometry](../cad/models/TRN-SPC-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-SPC-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3288,7 +3270,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="trn-spc-002-001"></a>[TRN-SPC-002-001](../cad/placement-index.md#trn-spc-002-001) · <a name="trn-spc-002-002"></a>[TRN-SPC-002-002](../cad/placement-index.md#trn-spc-002-002)
 
-[Download local part geometry](../cad/models/TRN-SPC-002.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-SPC-002.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3306,7 +3288,7 @@ Isolated geometry from the Fusion assembly.
 
 **Used in** · <a name="trn-spc-003-001"></a>[TRN-SPC-003-001](../cad/placement-index.md#trn-spc-003-001) · <a name="trn-spc-003-002"></a>[TRN-SPC-003-002](../cad/placement-index.md#trn-spc-003-002)
 
-[Download local part geometry](../cad/models/TRN-SPC-003.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-SPC-003.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
@@ -3326,15 +3308,15 @@ Salvaged H mechanism. 160×20 mm low/high 13/30; rod bores Ø12 depth 8; central
 
 **Used in** · <a name="trn-sup-001-001"></a>[TRN-SUP-001-001](../cad/placement-index.md#trn-sup-001-001)
 
-[Download local part geometry](../cad/models/TRN-SUP-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/TRN-SUP-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Measured support housing with simplified bearing inserts.
+Measured support housing with simplified bearing inserts. · `models/library/TRN-SUP-001-library.f3d`
 
-[TRN-SUP-001-library.f3d](../cad/models/library/TRN-SUP-001-library.f3d) · [TRN-SUP-001-library.step](../cad/models/library/TRN-SUP-001-library.step)
+Measured support housing with simplified bearing inserts. · `models/library/TRN-SUP-001-library.step`
 
 **Materials and fixing sets**
 
@@ -3356,15 +3338,15 @@ Adjustable cable carrier. Rounded end Ø15 mm, link 19.2 mm wide × 15 mm high, 
 
 **Used in** · <a name="wir-chn-001-001"></a>[WIR-CHN-001-001](../cad/placement-index.md#wir-chn-001-001)
 
-[Download local part geometry](../cad/models/WIR-CHN-001.step) · [CAD access](../cad/README.md)
+**Archived CAD file** · `hardware/cad/models/WIR-CHN-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
 
 **Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
 
-Measured library v1 end forms and reference carrier envelope. End B shares the measured mounting dimensions with End A. Link articulation and hinge shapes are approximate.
+Measured library v1 end forms and reference carrier envelope. End B shares the measured mounting dimensions with End A. Link articulation and hinge shapes are approximate. · `models/library/WIR-CHN-001-library.f3d`
 
-[WIR-CHN-001-library.f3d](../cad/models/library/WIR-CHN-001-library.f3d) · [WIR-CHN-001-library.step](../cad/models/library/WIR-CHN-001-library.step)
+Measured library v1 end forms and reference carrier envelope. End B shares the measured mounting dimensions with End A. Link articulation and hinge shapes are approximate. · `models/library/WIR-CHN-001-library.step`
 
 **Supplier or donor** · ZeptoBit
 
