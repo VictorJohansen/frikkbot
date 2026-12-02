@@ -20,6 +20,8 @@ frikkbot is a research machine with a rotating platter. The tool moves up and do
 
 The diagram and connection table are generated from the [wiring record](hardware/wiring/wiring.json) and [part interfaces](hardware/parts/interfaces.json). To change where a wire connects, [update the wiring record](hardware/wiring/README.md#add-an-interface-or-connection).
 
-![Wiring overview showing the power supply, controller, motors and sensors. Open the full-size SVG in a new tab.](hardware/wiring/diagram.svg?raw=true)
+![Wiring overview showing the power supply, controller, motors and sensors](hardware/wiring/diagram.svg?raw=true)
 
 [Open the full-size SVG](hardware/wiring/diagram.svg?raw=true) · [Browse connections by terminal](hardware/wiring/connections.md) · [Read a part tag](docs/part-tags.md)
+
+On GitHub, Command-click the preview on Mac or Ctrl-click on Windows or Linux to open the SVG in a new tab.
