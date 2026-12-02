@@ -1,9 +1,14 @@
 # Guides
 
-- [Set up and run the local simulator](local-setup.md).
-- [Add or revise a CAD part and document its physical fit](cad-changes.md).
-- [Read a part or placement tag, look up available types, or add one](part-tags.md).
-- [Find wiring diagrams and add a connection](../hardware/wiring/README.md).
-- [Document a machine modification or correction](../machine/evidence/README.md).
-- [Interpret machine and workpiece coordinates](coordinate-frames.md).
-- [Reproduce the firmware and review an intentional change](../firmware/README.md).
+[Try the simulator](local-setup.md) · [Use the lab machine](../software/access/README.md) · [Write an experiment](../software/machine/README.md#use-the-python-client)
+
+## Contribute
+
+- [Change a CAD part](cad-changes.md)
+- [Register a part or extend the tag system](part-tags.md)
+- [Add an electrical interface or wire](../hardware/wiring/README.md#add-an-interface-or-connection)
+- [Record a machine modification or correction](../machine/evidence/README.md)
+- [Change and test the shared software](../software/machine/README.md#work-on-the-service)
+- [Reproduce or change the controller firmware](../firmware/README.md)
+
+[Coordinate frames](coordinate-frames.md) · [Machine records](../machine/README.md) · [Project overview](../README.md)

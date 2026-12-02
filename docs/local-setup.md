@@ -1,45 +1,43 @@
-# Run a G-code file locally
+# Try the simulator
 
-From the repository root, use a POSIX environment with Python 3.11 or later, Python's `venv` module and [just](https://just.systems/man/en/). The simulator uses a Unix socket and a pseudo-terminal. On Windows, open a WSL Linux terminal and use the Linux build of `just`. Check `just --version` and `python3 --version` there. If your default Python is older and Python 3.12 is installed, use `export FRIKKBOT_PYTHON=python3.12` before setup.
+Run a sample movement on your own computer. The simulator starts with a fresh controller and exits when the file finishes.
 
-Setup and the sample below have run on Windows 11 with Ubuntu 22.04 under WSL. The test suite has also run on Apple Silicon macOS and Debian Linux amd64.
+**You need** Python 3.11 or newer with `venv`, and [just](https://just.systems/man/en/). Use a terminal on macOS or Linux. On Windows, open a WSL Linux terminal with the Linux version of `just` installed.
 
-## Set up the checkout
+## First run
+
+From the repository root, run
 
 ```sh
 just setup
-```
-
-Setup uses the machine service’s dependency lock. If `uv` is on your PATH, setup uses it. Otherwise setup installs a pinned copy into an ignored `.setup/` folder inside the machine service. The service and CLI live in `software/machine/.venv/`. Setup can be rerun. Initial dependency downloads require package-index access. Set `FRIKKBOT_PYTHON` to the Python executable you want to use if `python3` points elsewhere.
-
-## Run the first file
-
-```sh
 just simulate
 ```
 
-This starts a fresh simulated board, runs the [sample G-code file](../software/machine/examples/first-move.gcode) under one motion reservation and asks for its final position. Look for `X=5` and `Motion reservation released.` The socket and state live in a private temporary directory for this invocation. The simulator exits when the command finishes.
+The [sample program](../software/machine/examples/first-move.gcode) moves the simulated radial axis to 5 mm. Look for these last two lines
 
-To try your own text file, pass its path (absolute or relative to the repository root). For example:
-
-```sh
-just simulate 'software/machine/examples/first-move.gcode'
+```text
+Simulated position: X=5  Y=0  Z=0  A=0
+Motion reservation released.
 ```
 
-To use the terminal picker against the same isolated simulator, give a directory instead. From an interactive terminal, try:
+## Try your own file
+
+Pass an absolute path or one relative to the repository root. For example, to run the sample by name
 
 ```sh
-just simulate software/machine/examples/
+just simulate software/machine/examples/first-move.gcode
 ```
 
-Use the arrows to highlight a file, Enter to run it or Esc to leave. A script can pass a filename directly.
+To pick a file interactively, pass a directory such as `just simulate software/machine/examples/`. Use the arrow keys to select a file, Enter to run it, or Esc to leave.
 
-To test the shared service, drive-scale calculator and firmware recipe:
+<details>
+<summary>Setup details and troubleshooting</summary>
 
-```sh
-just test
-```
+- Check `just --version` and `python3 --version` in the terminal where you will run setup. To choose another installed Python, run `export FRIKKBOT_PYTHON=python3.12` before `just setup`.
+- Setup reads the machine service’s dependency lock and creates `software/machine/.venv/`. It uses `uv` from your PATH when available, or installs a pinned copy in the service’s ignored `.setup/` directory. The first install needs package-index access. Rerun `just setup` if the executable is missing.
+- Each simulation uses its own temporary Unix socket, pseudo-terminal and state file. If a line of G-code is rejected, the CLI identifies it in the input file.
+- The first run has also been exercised on Windows 11 with Ubuntu 22.04 under WSL. The test suite has run on Apple Silicon macOS and Debian Linux amd64.
 
-If the executable is missing, run `just setup` in this checkout. A rejected G-code line is reported against the input file. A simulated position shows what this software interpreted. Verification of physical travel calls for the corresponding [machine record](../machine/README.md) and a measurement on that build.
+</details>
 
-See the [machine service](../software/machine/README.md) for client and CLI details. The [firmware build guide](../firmware/README.md) lists the hosts used to reproduce the controller image.
+[Use the Python client](../software/machine/README.md#use-the-python-client) · [Use the lab machine](../software/access/README.md) · [Look up measured travel](../machine/README.md)

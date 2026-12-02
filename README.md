@@ -1,16 +1,25 @@
 # frikkbot
 
-frikkbot is a research machine with a radial tool axis, a vertical carriage and a rotating work platter. This checkout contains the shared base. A scanning or cutting project can use it from a separate repository.
+frikkbot is a research machine with a rotating platter. The tool moves up and down and toward or away from the centre of the platter. Experiments control these movements using G-code.
 
-| I want to… | Open |
-| --- | --- |
-| Find parts, CAD, assembly or wiring information | [Hardware](hardware/README.md) |
-| Look up a part by tag, open its model or see where to get it | [Parts catalog](hardware/parts/catalog.md) |
-| Read a part tag, find its Fusion placement or add a category | [Part tags and available types](docs/part-tags.md) |
-| Find the documented machine baseline | [Machine](machine/README.md) |
-| Record or look up a machine change | [Machine evidence](machine/evidence/README.md) |
-| Inspect the firmware configuration and build | [Firmware](firmware/README.md) |
-| Reserve hardware or run a G-code file | [Software](software/README.md) |
-| Browse setup and contributor guides | [Documentation](docs/README.md) |
+[Try the simulator](docs/local-setup.md) · [Use the lab machine](software/access/README.md) · [Write an experiment](software/machine/README.md#use-the-python-client) · [Contribute](docs/README.md#contribute)
 
-To try the software, run `just setup` and then `just simulate` from this directory. The example runs on a private simulated controller. [Local setup guide](docs/local-setup.md)
+<p align="center">
+  <a href="hardware/assembly/README.md"><img src="docs/images/frikkbot.png" width="360" alt="frikkbot’s silver frame surrounds a raised round black platter and stationary deck, with the radial tool rail above"></a>
+</p>
+
+## How the repository fits together
+
+- [Hardware](hardware/README.md) shows how the machine is built. Find a part in the [catalog](hardware/parts/catalog.md), see where it fits in the [assembly](hardware/assembly/README.md) or get its [builder files](hardware/parts/downloads/README.md). The [CAD index](hardware/cad/README.md) links to the full model.
+- [Machine](machine/README.md) describes this lab’s build. The [as-built record](machine/as-built.md) lists what is fitted and links to measurements for that setup.
+- [Software](software/README.md) runs on the lab computer and gives experiments a way to reserve the machine and send commands. You can try it on your own computer with a simulated controller.
+- [Firmware](firmware/README.md) runs on the controller board. It reads those commands and drives the motors.
+- [Guides](docs/README.md) in the `docs` folder walk you through using the machine and contributing changes.
+
+## Wiring diagram
+
+The diagram and connection table are generated from the [wiring record](hardware/wiring/wiring.json) and [part interfaces](hardware/parts/interfaces.json). To change where a wire connects, [update the wiring record](hardware/wiring/README.md#add-an-interface-or-connection).
+
+[![Wiring overview showing the power supply, controller, motors and sensors](hardware/wiring/diagram.svg)](hardware/wiring/diagram.svg)
+
+[Open the full-size diagram](hardware/wiring/diagram.svg) · [Browse connections by terminal](hardware/wiring/connections.md) · [Read a part tag](docs/part-tags.md)
