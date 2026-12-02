@@ -32,14 +32,19 @@ class CatalogPreviewTests(unittest.TestCase):
         missing = dict(switch, model_tag="SEN-LIM-003", used_in="")
         available = {"SEN-LIM-001.png", "SEN-LIM-002.png", "sen-lim-003.png"}
         catalog = render_catalog([switch, spare, missing], {}, set(), preview_names=available)
-        build, options = catalog.split("## Options, spares and earlier models")
+        tables, details = catalog.split("\n## Model details\n")
+        build, options = tables.split("## Options, spares and earlier models")
         for table, tag in ((build, "SEN-LIM-001"), (options, "SEN-LIM-002")):
             path = f"previews/{tag}.png"
             self.assertIn(f'<img src="{path}" width="64"', table)
             self.assertIn(f'>]({path}) | [{tag}](#{tag.lower()})', table)
+            profile = details.split(f"#### {tag}\n", 1)[1].split("\n#### ", 1)[0]
+            self.assertIn(f'<img src="{path}" width="240" alt="CAD view of ', profile)
         self.assertIn('alt="Enlarge CAD view of Lever &quot;A&quot; &amp; spring &#124; switch"', build)
         self.assertIn("| — | [SEN-LIM-003](#sen-lim-003)", build)
-        self.assertEqual(catalog.count("<img "), 2)
+        self.assertEqual(tables.count("<img "), 2)
+        self.assertEqual(details.count("<img "), 2)
+        self.assertNotIn("<img ", details.split("#### SEN-LIM-003\n")[1])
         for tag in switch["used_in"].split():
             self.assertIn(f"[{tag}](../cad/placement-index.md#{tag.lower()})", catalog)
 

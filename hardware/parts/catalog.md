@@ -192,6 +192,8 @@ These entries are outside the baseline build quantities. Some options have tagge
 
 **FLSUN 42SHDC4047Z-23B stepper motor** · H / R / Theta · Assembly model
 
+<img src="previews/ACT-STP-001.png" width="240" alt="CAD view of FLSUN 42SHDC4047Z-23B stepper motor">
+
 FLSUN 42SHDC4047Z-23B on H, R and theta. Factory pin numbering and polarity, full-step angle, rated phase current and replacement shaft and mounting dimensions are unconfirmed.
 
 **Quantity per build** · 3 (CAD placements)
@@ -211,6 +213,8 @@ Isolated geometry from the Fusion assembly.
 #### ELE-CMP-001
 
 **Raspberry Pi 5, 8 GB** · Electronics · Assembly model
+
+<img src="previews/ELE-CMP-001.png" width="240" alt="CAD view of Raspberry Pi 5, 8 GB">
 
 Pi 5 8 GB. The linked supplier offers the board specified for this build.
 
@@ -237,6 +241,8 @@ Raspberry Pi Ltd Pi 5B board model (no graphics), RP-010083-CA-1, issued 2026-06
 #### ELE-CTL-001
 
 **Makerbase MKS Gen_L V1.0 motion controller** · Electronics · Assembly model
+
+<img src="previews/ELE-CTL-001.png" width="240" alt="CAD view of Makerbase MKS Gen_L V1.0 motion controller">
 
 ATmega2560, CH340G, 110×84 mm, mounting pitch 102×76. Supplier and installed driver IC identities are unconfirmed.
 
@@ -310,6 +316,8 @@ An integral cord supplies the light directly from the 230 V AC wall outlet. Lamp
 
 **NTAG215 circular tag insert** · Tool · Assembly model
 
+<img src="previews/ELE-RFD-001.png" width="240" alt="CAD view of NTAG215 circular tag insert">
+
 NTAG215 wet inlay, Ø25 mm, 13.56 MHz, ISO14443A.
 
 **Quantity per build** · 1 (CAD placements)
@@ -331,6 +339,8 @@ Isolated geometry from the Fusion assembly.
 #### ELE-SWI-001
 
 **KCD4 mains rocker switch** · Electronics · Assembly model
+
+<img src="previews/ELE-SWI-001.png" width="240" alt="CAD view of KCD4 mains rocker switch">
 
 Body 25.80×21.25 mm; 29×22 mm opening and 1.2 mm lip fit. Seller, exact variant and internal contact map unknown.
 
@@ -376,6 +386,8 @@ Standalone geometry unavailable.
 
 **M4 hex nut** · H / Theta · Assembly model
 
+<img src="previews/FST-NUT-001.png" width="240" alt="CAD view of M4 hex nut">
+
 M4 hex nut.
 
 **Quantity per build** · 10 (CAD placements)
@@ -393,6 +405,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-NUT-002
 
 **M5 hex nut** · H / Theta / Tool · Assembly model
+
+<img src="previews/FST-NUT-002.png" width="240" alt="CAD view of M5 hex nut">
 
 Ordinary M5 nut, 8 mm across flats and 4 mm thick. Two per tool cap and two at the shared receiver.
 
@@ -415,6 +429,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-NUT-003
 
 **M5 T-slot nut** · H / Theta · Assembly model
+
+<img src="previews/FST-NUT-003.png" width="240" alt="CAD view of M5 T-slot nut">
 
 M5 drop-in nut for a 6 mm profile slot.
 
@@ -442,6 +458,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 hex nut** · H / Theta · Assembly model
 
+<img src="previews/FST-NUT-004.png" width="240" alt="CAD view of M3 hex nut">
+
 Ordinary M3 hex nut in the printed controller carrier pocket. The nominal board screw is M3 × 12 mm. Fitted nut dimensions, washers and fastener finish are unknown.
 
 **Quantity per build** · 6 (CAD placements)
@@ -463,6 +481,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-NUT-005
 
 **M2 hex nut** · H · Assembly model
+
+<img src="previews/FST-NUT-005.png" width="240" alt="CAD view of M2 hex nut">
 
 M2 hex nut. M2×16 and M2×20 design support with matching M2 nuts and washers. Physical H switch had temporary drilled holes.
 
@@ -486,6 +506,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 jam nut** · H · Assembly model
 
+<img src="previews/FST-NUT-006.png" width="240" alt="CAD view of M4 jam nut">
+
 M4 jam nut.
 
 **Quantity per build** · 1 (CAD placements)
@@ -503,6 +525,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-NUT-007
 
 **M4 T-slot nut** · Theta · Assembly model
+
+<img src="previews/FST-NUT-007.png" width="240" alt="CAD view of M4 T-slot nut">
 
 6 mm profile slot. H/theta motor bracket slides.
 
@@ -546,6 +570,8 @@ Standalone geometry unavailable.
 
 **M4 × 25 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-001.png" width="240" alt="CAD view of M4 × 25 screw">
+
 M4 × 25 screw.
 
 **Quantity per build** · 2 (CAD placements)
@@ -563,6 +589,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-002
 
 **M5 × 8 screw** · H / Theta · Assembly model
+
+<img src="previews/FST-SCR-002.png" width="240" alt="CAD view of M5 × 8 screw">
 
 M5×8, 1 mm washer and T6 M5 profile nut. Includes eight visible bracket positions (2 fixings each); exact stacks unmeasured.
 
@@ -586,6 +614,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 50 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-003.png" width="240" alt="CAD view of M5 × 50 screw">
+
 M5 × 50 screw.
 
 **Quantity per build** · 3 (CAD placements)
@@ -604,6 +634,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 × 8 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-004.png" width="240" alt="CAD view of M4 × 8 screw">
+
 M4 × 8 screw.
 
 **Quantity per build** · 2 (CAD placements)
@@ -621,6 +653,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-005
 
 **M3 × 8 screw** · H / Theta · Assembly model
+
+<img src="previews/FST-SCR-005.png" width="240" alt="CAD view of M3 × 8 screw">
 
 M3×8 with 1 mm total washer stack per screw (two 0.5 mm washers). Fitted fasteners and thread depth are unconfirmed.
 
@@ -644,6 +678,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 20 screw** · H / Theta · Assembly model
 
+<img src="previews/FST-SCR-006.png" width="240" alt="CAD view of M5 × 20 screw">
+
 Nominal carriage bolt in the H bridge set (seven M5 × 20 and one M5 × 16). The tapped carriage and fitted lengths determine compatibility.
 
 **Quantity per build** · 15 (CAD placements)
@@ -665,6 +701,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-007
 
 **M5 × 70 screw** · H · Assembly model
+
+<img src="previews/FST-SCR-007.png" width="240" alt="CAD view of M5 × 70 screw">
 
 Nominal M5×70 in accepted CAD. The fitted length is unknown.
 
@@ -688,6 +726,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 16 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-008.png" width="240" alt="CAD view of M5 × 16 screw">
+
 Nominal carriage bolt in the H bridge set (seven M5 × 20 and one M5 × 16). The tapped carriage and fitted lengths determine compatibility.
 
 **Quantity per build** · 1 (CAD placements)
@@ -710,6 +750,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 × 35 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-009.png" width="240" alt="CAD view of M4 × 35 screw">
+
 M4 × 35 screw.
 
 **Quantity per build** · 4 (CAD placements)
@@ -728,6 +770,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 55 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-010.png" width="240" alt="CAD view of M5 × 55 screw">
+
 M5 × 55 screw.
 
 **Quantity per build** · 1 (CAD placements)
@@ -745,6 +789,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-011
 
 **M5 × 35 screw** · H / Tool · Assembly model
+
+<img src="previews/FST-SCR-011.png" width="240" alt="CAD view of M5 × 35 screw">
 
 M5×35 nominal; four across both interchangeable heads.
 
@@ -768,6 +814,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 × 25 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-012.png" width="240" alt="CAD view of M3 × 25 screw">
+
 M3 × 25 screw.
 
 **Quantity per build** · 2 (CAD placements)
@@ -786,6 +834,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 × 10 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-013.png" width="240" alt="CAD view of M3 × 10 screw">
+
 M3 × 10 screw.
 
 **Quantity per build** · 1 (CAD placements)
@@ -803,6 +853,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-014
 
 **M2 × 16 screw** · H · Assembly model
+
+<img src="previews/FST-SCR-014.png" width="240" alt="CAD view of M2 × 16 screw">
 
 M2×16 and M2×20 design support with matching M2 nuts and washers. Physical H switch had temporary drilled holes.
 
@@ -826,6 +878,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 × 12 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-015.png" width="240" alt="CAD view of M4 × 12 screw">
+
 M4 × 12 screw.
 
 **Quantity per build** · 1 (CAD placements)
@@ -843,6 +897,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-016
 
 **M5 × 45 low-head screw** · H · Assembly model
+
+<img src="previews/FST-SCR-016.png" width="240" alt="CAD view of M5 × 45 low-head screw">
 
 M5×45, head Ø9.5 × 2.75. Fitted length and head form are unconfirmed.
 
@@ -866,6 +922,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 30 screw** · H · Assembly model
 
+<img src="previews/FST-SCR-017.png" width="240" alt="CAD view of M5 × 30 screw">
+
 M5 × 30 screw.
 
 **Quantity per build** · 1 (CAD placements)
@@ -883,6 +941,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-018
 
 **M5 × 10 screw** · R · Assembly model
+
+<img src="previews/FST-SCR-018.png" width="240" alt="CAD view of M5 × 10 screw">
 
 M5×10 plus Ø10 / Ø5.5 × 0.8 washer and M5 T-nut. Hidden T-nut is unmodelled.
 
@@ -906,6 +966,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 40 screw** · Tool · Assembly model
 
+<img src="previews/FST-SCR-019.png" width="240" alt="CAD view of M5 × 40 screw">
+
 M5 × 40 retention bolts for the M5 receiver, two per head.
 
 **Quantity per build** · 2 (CAD placements)
@@ -928,6 +990,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 × 40 screw** · Theta · Assembly model
 
+<img src="previews/FST-SCR-020.png" width="240" alt="CAD view of M3 × 40 screw">
+
 M3 × 40 screw.
 
 **Quantity per build** · 3 (CAD placements)
@@ -946,6 +1010,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 × 10 screw** · Electronics / Theta · Assembly model
 
+<img src="previews/FST-SCR-021.png" width="240" alt="CAD view of M4 × 10 screw">
+
 Four M4 × 10 bolts fasten the metal angle brackets to the power supply.
 
 **Quantity per build** · 6 (CAD placements)
@@ -963,6 +1029,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-022
 
 **Wood screw 4 × 16 mm** · Theta · Assembly model
+
+<img src="previews/FST-SCR-022.png" width="240" alt="CAD view of Wood screw 4 × 16 mm">
 
 Ø4×16 pan head and 0.8–1 mm washer proposed. Exact installed stack unmeasured.
 
@@ -986,6 +1054,8 @@ Isolated geometry from the Fusion assembly.
 
 **Hall bracket screw, 3 × 16 mm** · Theta · Assembly design option
 
+<img src="previews/FST-SCR-023.png" width="240" alt="CAD view of Hall bracket screw, 3 × 16 mm">
+
 3 × 16 mm screws for the optional Hall bracket. The design includes two positions.
 
 **How to obtain** · Source equivalent
@@ -1001,6 +1071,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-024
 
 **M4 × 80 screw** · Theta · Assembly model
+
+<img src="previews/FST-SCR-024.png" width="240" alt="CAD view of M4 × 80 screw">
 
 Secures platter gear, keyed hub and inner ring stack. Installed fastener dimensions are unconfirmed.
 
@@ -1024,6 +1096,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 × 25 screw** · Theta · Assembly model
 
+<img src="previews/FST-SCR-025.png" width="240" alt="CAD view of M5 × 25 screw">
+
 M5 × 25 screw.
 
 **Quantity per build** · 6 (CAD placements)
@@ -1042,6 +1116,8 @@ Isolated geometry from the Fusion assembly.
 
 **Theta skirt lip screw, dimensions unconfirmed** · Theta · Assembly model
 
+<img src="previews/FST-SCR-026.png" width="240" alt="CAD view of Theta skirt lip screw, dimensions unconfirmed">
+
 Theta skirt lip screw, dimensions unconfirmed.
 
 **Quantity per build** · 3 (CAD placements)
@@ -1059,6 +1135,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-SCR-027
 
 **Wood screw 4 × 12 mm** · Electronics · Assembly model
+
+<img src="previews/FST-SCR-027.png" width="240" alt="CAD view of Wood screw 4 × 12 mm">
 
 CAD uses a Ø4 × 12 mm envelope for the 4 wood screws securing the PSU angles. Physical screw size remains unmeasured.
 
@@ -1114,6 +1192,8 @@ Standalone geometry unavailable.
 
 **M1.6 × 16 mm camera fixing screw** · Electronics · Candidate
 
+<img src="previews/FST-SCR-030.png" width="240" alt="CAD view of M1.6 × 16 mm camera fixing screw">
+
 CAM-M02 fitting proposal uses four M1.6 × 16 mm screws. The physical fixing and head form are unidentified.
 
 **How to obtain** · Existing stock
@@ -1133,6 +1213,8 @@ Off-assembly reference. Nominal collision envelope using the proposed Ø1.6 × 1
 #### FST-SPC-001
 
 **Steel top-block spacer stack, 5 mm** · H · Assembly model
+
+<img src="previews/FST-SPC-001.png" width="240" alt="CAD view of Steel top-block spacer stack, 5 mm">
 
 Steel top-block spacer stack, 5 mm.
 
@@ -1154,6 +1236,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 washer, nominal stack** · H · Assembly model
 
+<img src="previews/FST-WSH-001.png" width="240" alt="CAD view of M4 washer, nominal stack">
+
 M4 washer, nominal stack.
 
 **Quantity per build** · 4 (CAD placements)
@@ -1171,6 +1255,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-WSH-002
 
 **M5 washer, nominal stack** · H · Assembly model
+
+<img src="previews/FST-WSH-002.png" width="240" alt="CAD view of M5 washer, nominal stack">
 
 M5 washer, nominal stack.
 
@@ -1190,6 +1276,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 washer, nominal stack** · H · Assembly model
 
+<img src="previews/FST-WSH-003.png" width="240" alt="CAD view of M3 washer, nominal stack">
+
 M3 washer, nominal stack.
 
 **Quantity per build** · 4 (CAD placements)
@@ -1208,6 +1296,8 @@ Isolated geometry from the Fusion assembly.
 
 **M4 washer, dimensions unconfirmed** · H / Theta · Assembly model
 
+<img src="previews/FST-WSH-004.png" width="240" alt="CAD view of M4 washer, dimensions unconfirmed">
+
 M4 washer, dimensions unconfirmed.
 
 **Quantity per build** · 8 (CAD placements)
@@ -1225,6 +1315,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-WSH-005
 
 **M3 washer, 0.5 mm thick** · H · Assembly model
+
+<img src="previews/FST-WSH-005.png" width="240" alt="CAD view of M3 washer, 0.5 mm thick">
 
 M3 washer, 0.5 mm thick. M3×8 with 1 mm total washer stack per screw (two 0.5 mm washers). Fitted fasteners and thread depth are unconfirmed.
 
@@ -1248,6 +1340,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 washer, 1 mm thick** · H · Assembly model
 
+<img src="previews/FST-WSH-006.png" width="240" alt="CAD view of M5 washer, 1 mm thick">
+
 M5 washer, 1 mm thick. M5×8, 1 mm washer and T6 M5 profile nut. Includes eight visible bracket positions (2 fixings each); exact stacks unmeasured.
 
 **Quantity per build** · 24 (CAD placements)
@@ -1270,6 +1364,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 washer, dimensions unconfirmed** · H / Theta / Tool · Assembly model
 
+<img src="previews/FST-WSH-007.png" width="240" alt="CAD view of M5 washer, dimensions unconfirmed">
+
 M5 washer, dimensions unconfirmed.
 
 **Quantity per build** · 34 (CAD placements)
@@ -1287,6 +1383,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-WSH-008
 
 **M3 washer, OD 7 / 0.5 mm (see CAD)** · H · Assembly model
+
+<img src="previews/FST-WSH-008.png" width="240" alt="CAD view of M3 washer, OD 7 / 0.5 mm (see CAD)">
 
 M3 washer, OD 7 / 0.5 mm (see CAD).
 
@@ -1306,6 +1404,8 @@ Isolated geometry from the Fusion assembly.
 
 **M2 washer, dimensions unconfirmed** · H · Assembly model
 
+<img src="previews/FST-WSH-009.png" width="240" alt="CAD view of M2 washer, dimensions unconfirmed">
+
 M2 washer, dimensions unconfirmed.
 
 **Quantity per build** · 4 (CAD placements)
@@ -1324,6 +1424,8 @@ Isolated geometry from the Fusion assembly.
 
 **M5 washer, 1.5 mm stack** · H · Assembly model
 
+<img src="previews/FST-WSH-010.png" width="240" alt="CAD view of M5 washer, 1.5 mm stack">
+
 M5 washer, 1.5 mm stack.
 
 **Quantity per build** · 1 (CAD placements)
@@ -1341,6 +1443,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-WSH-011
 
 **washer, OD 10 / 5.5 mm (see CAD)** · R · Assembly model
+
+<img src="previews/FST-WSH-011.png" width="240" alt="CAD view of washer, OD 10 / 5.5 mm (see CAD)">
 
 M5×10 plus Ø10 / Ø5.5 × 0.8 washer and M5 T-nut. Hidden T-nut is unmodelled.
 
@@ -1365,6 +1469,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 washer, dimensions unconfirmed** · Theta · Assembly model
 
+<img src="previews/FST-WSH-012.png" width="240" alt="CAD view of M3 washer, dimensions unconfirmed">
+
 M3 washer, dimensions unconfirmed.
 
 **Quantity per build** · 3 (CAD placements)
@@ -1383,6 +1489,8 @@ Isolated geometry from the Fusion assembly.
 
 **M3 washer, 1 mm thick** · Theta · Assembly model
 
+<img src="previews/FST-WSH-013.png" width="240" alt="CAD view of M3 washer, 1 mm thick">
+
 M3 washer, 1 mm thick.
 
 **Quantity per build** · 4 (CAD placements)
@@ -1400,6 +1508,8 @@ Isolated geometry from the Fusion assembly.
 #### FST-WSH-014
 
 **Ø4 washer, 1 mm thick** · Theta · Assembly model
+
+<img src="previews/FST-WSH-014.png" width="240" alt="CAD view of Ø4 washer, 1 mm thick">
 
 Ø4 washer, 1 mm thick.
 
@@ -1421,6 +1531,8 @@ Isolated geometry from the Fusion assembly.
 
 **12 V to USB-C 5 V / 5 A Pi converter** · Electronics · Candidate
 
+<img src="previews/PWR-CNV-001.png" width="240" alt="CAD view of 12 V to USB-C 5 V / 5 A Pi converter">
+
 Alternative converter with a nominal 9–24 V DC input and a 5 V / 5 A USB-C PD output. The STEP file represents its packaging envelope. The installed Pi uses the Dell adapter.
 
 **How to obtain** · Candidate supplier
@@ -1438,6 +1550,8 @@ Off-assembly reference for the proposed converter. Two provisional envelope soli
 #### PWR-INL-001
 
 **AC-14 mains inlet** · Electronics · Assembly model
+
+<img src="previews/PWR-INL-001.png" width="240" alt="CAD view of AC-14 mains inlet">
 
 Marked AC-14 10 A 250 V. 26.5×20.2 opening, 1.2 mm lip. Exact manufacturer unknown.
 
@@ -1464,6 +1578,8 @@ AC-14 fitting reference. Front rim and rigid body dimensions were measured. Sock
 #### PWR-PSU-001
 
 **JGY-360-12 12 V power supply** · Electronics · Assembly model
+
+<img src="previews/PWR-PSU-001.png" width="240" alt="CAD view of JGY-360-12 12 V power supply">
 
 Nameplate: 110/220 V AC ±15% input, 12 V DC / 30 A output. Exact manufacturer datasheet unlocated. 214×113.5×50.5 mm. Four side brackets, four M4×10 and four wood screws; precise vendor and replacement suitability unresolved.
 
@@ -1509,6 +1625,8 @@ Standalone geometry unavailable.
 
 **MakerBot Replicator Z18 donor camera, DMM-1118 V1.0** · Electronics · Physical build
 
+<img src="previews/SEN-CAM-001.png" width="240" alt="CAD view of MakerBot Replicator Z18 donor camera, DMM-1118 V1.0">
+
 DMM-1118 V1.0 PCB 25×25×1 mm, Ø2 mounting holes, approximate 21 mm square pitch. Bench-fit on CAM-M02; functions through custom USB harness. Installed fasteners/pose unknown.
 
 **Quantity per build** · 1 (Installed configuration)
@@ -1528,6 +1646,8 @@ Off-assembly reference. V1 measured PCB/lens envelope; donor camera used on the 
 #### SEN-CAM-002
 
 **Luxonis OAK-D Pro autofocus, DM9098 enclosure** · Electronics · Assembly model
+
+<img src="previews/SEN-CAM-002.png" width="240" alt="CAD view of Luxonis OAK-D Pro autofocus, DM9098 enclosure">
 
 Device reports OAK-D-PRO-AF / DM9098. Standard OAK-D Pro enclosure model from Luxonis; purchase source not verified. Camera connector: USB Type-C.
 
@@ -1555,6 +1675,8 @@ Original supplier enclosure STEP from Luxonis. Its SHA-256 is recorded in the ho
 
 **Theta home Hall sensor, design option** · Theta · Assembly design option
 
+<img src="previews/SEN-HAL-001.png" width="240" alt="CAD view of Theta home Hall sensor, design option">
+
 KY-003/A3144 digital 5 V Hall candidate. No selected / confirmed installation.
 
 **How to obtain** · Candidate supplier
@@ -1574,6 +1696,8 @@ Isolated geometry from the Fusion assembly.
 #### SEN-LIM-001
 
 **Lever home switch, 20 × 9.8 × 6 mm** · H · Assembly model
+
+<img src="previews/SEN-LIM-001.png" width="240" alt="CAD view of Lever home switch, 20 × 9.8 × 6 mm">
 
 20×9.8×6 mm case. Lever 16.5 mm long, 2 × Ø2.45 mounting holes at 9.45 mm centers. Three physical lugs. Manufacturer SKU is unknown.
 
@@ -1600,6 +1724,8 @@ Measured native v1 fitting reference with six solids, two mounting bores and thr
 #### SEN-MAG-001
 
 **Theta index magnet, 5 × 3 mm, design option** · Theta · Assembly design option
+
+<img src="previews/SEN-MAG-001.png" width="240" alt="CAD view of Theta index magnet, 5 × 3 mm, design option">
 
 Ø5×3 mm neodymium axial disc candidate; pack size unknown.
 
@@ -1655,6 +1781,8 @@ Standalone geometry unavailable.
 
 **ZeptoBit A1001 cast angle** · Electronics / Frame / H · Assembly model
 
+<img src="previews/STR-BRK-001.png" width="240" alt="CAD view of ZeptoBit A1001 cast angle">
+
 20-series external angle for a 6 mm slot. The frame includes six extra top braces. Four PSU angles use the same A1001 design.
 
 **Quantity per build** · 43 (CAD placements)
@@ -1683,6 +1811,8 @@ Cloud-reopened v2 common cast angle reference. Gussets and slots are modeled. Ca
 
 **VA5002 concealed frame corner set** · Frame · Assembly model
 
+<img src="previews/STR-BRK-002.png" width="240" alt="CAD view of VA5002 concealed frame corner set">
+
 Steel connector for 20-series profiles with 6 mm slots. A VA5002 kit includes two M4 × 5 grub screws.
 
 **Quantity per build** · 16 (CAD placements)
@@ -1708,6 +1838,8 @@ Isolated geometry from the Fusion assembly.
 
 **BRK-001 steel motor mount** · H / Theta · Assembly model
 
+<img src="previews/STR-BRK-003.png" width="240" alt="CAD view of BRK-001 steel motor mount">
+
 50 mm wide, 2.7 mm thick, Ø22 pilot, two 4.2×34 slots. Compare shaft, pilot and slot pattern.
 
 **Quantity per build** · 2 (CAD placements)
@@ -1731,6 +1863,8 @@ Measured steel motor bracket. Slots and edge details are approximate. Gusset thi
 #### STR-BRK-004
 
 **ZeptoBit A1001 filed support ledge** · Electronics / H / Theta · Assembly model
+
+<img src="previews/STR-BRK-004.png" width="240" alt="CAD view of ZeptoBit A1001 filed support ledge">
 
 A1001 angle with a filed ledge for the H support. Two H-support brackets are known to have been filed. The fitted profile at the other modeled positions is unconfirmed.
 
@@ -1758,6 +1892,8 @@ Isolated geometry from the Fusion assembly.
 
 **EC-P01 reinforced 40 × 40 end cap** · Frame · Assembly model
 
+<img src="previews/STR-CAP-001.png" width="240" alt="CAD view of EC-P01 reinforced 40 × 40 end cap">
+
 Reinforced PETG HF design follows weak original roots. Installed count unreported.
 
 **Quantity per build** · 8 (CAD placements)
@@ -1777,6 +1913,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-CAP-002
 
 **EC-P02 reinforced 20 × 40 end cap** · H · Assembly model
+
+<img src="previews/STR-CAP-002.png" width="240" alt="CAD view of EC-P02 reinforced 20 × 40 end cap">
 
 Pair of half-width H crossrail end caps. The fitted material is unknown.
 
@@ -1799,6 +1937,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-EXT-001
 
 **T4040-C vertical post, 750 mm** · Frame · Assembly model
+
+<img src="previews/STR-EXT-001.png" width="240" alt="CAD view of T4040-C vertical post, 750 mm">
 
 40×40 mm × 750 mm, 20-series, 6 mm slots
 
@@ -1824,6 +1964,8 @@ Isolated geometry from the Fusion assembly.
 
 **T4040-C frame rail, 420 mm** · Frame · Assembly model
 
+<img src="previews/STR-EXT-002.png" width="240" alt="CAD view of T4040-C frame rail, 420 mm">
+
 40×40 mm × 420 mm, 20-series
 
 **Quantity per build** · 8 (CAD placements)
@@ -1848,6 +1990,8 @@ Isolated geometry from the Fusion assembly.
 
 **T2040-C lower H crossrail, physical stock 500 mm** · H · Assembly model
 
+<img src="previews/STR-EXT-003.png" width="240" alt="CAD view of T2040-C lower H crossrail, physical stock 500 mm">
+
 20 × 40 mm profile with a 500 mm finished length. Supplier for this length is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -1865,6 +2009,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-EXT-004
 
 **T2020-C moving radial rail, 420 mm finished** · R · Assembly model
+
+<img src="previews/STR-EXT-004.png" width="240" alt="CAD view of T2020-C moving radial rail, 420 mm finished">
 
 20 × 20 mm profile. Source 500 mm stock and cut to the nominal finished length of 420 mm. The fitted cut length is unknown.
 
@@ -1890,6 +2036,8 @@ Isolated geometry from the Fusion assembly.
 
 **T2020-C support rail, 420 mm** · Theta · Assembly model
 
+<img src="previews/STR-EXT-005.png" width="240" alt="CAD view of T2020-C support rail, 420 mm">
+
 20 × 20 mm profile with 420 mm finished length. Three supports under the platter drive. End machining determines interchangeability with the radial rail.
 
 **Quantity per build** · 3 (CAD placements)
@@ -1913,6 +2061,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-EXT-006
 
 **T2040-C front panel crossrail, 420 mm** · Electronics · Assembly model
+
+<img src="previews/STR-EXT-006.png" width="240" alt="CAD view of T2040-C front panel crossrail, 420 mm">
 
 20 × 40 mm profile with 420 mm finished length supporting the front panels.
 
@@ -1940,6 +2090,8 @@ Isolated geometry from the Fusion assembly.
 
 **Removable platter splash skirt** · Theta · Assembly model
 
+<img src="previews/STR-GRD-001.png" width="240" alt="CAD view of Removable platter splash skirt">
+
 Printed splash skirt around the platter.
 
 **Quantity per build** · 1 (CAD placements)
@@ -1960,6 +2112,8 @@ Isolated geometry from the Fusion assembly.
 
 **ROT-G17 optional belt guard** · Theta · Historical / alternate
 
+<img src="previews/STR-GRD-002.png" width="240" alt="CAD view of ROT-G17 optional belt guard">
+
 Optional earlier platter guard. The local mesh documents its geometry.
 
 **How to obtain** · Print
@@ -1975,6 +2129,8 @@ Off-assembly reference. Optional guard from the D17 design, archived with the D1
 #### STR-MNT-001
 
 **HR5-T13 H upper guide and switch mount** · H · Assembly model
+
+<img src="previews/STR-MNT-001.png" width="240" alt="CAD view of HR5-T13 H upper guide and switch mount">
 
 Locates the guide rods, screw clearance and H switch. The fitted upper guide block was modified. Its precise print revision is unknown.
 
@@ -1996,6 +2152,8 @@ Isolated geometry from the Fusion assembly.
 
 **HR5-C lower bridge cradle** · H · Assembly model
 
+<img src="previews/STR-MNT-002.png" width="240" alt="CAD view of HR5-C lower bridge cradle">
+
 Lower carriage support and radial home-switch seat on the height bridge.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2015,6 +2173,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-003
 
 **HR5-D upper saddle and home cam** · H · Assembly model
+
+<img src="previews/STR-MNT-003.png" width="240" alt="CAD view of HR5-D upper saddle and home cam">
 
 Upper height carriage support with switch cam.
 
@@ -2036,6 +2196,8 @@ Isolated geometry from the Fusion assembly.
 
 **HR5-B far bridge cheek** · H · Assembly model
 
+<img src="previews/STR-MNT-004.png" width="240" alt="CAD view of HR5-B far bridge cheek">
+
 Far height-carriage cheek, black PETG design. Fitted revision unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2055,6 +2217,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-005
 
 **HR5-A near bridge cheek with long-bolt cap** · H · Assembly model
+
+<img src="previews/STR-MNT-005.png" width="240" alt="CAD view of HR5-A near bridge cheek with long-bolt cap">
 
 Near cheek and radial gantry seat. H v23 specifies the continuous solid cap. A ribbed variant was previously fitted. The current revision and long-bolt arrangement are unknown.
 
@@ -2076,6 +2240,8 @@ Isolated geometry from the Fusion assembly.
 
 **HR5 H fixed chain mount** · H · Assembly model
 
+<img src="previews/STR-MNT-006.png" width="240" alt="CAD view of HR5 H fixed chain mount">
+
 Fixed-end mount for the single height cable carrier.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2095,6 +2261,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-007
 
 **R-P01 gantry base** · R · Assembly model
+
+<img src="previews/STR-MNT-007.png" width="240" alt="CAD view of R-P01 gantry base">
 
 R-P01 gantry base. Leondex-derived radial gantry design. The fitted revision is unknown.
 
@@ -2116,6 +2284,8 @@ Isolated geometry from the Fusion assembly.
 
 **R-P02 passive gantry side** · R · Assembly model
 
+<img src="previews/STR-MNT-008.png" width="240" alt="CAD view of R-P02 passive gantry side">
+
 R-P02 passive gantry side. Leondex-derived radial gantry design. The fitted revision is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2135,6 +2305,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-009
 
 **R-P03 motor and idler gantry side** · R · Assembly model
+
+<img src="previews/STR-MNT-009.png" width="240" alt="CAD view of R-P03 motor and idler gantry side">
 
 R-P03 motor and idler gantry side. Leondex-derived radial gantry design. The fitted revision is unknown.
 
@@ -2156,6 +2328,8 @@ Isolated geometry from the Fusion assembly.
 
 **R-P04 stationary four-hole adapter** · R · Assembly model
 
+<img src="previews/STR-MNT-010.png" width="240" alt="CAD view of R-P04 stationary four-hole adapter">
+
 R-P04 stationary four-hole adapter. Leondex-derived radial gantry design. The fitted revision is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2175,6 +2349,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-011
 
 **R-P06 upper belt anchor** · R · Assembly model
+
+<img src="previews/STR-MNT-011.png" width="240" alt="CAD view of R-P06 upper belt anchor">
 
 R-P06 upper belt anchor. Leondex-derived radial gantry design. The fitted revision is unknown.
 
@@ -2196,6 +2372,8 @@ Isolated geometry from the Fusion assembly.
 
 **R-P08 upper toothed belt cap** · R · Assembly model
 
+<img src="previews/STR-MNT-012.png" width="240" alt="CAD view of R-P08 upper toothed belt cap">
+
 R-P08 upper toothed belt cap. Leondex-derived radial gantry design. The fitted revision is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2215,6 +2393,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-013
 
 **R-P10 radial home trigger** · R · Assembly model
+
+<img src="previews/STR-MNT-013.png" width="240" alt="CAD view of R-P10 radial home trigger">
 
 Radial home-switch trigger with one fixing in this design revision.
 
@@ -2236,6 +2416,8 @@ Isolated geometry from the Fusion assembly.
 
 **Theta Hall sensor bracket, design option** · Theta · Assembly design option
 
+<img src="previews/STR-MNT-014.png" width="240" alt="CAD view of Theta Hall sensor bracket, design option">
+
 Printed bracket for the optional theta Hall sensor.
 
 **How to obtain** · Print
@@ -2253,6 +2435,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-015
 
 **UD-M removable MKS controller carrier** · Electronics · Assembly model
+
+<img src="previews/STR-MNT-015.png" width="240" alt="CAD view of UD-M removable MKS controller carrier">
 
 Printed carrier for the MKS board. Fitted revision unknown.
 
@@ -2274,6 +2458,8 @@ Isolated geometry from the Fusion assembly.
 
 **UD-M removable Raspberry Pi carrier** · Electronics · Assembly model
 
+<img src="previews/STR-MNT-016.png" width="240" alt="CAD view of UD-M removable Raspberry Pi carrier">
+
 Printed carrier for the Raspberry Pi. Fitted revision unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2293,6 +2479,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-MNT-017
 
 **CAM-M01 OAK-D Pro corner mount** · Electronics · Assembly model
+
+<img src="previews/STR-MNT-017.png" width="240" alt="CAD view of CAM-M01 OAK-D Pro corner mount">
 
 Reported fitted; fastener stack/pose unmeasured.
 
@@ -2320,6 +2508,8 @@ Historical v3 parametric study imported into Electronics v11. Use the assembly e
 
 **R-P08 lower toothed belt cap** · R · Assembly model
 
+<img src="previews/STR-MNT-018.png" width="240" alt="CAD view of R-P08 lower toothed belt cap">
+
 R-P08 lower toothed belt cap. Leondex-derived radial gantry design. The fitted revision is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2340,6 +2530,8 @@ Isolated geometry from the Fusion assembly.
 
 **HR-S13 removable radial-axis saddle** · H · Legacy / alternate
 
+<img src="previews/STR-MNT-019.png" width="240" alt="CAD view of HR-S13 removable radial-axis saddle">
+
 Earlier removable saddle for the height-to-radial joint. The selected model uses the later gantry design.
 
 **How to obtain** · Print
@@ -2354,6 +2546,8 @@ Off-assembly reference. Archived outboard saddle. The physical print and later c
 
 **Blank DC equipment carrier** · Electronics · Candidate
 
+<img src="previews/STR-MNT-020.png" width="240" alt="CAD view of Blank DC equipment carrier">
+
 Blank removable carrier for DC equipment. Fitted status unknown.
 
 **How to obtain** · Print
@@ -2367,6 +2561,8 @@ Off-assembly reference. Historical D28 provisional carrier. Use and fit are unco
 #### STR-MNT-021
 
 **CAM-M02 MakerBot camera rail adapter** · Electronics · Bench-fit prototype
+
+<img src="previews/STR-MNT-021.png" width="240" alt="CAD view of CAM-M02 MakerBot camera rail adapter">
 
 CAM-M02 MakerBot camera rail adapter. V1 was bench-fitted. The v2 model has extended connector relief. The revision fitted to the machine is unknown.
 
@@ -2384,6 +2580,8 @@ Off-assembly reference. V2 design with extended connector clearance. Physical ev
 
 **UD-M PD converter provisional carrier** · Electronics · Historical / alternate
 
+<img src="previews/STR-MNT-022.png" width="240" alt="CAD view of UD-M PD converter provisional carrier">
+
 Provisional removable PETG carrier for an unselected converter.
 
 **How to obtain** · Print
@@ -2397,6 +2595,8 @@ Off-assembly reference. Historical D28 removable carrier for a proposed converte
 #### STR-MNT-023
 
 **UD DC distribution seat** · Electronics · Historical / alternate
+
+<img src="previews/STR-MNT-023.png" width="240" alt="CAD view of UD DC distribution seat">
 
 Provisional distribution seat; fastening and installed distribution unknown.
 
@@ -2412,6 +2612,8 @@ Off-assembly reference. Historical D28 seat geometry. Fastening is provisional.
 
 **UD-M2F front PSU end bracket** · Electronics · Historical / alternate
 
+<img src="previews/STR-MNT-024.png" width="240" alt="CAD view of UD-M2F front PSU end bracket">
+
 Earlier printed front power-supply bracket design. The fitted supply uses four metal angles.
 
 **How to obtain** · Print
@@ -2425,6 +2627,8 @@ Off-assembly reference. Archived millimetre print mesh of the superseded mount. 
 #### STR-MNT-025
 
 **UD-M2R rear PSU end bracket** · Electronics · Historical / alternate
+
+<img src="previews/STR-MNT-025.png" width="240" alt="CAD view of UD-M2R rear PSU end bracket">
 
 Earlier printed rear power-supply bracket design. The fitted supply uses four metal angles.
 
@@ -2441,6 +2645,8 @@ Off-assembly reference. Archived millimetre print mesh of the superseded mount. 
 #### STR-PAD-001
 
 **Theta deck flat ledge pad** · Theta · Assembly model
+
+<img src="previews/STR-PAD-001.png" width="240" alt="CAD view of Theta deck flat ledge pad">
 
 Printed pad for levelling the stationary deck.
 
@@ -2464,6 +2670,8 @@ Isolated geometry from the Fusion assembly.
 
 **Radial tension end spreader, 20 × 20 × 2 mm aluminium** · R · Assembly model
 
+<img src="previews/STR-PLT-001.png" width="240" alt="CAD view of Radial tension end spreader, 20 × 20 × 2 mm aluminium">
+
 20×20×2 mm metal.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2481,6 +2689,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-PLT-002
 
 **Theta base deck, 418 × 418 × 15 mm** · Theta · Assembly model
+
+<img src="previews/STR-PLT-002.png" width="240" alt="CAD view of Theta base deck, 418 × 418 × 15 mm">
 
 15 mm nominal plywood deck, 418 mm square with corner indentations. Black Bengalack finish. The fitted cut profile is unmeasured.
 
@@ -2505,6 +2715,8 @@ Isolated geometry from the Fusion assembly.
 
 **Theta pulley clamp plate, 40 × 4 mm aluminium** · Theta · Assembly model
 
+<img src="previews/STR-PLT-003.png" width="240" alt="CAD view of Theta pulley clamp plate, 40 × 4 mm aluminium">
+
 Ø40 × 4 mm clamp plate, three Ø4.5 holes on an 18 mm pitch circle. Designed for aluminium. A PETG trial has matching geometry. The fitted material is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2525,6 +2737,8 @@ Isolated geometry from the Fusion assembly.
 
 **Spare flat motor plate** · Workshop · Owned spare
 
+<img src="previews/STR-PLT-004.png" width="240" alt="CAD view of Spare flat motor plate">
+
 44×64×3 mm. Ø23 opening, four Ø3 motor holes, two Ø4.4 attachment holes.
 
 **How to obtain** · Existing stock
@@ -2538,6 +2752,8 @@ Off-assembly reference. Measured spare fit reference, 44 × 64 × 3 mm.
 #### STR-PNL-001
 
 **UD-P1 power controls panel** · Electronics · Assembly model
+
+<img src="previews/STR-PNL-001.png" width="240" alt="CAD view of UD-P1 power controls panel">
 
 Switch and inlet in installed segmented wall. 139.4×140×3 mm panel design.
 
@@ -2558,6 +2774,8 @@ Isolated geometry from the Fusion assembly.
 #### STR-PNL-002
 
 **UD-P2 / UD-P3 interchangeable blank panel** · Electronics · Assembly model
+
+<img src="previews/STR-PNL-002.png" width="240" alt="CAD view of UD-P2 / UD-P3 interchangeable blank panel">
 
 Two interchangeable 139.4 × 140 × 3 mm blank panels.
 
@@ -2581,6 +2799,8 @@ Isolated geometry from the Fusion assembly.
 
 **Rounded ribbon cutter with retained handle section** · Tool · Assembly model
 
+<img src="previews/TLS-CUT-001.png" width="240" alt="CAD view of Rounded ribbon cutter with retained handle section">
+
 Handheld tool cut in middle. Rounded half is fitted, angled half loose. Both strips 3.0×0.73 mm with Ø8.7 mm collars, source unrecorded. Separate from printed holder and cap.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2603,6 +2823,8 @@ Isolated geometry from the Fusion assembly.
 
 **Angled CUT-001 ribbon tool with retained handle section** · Tool · Alternate / stock
 
+<img src="previews/TLS-CUT-002.png" width="240" alt="CAD view of Angled CUT-001 ribbon tool with retained handle section">
+
 Angled half of the cut double-ended tool. The current setup uses the rounded half.
 
 **How to obtain** · Modify existing tool
@@ -2618,6 +2840,8 @@ Off-assembly reference. Three-solid nominal R5 alternative in a common local fra
 #### TLS-CUT-003
 
 **Whole double-ended ribbon tool before cutting** · Tool · Retired donor
+
+<img src="previews/TLS-CUT-003.png" width="240" alt="CAD view of Whole double-ended ribbon tool before cutting">
 
 Intact double-ended donor tool, consumed to produce the rounded and angled halves. Standalone geometry is reference for sourcing equivalent stock.
 
@@ -2636,6 +2860,8 @@ Off-assembly reference. Intact measured tool reference before separating the two
 #### TLS-HLD-001
 
 **CUT-R rounded cartridge holder r5** · Tool · Assembly model
+
+<img src="previews/TLS-HLD-001.png" width="240" alt="CAD view of CUT-R rounded cartridge holder r5">
 
 Rounded tool assembly with M5 receiver. The fitted holder bore was filed to accept the round wooden handle. The precise printed revision is unknown.
 
@@ -2661,6 +2887,8 @@ Separated, locally saved native v1 source used for the rounded head integration.
 
 **CUT-R rounded cartridge clamp cap r5** · Tool · Assembly model
 
+<img src="previews/TLS-HLD-002.png" width="240" alt="CAD view of CUT-R rounded cartridge clamp cap r5">
+
 Rounded tool assembly with M5 receiver. The fitted holder bore was filed to accept the round wooden handle. The precise printed revision is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2684,6 +2912,8 @@ Separated, locally saved native v1 source used for the rounded head integration.
 #### TLS-HLD-003
 
 **CUT-001 shared cartridge receiver** · Tool · Assembly model
+
+<img src="previews/TLS-HLD-003.png" width="240" alt="CAD view of CUT-001 shared cartridge receiver">
 
 Rounded tool assembly with M5 receiver. The fitted holder bore was filed to accept the round wooden handle. The precise printed revision is unknown.
 
@@ -2709,6 +2939,8 @@ Separated, locally saved native v1 source used for the rounded head integration.
 
 **R-P07 former M4 compact receiver** · Tool · Legacy / alternate
 
+<img src="previews/TLS-HLD-004.png" width="240" alt="CAD view of R-P07 former M4 compact receiver">
+
 Earlier compact M4 receiver. The selected assembly uses an M5 receiver.
 
 **How to obtain** · Print
@@ -2722,6 +2954,8 @@ Off-assembly reference. Later standalone v7 fit/trigger geometry; earlier receiv
 #### TLS-HLD-005
 
 **R-P09 blank tool adapter** · Tool · Legacy / alternate
+
+<img src="previews/TLS-HLD-005.png" width="240" alt="CAD view of R-P09 blank tool adapter">
 
 Historical blank adapter; selected v37 uses rounded tool.
 
@@ -2737,6 +2971,8 @@ Off-assembly reference. D18 geometry. The later rounded M5 tool replaces this bl
 
 **Angled tool main holder** · Tool · Alternate tool
 
+<img src="previews/TLS-HLD-006.png" width="240" alt="CAD view of Angled tool main holder">
+
 Separate editable angled head model. Loose cut half exists, matching printed parts and installation not established.
 
 **How to obtain** · Print
@@ -2750,6 +2986,8 @@ Off-assembly reference. R5 alternative standalone holder extracted from the acce
 #### TLS-HLD-007
 
 **Angled tool side cap** · Tool · Alternate tool
+
+<img src="previews/TLS-HLD-007.png" width="240" alt="CAD view of Angled tool side cap">
 
 Separate editable angled head model. Loose cut half exists, matching printed parts and installation not established.
 
@@ -2766,6 +3004,8 @@ Off-assembly reference. R5 alternative standalone cap extracted from the accepte
 #### TRN-BLT-001
 
 **Radial open GT2 belt, nominal 9 mm wide** · R · Assembly model
+
+<img src="previews/TRN-BLT-001.png" width="240" alt="CAD view of Radial open GT2 belt, nominal 9 mm wide">
 
 Nominal GT2 2 mm pitch, 9 mm wide, cut length unknown. Clamp compatibility with 10 mm belts unverified.
 
@@ -2785,6 +3025,8 @@ Isolated geometry from the Fusion assembly.
 
 **H screw drive belt, nominal 9 mm wide** · H · Assembly model
 
+<img src="previews/TRN-BLT-002.png" width="240" alt="CAD view of H screw drive belt, nominal 9 mm wide">
+
 Closed loop. Replacement length fitted; fitted pitch, width and circumference unknown. Design width 9 mm.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2802,6 +3044,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-BLT-003
 
 **Theta platter timing belt** · Theta · Assembly model
+
+<img src="previews/TRN-BLT-003.png" width="240" alt="CAD view of Theta platter timing belt">
 
 Shorter closed loop. Physical pitch, width and length unknown. Do not buy based on the ~419.32 mm CAD path.
 
@@ -2821,6 +3065,8 @@ Isolated geometry from the Fusion assembly.
 
 **600-2GT-6 former theta timing belt** · Theta · Superseded / owned
 
+<img src="previews/TRN-BLT-004.png" width="240" alt="CAD view of 600-2GT-6 former theta timing belt">
+
 Earlier 600 mm pitch length, 2 mm pitch, 6 mm width. Distinct from the installed shorter belt.
 
 **How to obtain** · Existing stock
@@ -2834,6 +3080,8 @@ Off-assembly reference. D20 four-solid backing reference for the superseded 600 
 #### TRN-BRG-001
 
 **R gantry radial bearing, 5 × 16 × 5 mm** · R · Assembly model
+
+<img src="previews/TRN-BRG-001.png" width="240" alt="CAD view of R gantry radial bearing, 5 × 16 × 5 mm">
 
 Ø16 outside × Ø5 bore × 5 mm. Separate from two larger smooth drive idlers.
 
@@ -2852,6 +3100,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-BRG-002
 
 **Theta main 6009 bearing, 45 × 75 × 16 mm** · Theta · Assembly model
+
+<img src="previews/TRN-BRG-002.png" width="240" alt="CAD view of Theta main 6009 bearing, 45 × 75 × 16 mm">
 
 Ø75 outside × Ø45 bore × 16 mm. Manufacturer and exact type unrecorded.
 
@@ -2872,6 +3122,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-CAR-001
 
 **CAR-001 guide carriage with bearings** · H · Assembly model
+
+<img src="previews/TRN-CAR-001.png" width="240" alt="CAD view of CAR-001 guide carriage with bearings">
 
 200 × 31.7 × 37.9 mm carriage from the H mechanism, threaded attachment holes and nominal 140 mm guide pitch. The second modeled carriage is unconfirmed on the machine.
 
@@ -2901,6 +3153,8 @@ Planning reference adjusted to the 139 mm support datum. Both this and the origi
 
 **Theta main bearing housing** · Theta · Assembly model
 
+<img src="previews/TRN-HOU-001.png" width="240" alt="CAD view of Theta main bearing housing">
+
 Printed housing for the platter main bearing.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2923,6 +3177,8 @@ Isolated geometry from the Fusion assembly.
 
 **Theta upper hub and platter flange** · Theta · Assembly model
 
+<img src="previews/TRN-HUB-001.png" width="240" alt="CAD view of Theta upper hub and platter flange">
+
 Upper keyed hub for the platter.
 
 **Quantity per build** · 1 (CAD placements)
@@ -2942,6 +3198,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-HUB-002
 
 **Theta lower keyed hub and inner retainer** · Theta · Assembly model
+
+<img src="previews/TRN-HUB-002.png" width="240" alt="CAD view of Theta lower keyed hub and inner retainer">
 
 Lower keyed hub for the platter.
 
@@ -2964,6 +3222,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-IDL-001
 
 **R smooth belt idler** · R · Assembly model
+
+<img src="previews/TRN-IDL-001.png" width="240" alt="CAD view of R smooth belt idler">
 
 Smooth idler for a 5 mm axle. One measured specimen has Ø12 mm belt contact, Ø18 mm flanges, 13 mm overall width and 11 mm between flanges. Both installed idlers share a model. Their individual fitted dimensions are unknown.
 
@@ -2991,6 +3251,8 @@ Isolated geometry from the Fusion assembly.
 
 **NUT-001 lead screw flange nut** · H · Assembly model
 
+<img src="previews/TRN-NUT-001.png" width="240" alt="CAD view of NUT-001 lead screw flange nut">
+
 Triangular H-mechanism screw nut, 38 mm high with 5 mm flange. Three approximately Ø5.2 holes on a 24.7 mm equilateral pitch. The thread must match the screw. The second modeled nut is unconfirmed on the machine.
 
 **Quantity per build** · 2 (CAD placements)
@@ -3017,6 +3279,8 @@ Revision 2 includes the measured underside recess. Internal thread is a nominal 
 
 **Birch plywood clay platter** · Theta · Assembly model
 
+<img src="previews/TRN-PLT-001.png" width="240" alt="CAD view of Birch plywood clay platter">
+
 Ø300 mm nominal, 15 mm plywood. Painted black Bengalack. No current laser artwork required.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3042,6 +3306,8 @@ Isolated geometry from the Fusion assembly.
 
 **H motor pulley, design 20T / 5 mm bore** · H · Assembly model
 
+<img src="previews/TRN-PUL-001.png" width="240" alt="CAD view of H motor pulley, design 20T / 5 mm bore">
+
 Nominal 20-tooth H motor pulley. Fitted tooth count, pitch, belt width and shaft bore are unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3060,6 +3326,8 @@ Isolated geometry from the Fusion assembly.
 
 **H screw pulley, design 20T / 6 mm bore** · H · Assembly model
 
+<img src="previews/TRN-PUL-002.png" width="240" alt="CAD view of H screw pulley, design 20T / 6 mm bore">
+
 Nominal 20-tooth screw pulley for a Ø6 mm journal. Fitted tooth count is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3077,6 +3345,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-PUL-003
 
 **R motor pulley, 20T GT2 design** · R · Assembly model
+
+<img src="previews/TRN-PUL-003.png" width="240" alt="CAD view of R motor pulley, 20T GT2 design">
 
 20T, 5 mm bore, accepts 9/10 mm wide belt. Installed specimen identity unconfirmed.
 
@@ -3102,6 +3372,8 @@ Isolated geometry from the Fusion assembly.
 
 **Theta motor pulley, modeled 20T; fitted count unverified** · Theta · Assembly model
 
+<img src="previews/TRN-PUL-004.png" width="240" alt="CAD view of Theta motor pulley, modeled 20T; fitted count unverified">
+
 Nominal ZeptoBit 20-tooth GT2 motor pulley, 5 mm bore, for a 6 mm belt. A 16-tooth pulley would be consistent with the rotation measurements under the assumed motor and driver settings. The fitted tooth count is unknown.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3125,6 +3397,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-PUL-005
 
 **Theta driven 160T GT2 platter pulley** · Theta · Assembly model
+
+<img src="previews/TRN-PUL-005.png" width="240" alt="CAD view of Theta driven 160T GT2 platter pulley">
 
 GT2, 160 teeth. Separate from the small motor pulley.
 
@@ -3168,6 +3442,8 @@ Standalone geometry unavailable.
 
 **Theta bearing outer race retainer** · Theta · Assembly model
 
+<img src="previews/TRN-RET-001.png" width="240" alt="CAD view of Theta bearing outer race retainer">
+
 Printed outer cap for the platter bearing.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3189,6 +3465,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-ROD-001
 
 **ROD-001 steel guide, Ø12 × 542 mm** · H · Assembly model
+
+<img src="previews/TRN-ROD-001.png" width="240" alt="CAD view of ROD-001 steel guide, Ø12 × 542 mm">
 
 Ø12×542 mm, cylindrical. MakerBot Replicator y-axis donor, exact variant unknown. Match diameter, straightness, length and bearing fit.
 
@@ -3218,6 +3496,8 @@ Measured 12 × 542 mm rod reference. · `models/library/TRN-ROD-001-library.step
 
 **LSC-001 trapezoidal lead screw, 580 mm** · H · Assembly model
 
+<img src="previews/TRN-SCR-001.png" width="240" alt="CAD view of LSC-001 trapezoidal lead screw, 580 mm">
+
 580 mm overall. Plain end Ø6×53, threaded Ø10×527. Lead, starts and handedness unknown. Source is salvaged H mechanism; precise donor not established.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3244,6 +3524,8 @@ Measured stepped lead-screw envelope. Thread profile is represented by a smooth 
 
 **H steel inner-race spacer** · H · Assembly model
 
+<img src="previews/TRN-SPC-001.png" width="240" alt="CAD view of H steel inner-race spacer">
+
 Metal spacer, Ø9 OD / Ø6.2 ID × 6 mm. The spacer seats against the inner ring. Fitted contact is unconfirmed.
 
 **Quantity per build** · 1 (CAD placements)
@@ -3262,6 +3544,8 @@ Isolated geometry from the Fusion assembly.
 
 **R idler rear metal spacer** · R · Assembly model
 
+<img src="previews/TRN-SPC-002.png" width="240" alt="CAD view of R idler rear metal spacer">
+
 Ø8 OD, Ø5.5 ID, 2 mm long. Measured idler widths differ from CAD; fitted spacer clearance is unconfirmed. Rear is 2 mm and front is 3.5 mm in the fit check.
 
 **Quantity per build** · 2 (CAD placements)
@@ -3279,6 +3563,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-SPC-003
 
 **R idler front metal spacer** · R · Assembly model
+
+<img src="previews/TRN-SPC-003.png" width="240" alt="CAD view of R idler front metal spacer">
 
 Ø8 OD, Ø5.5 ID, 3.5 mm long. Measured idler widths differ from CAD; fitted spacer clearance is unconfirmed. Rear is 2 mm and front is 3.5 mm in the fit check.
 
@@ -3299,6 +3585,8 @@ Isolated geometry from the Fusion assembly.
 #### TRN-SUP-001
 
 **SUP-001 screw end support with bearing inserts** · H · Assembly model
+
+<img src="previews/TRN-SUP-001.png" width="240" alt="CAD view of SUP-001 screw end support with bearing inserts">
 
 Salvaged H mechanism. 160×20 mm low/high 13/30; rod bores Ø12 depth 8; central bearing inserts Ø12 OD. Donor model unverified.
 
@@ -3329,6 +3617,8 @@ Measured support housing with simplified bearing inserts. · `models/library/TRN
 #### WIR-CHN-001
 
 **H cable carrier, fixed and moving ends included** · H · Assembly model
+
+<img src="previews/WIR-CHN-001.png" width="240" alt="CAD view of H cable carrier, fixed and moving ends included">
 
 Adjustable cable carrier. Rounded end Ø15 mm, link 19.2 mm wide × 15 mm high, pitch 20.1 mm. DC10X10 is a supplier reference. The exact fitted variant is unconfirmed.
 

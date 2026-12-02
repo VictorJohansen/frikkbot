@@ -98,13 +98,15 @@ def local_link(label, path):
     return f"[{label}]({url}{'#' + quote(anchor) if anchor else ''})"
 
 
-def preview_cell(row, preview_names):
+def preview_image(row, preview_names, *, thumbnail=False):
     filename = f"{row['model_tag']}.png"
     if filename not in preview_names:
-        return "—"
+        return "—" if thumbnail else ""
     path = f"previews/{filename}"
-    alt = table_cell(escape(f"Enlarge CAD view of {row['part']}"))
-    return f'[<img src="{path}" width="64" alt="{alt}">]({path})'
+    alt = escape(f"CAD view of {row['part']}")
+    if thumbnail:
+        return f'[<img src="{path}" width="64" alt="Enlarge {table_cell(alt)}">]({path})'
+    return f'<img src="{path}" width="240" alt="{alt}">'
 
 
 def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_names=()):
@@ -136,7 +138,7 @@ def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_n
         if row["scope"] in BUILD_SCOPES:
             tag = row["model_tag"]
             source = row["purchase_source"] or "—"
-            lines.append(f"| {preview_cell(row, preview_names)} | [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | "
+            lines.append(f"| {preview_image(row, preview_names, thumbnail=True)} | [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | "
                          f"{row['quantity'] or 'Unknown'} | {table_cell(row['how_to_obtain'])} | "
                          f"{table_cell(source)} |")
     lines += ["", "## Options, spares and earlier models", "",
@@ -145,15 +147,17 @@ def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_n
     for row in ordered:
         if row["scope"] not in BUILD_SCOPES:
             tag = row["model_tag"]
-            lines.append(f"| {preview_cell(row, preview_names)} | [{tag}](#{tag.lower()}) | "
+            lines.append(f"| {preview_image(row, preview_names, thumbnail=True)} | [{tag}](#{tag.lower()}) | "
                          f"{table_cell(row['part'])} | {table_cell(row['scope'])} |")
     lines += ["", "## Model details", "", " · ".join(f"[{code}](#{code.lower()})" for code in groups), ""]
     for family, rows in groups.items():
         lines += [f"### {family}", ""]
         for row in rows:
             tag = row["model_tag"]
-            lines += [f"#### {tag}", "", f"**{row['part']}** · {row['assembly']} · {row['scope']}", "",
-                      row["specification"], ""]
+            lines += [f"#### {tag}", "", f"**{row['part']}** · {row['assembly']} · {row['scope']}", ""]
+            if image := preview_image(row, preview_names):
+                lines += [image, ""]
+            lines += [row["specification"], ""]
             if row["scope"] in BUILD_SCOPES:
                 basis = f" ({row['basis']})" if row["basis"] else ""
                 lines += [f"**Quantity per build** · {row['quantity'] or 'Unknown'}{basis}", ""]
