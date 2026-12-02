@@ -61,6 +61,8 @@ def render_downloads(parts, downloads):
         "Download the millimetre STL to slice a printed part, or open the STEP for solid geometry. "
         "For measured or supplier parts the STEP shows the project's fit reference. "
         "The [parts catalog](../catalog.md) gives the quantity, specification, and source of each model.", "",
+        "[Print-oriented meshes](../print-files/README.md#assembly-printables) · "
+        "[Bambu P1S plate projects and sliced jobs](../print-files/README.md#bambu-p1s-print-jobs)", "",
     ]
     for category, group in CATEGORIES.items():
         lines.extend([f"## {group}", "", "| Part | Model | Files |", "| --- | --- | --- |"])

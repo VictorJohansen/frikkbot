@@ -1584,7 +1584,8 @@
     {
       "path": "files/meshes/ROT-P17-ledge-pad-print.stl",
       "bytes": 28384,
-      "sha256": "ffd4d5b321528d86aa39a4d693e47007c88b9f4d747e58c3084a3bf05c5f1a8a"
+      "sha256": "ffd4d5b321528d86aa39a4d693e47007c88b9f4d747e58c3084a3bf05c5f1a8a",
+      "download": "meshes/ROT-P17-ledge-pad-print.stl"
     },
     {
       "path": "files/meshes/ROT-H17-Hall-bracket-print.stl",
@@ -1609,17 +1610,20 @@
     {
       "path": "files/meshes/ROT-U17-upper-hub-print.stl",
       "bytes": 183884,
-      "sha256": "e643787a36c96ffc985786c62cf9919751ad37952f607602e8d02628eb130cd4"
+      "sha256": "e643787a36c96ffc985786c62cf9919751ad37952f607602e8d02628eb130cd4",
+      "download": "meshes/ROT-U17-upper-hub-print.stl"
     },
     {
       "path": "files/meshes/bearing-housing.stl",
       "bytes": 219084,
-      "sha256": "c4c9a342d62b0f6d8055bab85de6932b7db7144cfbc1062fe9f0fe3cd79fcecc"
+      "sha256": "c4c9a342d62b0f6d8055bab85de6932b7db7144cfbc1062fe9f0fe3cd79fcecc",
+      "download": "meshes/bearing-housing.stl"
     },
     {
       "path": "files/meshes/lower-keyed-hub.stl",
       "bytes": 226484,
-      "sha256": "45431bc4e633bff939e5aecd9064ed2ae5ef399a648b8bf72b917205df6cfd7a"
+      "sha256": "45431bc4e633bff939e5aecd9064ed2ae5ef399a648b8bf72b917205df6cfd7a",
+      "download": "meshes/lower-keyed-hub.stl"
     },
     {
       "path": "files/plates/sept-plate-03/03-rotary-tool-interface-and-cap-trial.3mf",
@@ -1634,12 +1638,14 @@
     {
       "path": "files/meshes/ROT-S17-splash-skirt-print.stl",
       "bytes": 139384,
-      "sha256": "f6e6ce0b8e5d2b30da5425c4564283a481d9afaddf5c78bdda6b905c49c41ad4"
+      "sha256": "f6e6ce0b8e5d2b30da5425c4564283a481d9afaddf5c78bdda6b905c49c41ad4",
+      "download": "meshes/ROT-S17-splash-skirt-print.stl"
     },
     {
       "path": "files/meshes/outer-race-cap.stl",
       "bytes": 122884,
-      "sha256": "4d32aedd588066ad6eb40845cddb8fdb3298d5d43db7699babd0b84ff6cd10b8"
+      "sha256": "4d32aedd588066ad6eb40845cddb8fdb3298d5d43db7699babd0b84ff6cd10b8",
+      "download": "meshes/outer-race-cap.stl"
     },
     {
       "path": "files/meshes/R-P09-compact-blank-print.stl",
@@ -1649,52 +1655,65 @@
     {
       "path": "files/plates/sept-plate-05/05-power-controls.3mf",
       "bytes": 16891,
-      "sha256": "569703b845aa090a7722cda5d1982d6c554722a83edf8137a143fd3ca823fc5b"
+      "sha256": "569703b845aa090a7722cda5d1982d6c554722a83edf8137a143fd3ca823fc5b",
+      "download": "jobs/sept-plate-05.3mf"
     },
     {
       "path": "files/plates/sept-plate-05/05-power-controls-black-PETG-HF-65C.gcode.3mf",
       "bytes": 434156,
-      "sha256": "b2d5398efc4c94ec173649bf45bac57cf86a44e649fb24faacbc6f713f631238"
+      "sha256": "b2d5398efc4c94ec173649bf45bac57cf86a44e649fb24faacbc6f713f631238",
+      "download": "jobs/sept-plate-05.gcode.3mf",
+      "download_sha256": "e0196aa168237b3065a0b5fc9a12f82f4ca51d8207bd632cfa8d84246127fc58"
     },
     {
       "path": "files/meshes/UD-P1-power-controls-front-down.stl",
       "bytes": 35484,
-      "sha256": "910d96f0dd27721ee4b5727b5404e79cf18b8ef123cc69bd8afd2db1a9723b31"
+      "sha256": "910d96f0dd27721ee4b5727b5404e79cf18b8ef123cc69bd8afd2db1a9723b31",
+      "download": "meshes/UD-P1-power-controls-front-down.stl"
     },
     {
       "path": "files/plates/sept-plate-06/06-blank-cover-P2.3mf",
       "bytes": 16307,
-      "sha256": "a8d5d395589e4e4e5590b8f8d75322ad4bbd5d1f720a7f9190ca95c04c1c8504"
+      "sha256": "a8d5d395589e4e4e5590b8f8d75322ad4bbd5d1f720a7f9190ca95c04c1c8504",
+      "download": "jobs/sept-plate-06.3mf"
     },
     {
       "path": "files/plates/sept-plate-06/06-blank-cover-P2-black-PETG-HF-65C.gcode.3mf",
       "bytes": 404341,
-      "sha256": "6fef600c2f7abce7c8cce69eb6aa9be14816725ac47f0ecd9986edaba902e1be"
+      "sha256": "6fef600c2f7abce7c8cce69eb6aa9be14816725ac47f0ecd9986edaba902e1be",
+      "download": "jobs/sept-plate-06.gcode.3mf",
+      "download_sha256": "01429bb03281b931379fd2b8289111306a8820056016b6d9fe7adbd505261c7c"
     },
     {
       "path": "files/meshes/UD-P2-blank-front-down.stl",
       "bytes": 31884,
-      "sha256": "ee1d64c77ca6882911e828b1fedd97b77e61f32e9bafccea8f9a325757652c3b"
+      "sha256": "ee1d64c77ca6882911e828b1fedd97b77e61f32e9bafccea8f9a325757652c3b",
+      "download": "meshes/UD-P2-blank-front-down.stl"
     },
     {
       "path": "files/plates/sept-plate-07/07-blank-cover-P3.3mf",
       "bytes": 16311,
-      "sha256": "5c7a1a4b0601aac5e4d5b5152174324ee0fa6689cbed8e9a9b16216eb88365f2"
+      "sha256": "5c7a1a4b0601aac5e4d5b5152174324ee0fa6689cbed8e9a9b16216eb88365f2",
+      "download": "jobs/sept-plate-07.3mf"
     },
     {
       "path": "files/plates/sep24/FrikkBot-8-reinforced-caps.3mf",
       "bytes": 166477,
-      "sha256": "d57683fdac25104255094cb1368c8af608eb002827a11ae2073c34c905d8db62"
+      "sha256": "d57683fdac25104255094cb1368c8af608eb002827a11ae2073c34c905d8db62",
+      "download": "jobs/sep24.3mf"
     },
     {
       "path": "files/plates/sep24/FrikkBot-8-reinforced-caps.gcode.3mf",
       "bytes": 505129,
-      "sha256": "742586fdccabc6270906deb92e00b6e0340518ecfe24fadf503536efe7a88005"
+      "sha256": "742586fdccabc6270906deb92e00b6e0340518ecfe24fadf503536efe7a88005",
+      "download": "jobs/sep24.gcode.3mf",
+      "download_sha256": "4131b8c939bbb33cbadb6253c5c2555e569acd8a612c2130fede69a3d41cb1a5"
     },
     {
       "path": "files/meshes/EC-P01-reinforced-PETG-face-down.stl",
       "bytes": 110284,
-      "sha256": "d6374128433237018a69c3325dd9a1993eb2540887671154d02f8ca1c23b7df0"
+      "sha256": "d6374128433237018a69c3325dd9a1993eb2540887671154d02f8ca1c23b7df0",
+      "download": "meshes/EC-P01-reinforced-PETG-face-down.stl"
     },
     {
       "path": "files/plates/sep26/FrikkBot-clamp-electronics.3mf",
@@ -1714,12 +1733,14 @@
     {
       "path": "files/meshes/UD-M-MKS-print.stl",
       "bytes": 122284,
-      "sha256": "36e290e64fbd67a815b56788e900aa2e1423ac393e5a4b34da7940df49144c4a"
+      "sha256": "36e290e64fbd67a815b56788e900aa2e1423ac393e5a4b34da7940df49144c4a",
+      "download": "meshes/UD-M-MKS-print.stl"
     },
     {
       "path": "files/meshes/UD-M-Pi-print.stl",
       "bytes": 136684,
-      "sha256": "e6d086198e172f486bb6f69c355410ebd4c65a974f8614301c0e1f0a6f3478de"
+      "sha256": "e6d086198e172f486bb6f69c355410ebd4c65a974f8614301c0e1f0a6f3478de",
+      "download": "meshes/UD-M-Pi-print.stl"
     },
     {
       "path": "files/meshes/UD-M-DC-blank-print.stl",
@@ -1739,37 +1760,46 @@
     {
       "path": "files/plates/oct09/03-HR-supports-chain-PLA.3mf",
       "bytes": 126511,
-      "sha256": "eec2b380ed3f72d86f7aed3204ccf0204e288e7ecaca378864d03a5976fd641a"
+      "sha256": "eec2b380ed3f72d86f7aed3204ccf0204e288e7ecaca378864d03a5976fd641a",
+      "download": "jobs/oct09.3mf",
+      "download_sha256": "caa6a1eb4acd1d9f171d12507a98f11b4aa2860769a271e3fcaa766a7848058e"
     },
     {
       "path": "files/plates/oct09/03-HR-supports-chain-PLA.gcode.3mf",
       "bytes": 8477696,
-      "sha256": "5227c699bd1bc36ede51ed5d812ac1bdf9b9d34f035e2c47bbdaed3fd547cd20"
+      "sha256": "5227c699bd1bc36ede51ed5d812ac1bdf9b9d34f035e2c47bbdaed3fd547cd20",
+      "download": "jobs/oct09.gcode.3mf",
+      "download_sha256": "fbc9ae323101bdb215a9a9a1c3d7a2f4e16ba3ad00b73dfd2500a0fe15162d3c"
     },
     {
       "path": "files/meshes/HR5-A.stl",
       "bytes": 79784,
-      "sha256": "f58dfcddf4f5e21748b281490b79c78fc752b079423865c5dacf981246c75ac8"
+      "sha256": "f58dfcddf4f5e21748b281490b79c78fc752b079423865c5dacf981246c75ac8",
+      "download": "meshes/HR5-A.stl"
     },
     {
       "path": "files/meshes/HR5-B.stl",
       "bytes": 39384,
-      "sha256": "2b9013a33fa62c33d0d39b7264b5f529428df8e79dfc2a26b23fd13751326c18"
+      "sha256": "2b9013a33fa62c33d0d39b7264b5f529428df8e79dfc2a26b23fd13751326c18",
+      "download": "meshes/HR5-B.stl"
     },
     {
       "path": "files/meshes/HR5-C.stl",
       "bytes": 229084,
-      "sha256": "e2f9512d31bf69854fa8bfe57955d46f11eccef2efbc08cd08d35e5bc5253342"
+      "sha256": "e2f9512d31bf69854fa8bfe57955d46f11eccef2efbc08cd08d35e5bc5253342",
+      "download": "meshes/HR5-C.stl"
     },
     {
       "path": "files/meshes/HR5-D.stl",
       "bytes": 104284,
-      "sha256": "c8eaeacbf9435f93b2f9dedb2245152840e2efcdd42cb0286a3d2627a9254d05"
+      "sha256": "c8eaeacbf9435f93b2f9dedb2245152840e2efcdd42cb0286a3d2627a9254d05",
+      "download": "meshes/HR5-D.stl"
     },
     {
       "path": "files/meshes/HR5-CC.stl",
       "bytes": 141684,
-      "sha256": "eab29bb7685703b119d14b7909939bf408be0c655209b43f4970c7c80e67076b"
+      "sha256": "eab29bb7685703b119d14b7909939bf408be0c655209b43f4970c7c80e67076b",
+      "download": "meshes/HR5-CC.stl"
     },
     {
       "path": "files/meshes/R-P07.stl",
@@ -1779,7 +1809,8 @@
     {
       "path": "files/meshes/EC-P02.stl",
       "bytes": 93684,
-      "sha256": "6263c3d93aa1ff031efcbf45f933ec55f5a2d164336dc5b9d601c6ebab765353"
+      "sha256": "6263c3d93aa1ff031efcbf45f933ec55f5a2d164336dc5b9d601c6ebab765353",
+      "download": "meshes/EC-P02.stl"
     },
     {
       "path": "files/plates/oct11a/HR5-A-Hv18-and-R-P10-Rv10-PLA.3mf",
@@ -1794,52 +1825,65 @@
     {
       "path": "files/meshes/R-P10-single-bolt-Rv10-PLA-bed.stl",
       "bytes": 20284,
-      "sha256": "506f65cca9d2430bfd3a1b6de045af584abb00b6901d456e9f92d5453187a6e1"
+      "sha256": "506f65cca9d2430bfd3a1b6de045af584abb00b6901d456e9f92d5453187a6e1",
+      "download": "meshes/R-P10-single-bolt-Rv10-PLA-bed.stl"
     },
     {
       "path": "files/plates/oct11b/CAM45-T13-forward-accessible-support.3mf",
       "bytes": 65297,
-      "sha256": "b72b76c7d48e0a8fa16e4bca5ebe11abeaa57c3f8bdc55711014cd6fa7508e59"
+      "sha256": "b72b76c7d48e0a8fa16e4bca5ebe11abeaa57c3f8bdc55711014cd6fa7508e59",
+      "download": "jobs/oct11b.3mf"
     },
     {
       "path": "files/plates/oct11b/CAM-T13-targeted.gcode.3mf",
       "bytes": 7285484,
-      "sha256": "14f0a54cc60c412eb43e2d590a0274d9a022cf236be7335cfb1302760461679d"
+      "sha256": "14f0a54cc60c412eb43e2d590a0274d9a022cf236be7335cfb1302760461679d",
+      "download": "jobs/oct11b.gcode.3mf",
+      "download_sha256": "4ad7c0d2da2053137136c67463d954bfa45fc341e35b32c4b6a4f25ff5f46850"
     },
     {
       "path": "files/meshes/HR5-T13-v15-M2x20-top-down.stl",
       "bytes": 187684,
-      "sha256": "7712c0f8388b09e7ad89d6729877ec9e205457a8717743d8ee4a91a2169addbb"
+      "sha256": "7712c0f8388b09e7ad89d6729877ec9e205457a8717743d8ee4a91a2169addbb",
+      "download": "meshes/HR5-T13-v15-M2x20-top-down.stl"
     },
     {
       "path": "files/meshes/CAM-M01-print.stl",
       "bytes": 78884,
-      "sha256": "6ad2ca16a95b8f8943c705f1d70f7978326ae78ad38aaba650ffc12b84aaa791"
+      "sha256": "6ad2ca16a95b8f8943c705f1d70f7978326ae78ad38aaba650ffc12b84aaa791",
+      "download": "meshes/CAM-M01-print.stl"
     },
     {
       "path": "files/plates/oct18r/Rounded-head-PLA.3mf",
       "bytes": 130557,
-      "sha256": "9908eb14d8b54de9e071801ad9ac6fe08c1f34c855fcf7349b4220cc5ca65077"
+      "sha256": "9908eb14d8b54de9e071801ad9ac6fe08c1f34c855fcf7349b4220cc5ca65077",
+      "download": "jobs/oct18r.3mf",
+      "download_sha256": "b8e1e73f1826084909bca9fcaa5be2ced6d928558a47b0841f84df678d64b242"
     },
     {
       "path": "files/plates/oct18r/Rounded-head-PLA.gcode.3mf",
       "bytes": 3173026,
-      "sha256": "8dfc32449388660db67c82e4b3676f6cb6d0a736e928749b7f9d9dec18ec1349"
+      "sha256": "8dfc32449388660db67c82e4b3676f6cb6d0a736e928749b7f9d9dec18ec1349",
+      "download": "jobs/oct18r.gcode.3mf",
+      "download_sha256": "3024f0d5652c28515fb5c5545540005651722baaccab127f975906a4ba922d54"
     },
     {
       "path": "files/meshes/CUT-R-main-r5-NFC-face-down.stl",
       "bytes": 196284,
-      "sha256": "36a8539de3fe5009272bd17ffd8cfe1c52df5544b89a1786bb50c31261eb5f9f"
+      "sha256": "36a8539de3fe5009272bd17ffd8cfe1c52df5544b89a1786bb50c31261eb5f9f",
+      "download": "meshes/CUT-R-main-r5-NFC-face-down.stl"
     },
     {
       "path": "files/meshes/CUT-R-cap-r5-Z-down.stl",
       "bytes": 224984,
-      "sha256": "7bae27acba36ac377c0399ac62409286a924b6e296c902a677650859ec46607e"
+      "sha256": "7bae27acba36ac377c0399ac62409286a924b6e296c902a677650859ec46607e",
+      "download": "meshes/CUT-R-cap-r5-Z-down.stl"
     },
     {
       "path": "files/meshes/CUT-receiver-r5-Z-down.stl",
       "bytes": 115184,
-      "sha256": "cf2966f5cb2267b23d82065f8942b3d7e9a4cce351e58b10972cc79c5326815d"
+      "sha256": "cf2966f5cb2267b23d82065f8942b3d7e9a4cce351e58b10972cc79c5326815d",
+      "download": "meshes/CUT-receiver-r5-Z-down.stl"
     },
     {
       "path": "files/meshes/P01-Resources-gantry-base-through-bolt-revision.stl",

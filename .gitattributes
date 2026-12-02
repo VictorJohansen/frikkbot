@@ -2,6 +2,8 @@
 # Preserve the recorded SHA-256 of each builder download on every Git checkout.
 hardware/parts/downloads/**/*.step binary
 hardware/parts/downloads/**/*.stl binary
+hardware/parts/print-files/jobs/*.3mf binary
+hardware/parts/print-files/meshes/*.stl binary
 # These Markdown pages are compared byte-for-byte with their generated output.
 hardware/parts/catalog.md text eol=lf
 hardware/parts/downloads/README.md text eol=lf
