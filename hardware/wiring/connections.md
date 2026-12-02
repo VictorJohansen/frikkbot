@@ -2,7 +2,7 @@
 
 ![frikkbot wiring diagram](diagram.svg)
 
-Open [the SVG](diagram.svg) directly in a browser to select a tag and jump to its entry in the parts catalog. The [component interface table](#component-interfaces) provides the same links in this guide.
+Open [the SVG](diagram.svg) in a browser. Select an underlined device tag for its placement or a cable name for its part model. The [cable table](#cables) and [component interface table](#component-interfaces) carry the same links.
 
 The diagram shows the configured wiring. Individual conductors run to their assigned terminals. Where only a plug is identified, the cable jacket ends at the plug.
 
@@ -14,19 +14,19 @@ Each row identifies a cable or a jacketed section. Individual conductor landings
 
 | Cable | Endpoints | Jacket color | Part model | Notes |
 | --- | --- | --- | --- | --- |
-| CAM-PIGTAIL | See individual wire segments below | — | WIR-HAR-001 | U1–U4 connect to the USB plug. The outermost black wire at U5 is isolated. Its function is unknown. |
-| CAM-USB-CABLE | See individual wire segments below | — | WIR-HAR-001 | USB-A host plug, shielded jacket marked 28AWG/2C+24AWG/2C. The host port is usb0 port 2 (Linux 1-2). |
-| DELL-MAINS | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>Direct entry<br>↔<br>Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>AC (C6 inlet (C5 cord)) | — | WIR-PWR-002 | Three-core cord with an IEC 60320 C5 connector at the charger’s C6 inlet. |
-| H-HOME-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z_PLUS (Z+ endstop header)<br>↔<br>Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-001)<br>Direct entry | — | WIR-HAR-003 | — |
-| H-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z (Z motor · JM1_M5)<br>↔<br>FLSUN 42SHDC4047Z-23B height stepper (ACT-STP-001-001)<br>lead (Motor plug) | — | WIR-HAR-002 | — |
+| CAM-PIGTAIL | See individual wire segments below | — | [WIR-HAR-001](../parts/catalog.md#wir-har-001) | U1–U4 connect to the USB plug. The outermost black wire at U5 is isolated. Its function is unknown. |
+| CAM-USB-CABLE | See individual wire segments below | — | [WIR-HAR-001](../parts/catalog.md#wir-har-001) | USB-A host plug, shielded jacket marked 28AWG/2C+24AWG/2C. The host port is usb0 port 2 (Linux 1-2). |
+| DELL-MAINS | JGY-360-12 12 V power supply (PWR-PSU-001-001)<br>Direct entry<br>↔<br>Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>AC (C6 inlet (C5 cord)) | — | [WIR-PWR-002](../parts/catalog.md#wir-pwr-002) | Three-core cord with an IEC 60320 C5 connector at the charger’s C6 inlet. |
+| H-HOME-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z_PLUS (Z+ endstop header)<br>↔<br>Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-001)<br>Direct entry | — | [WIR-HAR-003](../parts/catalog.md#wir-har-003) | — |
+| H-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>Z (Z motor · JM1_M5)<br>↔<br>FLSUN 42SHDC4047Z-23B height stepper (ACT-STP-001-001)<br>lead (Motor plug) | — | [WIR-HAR-002](../parts/catalog.md#wir-har-002) | — |
 | LIGHT-MAINS | 230 V AC wall supply (WALL)<br>lamp (Light cord)<br>↔<br>Temporary work light (ELE-LGT-001-001)<br>Direct entry | — | — | — |
-| MACHINE-MAINS | 230 V AC wall supply (WALL)<br>machine (Machine cord)<br>↔<br>AC-14 mains inlet (PWR-INL-001-001)<br>mains (Panel inlet) | — | WIR-PWR-001 | — |
+| MACHINE-MAINS | 230 V AC wall supply (WALL)<br>machine (Machine cord)<br>↔<br>AC-14 mains inlet (PWR-INL-001-001)<br>mains (Panel inlet) | — | [WIR-PWR-001](../parts/catalog.md#wir-pwr-001) | — |
 | PI-USB-C | Dell 9430J · 65 W USB-C GaN (PWR-SUP-001-001)<br>out (USB-C output)<br>↔<br>Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB_C (USB-C power) | — | — | — |
-| R-HOME-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>X_MINUS (X− endstop header)<br>↔<br>Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-002)<br>Direct entry | — | WIR-HAR-003 | — |
-| R-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>X (X motor · JM1_M3)<br>↔<br>FLSUN 42SHDC4047Z-23B radial stepper (ACT-STP-001-002)<br>lead (Motor plug) | — | WIR-HAR-002 | — |
-| THETA-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>E0 (E0 motor · JM1_M1)<br>↔<br>FLSUN 42SHDC4047Z-23B platter stepper (ACT-STP-001-003)<br>lead (Motor plug) | — | WIR-HAR-002 | — |
-| USB-OAK | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3))<br>↔<br>Luxonis OAK-D Pro autofocus, DM9098 enclosure (SEN-CAM-002-001)<br>USB (USB-C data and power) | — | WIR-USB-001 | usb1 port 1 (Linux 3-1) to the OAK-D Pro AF USB-C receptacle. |
-| USB-serial | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P1 (usb0 port 1 · blue USB-A (USB 3))<br>↔<br>Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>USB (USB serial data) | — | WIR-USB-002 | usb0 port 1 (Linux 1-1) to the controller USB-B receptacle. |
+| R-HOME-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>X_MINUS (X− endstop header)<br>↔<br>Lever home switch, 20 × 9.8 × 6 mm (SEN-LIM-001-002)<br>Direct entry | — | [WIR-HAR-003](../parts/catalog.md#wir-har-003) | — |
+| R-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>X (X motor · JM1_M3)<br>↔<br>FLSUN 42SHDC4047Z-23B radial stepper (ACT-STP-001-002)<br>lead (Motor plug) | — | [WIR-HAR-002](../parts/catalog.md#wir-har-002) | — |
+| THETA-MOTOR-LEAD | Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>E0 (E0 motor · JM1_M1)<br>↔<br>FLSUN 42SHDC4047Z-23B platter stepper (ACT-STP-001-003)<br>lead (Motor plug) | — | [WIR-HAR-002](../parts/catalog.md#wir-har-002) | — |
+| USB-OAK | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3))<br>↔<br>Luxonis OAK-D Pro autofocus, DM9098 enclosure (SEN-CAM-002-001)<br>USB (USB-C data and power) | — | [WIR-USB-001](../parts/catalog.md#wir-usb-001) | usb1 port 1 (Linux 3-1) to the OAK-D Pro AF USB-C receptacle. |
+| USB-serial | Raspberry Pi 5, 8 GB (ELE-CMP-001-001)<br>USB0_P1 (usb0 port 1 · blue USB-A (USB 3))<br>↔<br>Makerbase MKS Gen_L V1.0 motion controller (ELE-CTL-001-001)<br>USB (USB serial data) | — | [WIR-USB-002](../parts/catalog.md#wir-usb-002) | usb0 port 1 (Linux 1-1) to the controller USB-B receptacle. |
 
 ## Individual wire segments
 

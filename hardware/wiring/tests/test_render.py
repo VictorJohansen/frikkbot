@@ -29,6 +29,8 @@ class RenderTests(unittest.TestCase):
             text = "".join(label.itertext())
             tags = [m[0] for m in TAG_IN_LABEL.finditer(text) if m[0] in devices]
             parent = parents[label]
+            if parent.tag.endswith("}a") and "data-cable-id" in parents[parent].attrib:
+                continue
             self.assertEqual(parent.tag.endswith("}a"), bool(tags))
             for tag in tags:
                 self.assertEqual(parent.get("href"), f"{CATALOG_URL}#{tag.lower()}")
@@ -36,6 +38,32 @@ class RenderTests(unittest.TestCase):
                 self.assertIn(f"[{tag}](../parts/catalog.md#{tag.lower()})", guide)
                 linked.add(tag)
         self.assertEqual(linked, devices)
+
+    def test_cable_label_and_table_open_the_model_for_each_installed_cable(self):
+        from render import CATALOG_URL, ROOT
+
+        folder = ROOT / "hardware/wiring"
+        cables = json.loads((folder / "wiring.json").read_text())["cables"]
+        groups = {g.get("data-cable-id"): g for g in
+                  ElementTree.parse(folder / "diagram.svg").findall(".//*[@data-cable-id]")}
+        self.assertEqual(groups.keys(), cables.keys())
+        headings = (ROOT / "hardware/parts/catalog.md").read_text().splitlines()
+        guide = (folder / "connections.md").read_text().splitlines()
+        for key, cable in cables.items():
+            with self.subTest(cable=key):
+                model = cable.get("model")
+                links = groups[key].findall("./{*}a")
+                row = next(line for line in guide if line.startswith(f"| {key} |"))
+                model_cell = row.split("|")[4].strip()
+                if model is None:
+                    self.assertEqual(links, [])
+                    self.assertEqual(model_cell, "—")
+                    continue
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0].get("href"), f"{CATALOG_URL}#{model.lower()}")
+                self.assertEqual(links[0].find("{*}text").text.split(" · ")[0], key)
+                self.assertEqual(model_cell, f"[{model}](../parts/catalog.md#{model.lower()})")
+                self.assertEqual(headings.count(f"#### {model}"), 1)
 
     def test_feed_through_rack_with_two_wire_bridges(self):
         from render import atlas_circuit, connection_guide, render_svg
@@ -79,6 +107,7 @@ class RenderTests(unittest.TestCase):
         placements = {CONTROL: {"model_tag": BOARD, "part": "Supply"},
                       RADIAL: {"model_tag": SWITCH, "part": "Charger"}}
         cable = wiring["cables"]["harness"]
+        cable["colors"] = ["black"]
         for destination, expected_end, style in [
             ({"component": RADIAL, "port": "lead"}, PortEndpoint(RADIAL, "lead"), "plug"),
             ({"component": RADIAL}, ComponentEndpoint(RADIAL), "socket"),
@@ -104,6 +133,9 @@ class RenderTests(unittest.TestCase):
                     render(root)
                     svg = ElementTree.parse(folder / "diagram.svg")
                     guide = (folder / "connections.md").read_text()
+                jacket = svg.find(".//*[@data-cable-id='harness']/{*}a/{*}text")
+                self.assertIsNotNone(jacket)
+                self.assertEqual(jacket.text, "harness · black jacket")
                 styles = {
                     (component.get("data-component-id"), port.get("data-port-id")):
                         port.get("data-port-style")
