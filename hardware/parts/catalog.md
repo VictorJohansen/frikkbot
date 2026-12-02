@@ -202,6 +202,8 @@ FLSUN 42SHDC4047Z-23B on H, R and theta. Factory pin numbering and polarity, ful
 
 **Used in** · <a name="act-stp-001-001"></a>[ACT-STP-001-001](../cad/placement-index.md#act-stp-001-001) · <a name="act-stp-001-002"></a>[ACT-STP-001-002](../cad/placement-index.md#act-stp-001-002) · <a name="act-stp-001-003"></a>[ACT-STP-001-003](../cad/placement-index.md#act-stp-001-003)
 
+**Wiring diagram** · [ACT-STP-001-001](../wiring/diagram.svg#locate-device-ACT-STP-001-001) · [ACT-STP-001-002](../wiring/diagram.svg#locate-device-ACT-STP-001-002) · [ACT-STP-001-003](../wiring/diagram.svg#locate-device-ACT-STP-001-003)
+
 **Archived CAD file** · `hardware/cad/models/ACT-STP-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
@@ -223,6 +225,8 @@ Pi 5 8 GB. The linked supplier offers the board specified for this build.
 **How to obtain** · Buy
 
 **Used in** · <a name="ele-cmp-001-001"></a>[ELE-CMP-001-001](../cad/placement-index.md#ele-cmp-001-001)
+
+**Wiring diagram** · [ELE-CMP-001-001](../wiring/diagram.svg#locate-device-ELE-CMP-001-001)
 
 **Archived CAD file** · `hardware/cad/models/ELE-CMP-001.step` · [CAD access](../cad/README.md)
 
@@ -252,6 +256,8 @@ ATmega2560, CH340G, 110×84 mm, mounting pitch 102×76. Supplier and installed d
 
 **Used in** · <a name="ele-ctl-001-001"></a>[ELE-CTL-001-001](../cad/placement-index.md#ele-ctl-001-001)
 
+**Wiring diagram** · [ELE-CTL-001-001](../wiring/diagram.svg#locate-device-ELE-CTL-001-001)
+
 **Archived CAD file** · `hardware/cad/models/ELE-CTL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
@@ -271,6 +277,8 @@ Carrier marking BT7221A/20170727. The IC identities and effective microstep sett
 **How to obtain** · Existing stock
 
 **Used in** · <a name="ele-drv-001-001"></a>[ELE-DRV-001-001](../wiring/connections.md#ele-drv-001-001) · <a name="ele-drv-001-002"></a>[ELE-DRV-001-002](../wiring/connections.md#ele-drv-001-002) · <a name="ele-drv-001-003"></a>[ELE-DRV-001-003](../wiring/connections.md#ele-drv-001-003) · <a name="ele-drv-001-004"></a>[ELE-DRV-001-004](../wiring/connections.md#ele-drv-001-004)
+
+**Wiring diagram** · [ELE-DRV-001-001](../wiring/diagram.svg#locate-device-ELE-DRV-001-001) · [ELE-DRV-001-002](../wiring/diagram.svg#locate-device-ELE-DRV-001-002) · [ELE-DRV-001-003](../wiring/diagram.svg#locate-device-ELE-DRV-001-003) · [ELE-DRV-001-004](../wiring/diagram.svg#locate-device-ELE-DRV-001-004)
 
 Standalone geometry unavailable.
 
@@ -305,6 +313,8 @@ An integral cord supplies the light directly from the 230 V AC wall outlet. Lamp
 **How to obtain** · Source equivalent
 
 **Used in** · <a name="ele-lgt-001-001"></a>[ELE-LGT-001-001](../wiring/connections.md#ele-lgt-001-001)
+
+**Wiring diagram** · [ELE-LGT-001-001](../wiring/diagram.svg#locate-device-ELE-LGT-001-001)
 
 3D model missing for the installed work light.
 
@@ -350,6 +360,8 @@ Body 25.80×21.25 mm; 29×22 mm opening and 1.2 mm lip fit. Seller, exact varian
 
 **Used in** · <a name="ele-swi-001-001"></a>[ELE-SWI-001-001](../cad/placement-index.md#ele-swi-001-001)
 
+**Wiring diagram** · [ELE-SWI-001-001](../wiring/diagram.svg#locate-device-ELE-SWI-001-001)
+
 **Archived CAD file** · `hardware/cad/models/ELE-SWI-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
@@ -375,6 +387,8 @@ Three feed-through positions with six screw landings. The visible side carries t
 **How to obtain** · Source equivalent
 
 **Used in** · <a name="ele-trm-001-001"></a>[ELE-TRM-001-001](../wiring/connections.md#ele-trm-001-001)
+
+**Wiring diagram** · [ELE-TRM-001-001](../wiring/diagram.svg#locate-device-ELE-TRM-001-001)
 
 Standalone geometry unavailable.
 
@@ -1561,6 +1575,8 @@ Marked AC-14 10 A 250 V. 26.5×20.2 opening, 1.2 mm lip. Exact manufacturer unkn
 
 **Used in** · <a name="pwr-inl-001-001"></a>[PWR-INL-001-001](../cad/placement-index.md#pwr-inl-001-001)
 
+**Wiring diagram** · [PWR-INL-001-001](../wiring/diagram.svg#locate-device-PWR-INL-001-001)
+
 **Archived CAD file** · `hardware/cad/models/PWR-INL-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
@@ -1589,6 +1605,8 @@ Nameplate: 110/220 V AC ±15% input, 12 V DC / 30 A output. Exact manufacturer d
 
 **Used in** · <a name="pwr-psu-001-001"></a>[PWR-PSU-001-001](../cad/placement-index.md#pwr-psu-001-001)
 
+**Wiring diagram** · [PWR-PSU-001-001](../wiring/diagram.svg#locate-device-PWR-PSU-001-001)
+
 **Archived CAD file** · `hardware/cad/models/PWR-PSU-001.step` · [CAD access](../cad/README.md)
 
 Isolated geometry from the Fusion assembly.
@@ -1613,6 +1631,8 @@ Dell USB-C GaN adapter, 65 W maximum. IEC 60320 C6 AC inlet and USB-C output sup
 
 **Used in** · <a name="pwr-sup-001-001"></a>[PWR-SUP-001-001](../wiring/connections.md#pwr-sup-001-001)
 
+**Wiring diagram** · [PWR-SUP-001-001](../wiring/diagram.svg#locate-device-PWR-SUP-001-001)
+
 Standalone geometry unavailable.
 
 **Supplier or donor** · [Dell](https://www.dell.com/no-no/shop/clientpower/apd/dell-65-w-usb-c-gan-str%C3%B8madapter/ad226c_65w_euro/-)
@@ -1635,6 +1655,8 @@ DMM-1118 V1.0 PCB 25×25×1 mm, Ø2 mounting holes, approximate 21 mm square pit
 
 **Used in** · <a name="sen-cam-001-001"></a>[SEN-CAM-001-001](../wiring/connections.md#sen-cam-001-001)
 
+**Wiring diagram** · [SEN-CAM-001-001](../wiring/diagram.svg#locate-device-SEN-CAM-001-001)
+
 **Archived CAD file** · `hardware/cad/models/SEN-CAM-001.step` · [CAD access](../cad/README.md)
 
 Off-assembly reference. V1 measured PCB/lens envelope; donor camera used on the machine and absent from the assembly snapshot.
@@ -1656,6 +1678,8 @@ Device reports OAK-D-PRO-AF / DM9098. Standard OAK-D Pro enclosure model from Lu
 **How to obtain** · Source equivalent
 
 **Used in** · <a name="sen-cam-002-001"></a>[SEN-CAM-002-001](../cad/placement-index.md#sen-cam-002-001)
+
+**Wiring diagram** · [SEN-CAM-002-001](../wiring/diagram.svg#locate-device-SEN-CAM-002-001)
 
 **Archived CAD file** · `hardware/cad/models/SEN-CAM-002.step` · [CAD access](../cad/README.md)
 
@@ -1706,6 +1730,8 @@ Isolated geometry from the Fusion assembly.
 **How to obtain** · Existing stock
 
 **Used in** · <a name="sen-lim-001-001"></a>[SEN-LIM-001-001](../cad/placement-index.md#sen-lim-001-001) · <a name="sen-lim-001-002"></a>[SEN-LIM-001-002](../cad/placement-index.md#sen-lim-001-002)
+
+**Wiring diagram** · [SEN-LIM-001-001](../wiring/diagram.svg#locate-device-SEN-LIM-001-001) · [SEN-LIM-001-002](../wiring/diagram.svg#locate-device-SEN-LIM-001-002)
 
 **Archived CAD file** · `hardware/cad/models/SEN-LIM-001.step` · [CAD access](../cad/README.md)
 
@@ -2045,6 +2071,8 @@ Isolated geometry from the Fusion assembly.
 **How to obtain** · Buy
 
 **Used in** · <a name="str-ext-005-001"></a>[STR-EXT-005-001](../cad/placement-index.md#str-ext-005-001) · <a name="str-ext-005-002"></a>[STR-EXT-005-002](../cad/placement-index.md#str-ext-005-002) · <a name="str-ext-005-003"></a>[STR-EXT-005-003](../cad/placement-index.md#str-ext-005-003)
+
+**Wiring diagram** · [STR-EXT-005-001](../wiring/diagram.svg#locate-device-STR-EXT-005-001)
 
 **Archived CAD file** · `hardware/cad/models/STR-EXT-005.step` · [CAD access](../cad/README.md)
 
@@ -3658,6 +3686,8 @@ Shielded USB 2.0 Type-A donor lead marked 28AWG/2C+24AWG/2C, joined to the five-
 
 **How to obtain** · Fabricate
 
+**Wiring diagram** · [CAM-PIGTAIL](../wiring/diagram.svg#locate-cable-CAM-PIGTAIL) · [CAM-USB-CABLE](../wiring/diagram.svg#locate-cable-CAM-USB-CABLE)
+
 Standalone geometry unavailable.
 
 **Supplier or donor** · MakerBot Replicator Z18 donor
@@ -3679,6 +3709,8 @@ One lead per driven axis. A four-position controller plug connects to a six-posi
 
 **How to obtain** · Source equivalent
 
+**Wiring diagram** · [H-MOTOR-LEAD](../wiring/diagram.svg#locate-cable-H-MOTOR-LEAD) · [R-MOTOR-LEAD](../wiring/diagram.svg#locate-cable-R-MOTOR-LEAD) · [THETA-MOTOR-LEAD](../wiring/diagram.svg#locate-cable-THETA-MOTOR-LEAD)
+
 Standalone geometry unavailable.
 
 **Materials and fixing sets**
@@ -3696,6 +3728,8 @@ Each lead connects controller GND (black) to the common lug and signal (red) to 
 **Quantity per build** · 2 (Installed configuration)
 
 **How to obtain** · Source equivalent
+
+**Wiring diagram** · [H-HOME-LEAD](../wiring/diagram.svg#locate-cable-H-HOME-LEAD) · [R-HOME-LEAD](../wiring/diagram.svg#locate-cable-R-HOME-LEAD)
 
 Standalone geometry unavailable.
 
@@ -3717,6 +3751,8 @@ The baseline shows a standard mains cord from a 230 V wall socket to the AC-14 i
 
 **How to obtain** · Existing stock
 
+**Wiring diagram** · [MACHINE-MAINS](../wiring/diagram.svg#locate-cable-MACHINE-MAINS)
+
 Standalone geometry unavailable.
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
@@ -3730,6 +3766,8 @@ IEC 60320 C5 connector at the charger. At the machine supply the three individua
 **Quantity per build** · 1 (Installed configuration)
 
 **How to obtain** · Source equivalent
+
+**Wiring diagram** · [DELL-MAINS](../wiring/diagram.svg#locate-cable-DELL-MAINS)
 
 Standalone geometry unavailable.
 
@@ -3747,6 +3785,8 @@ USB SuperSpeed data link from Pi Type-A to OAK-D Pro Type-C. Cable SKU, length a
 
 **How to obtain** · Source equivalent
 
+**Wiring diagram** · [USB-OAK](../wiring/diagram.svg#locate-cable-USB-OAK)
+
 Standalone geometry unavailable.
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
@@ -3760,6 +3800,8 @@ USB data link from Pi Type-A to the MKS controller’s full-size Type-B socket a
 **Quantity per build** · 1 (Installed configuration)
 
 **How to obtain** · Source equivalent
+
+**Wiring diagram** · [USB-serial](../wiring/diagram.svg#locate-cable-USB-serial)
 
 Standalone geometry unavailable.
 

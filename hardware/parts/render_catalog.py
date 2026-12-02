@@ -9,6 +9,7 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+from xml.etree import ElementTree
 
 from builder_files import builder_files, render_downloads
 from catalog_io import atomic_write, catalog_lock
@@ -18,6 +19,7 @@ CAD = PARTS.parent / "cad"
 ROOT = PARTS.parent.parent
 BUILD_SCOPES = {"Assembly model", "Documented design", "Physical build"}
 PLACEMENT_TAG = re.compile(r"[A-Z]{3}-[A-Z]{3}-[0-9]{3}-[0-9]{3}")
+LINK_LABEL_ESCAPES = str.maketrans({c: f"&#{ord(c)};" for c in "\\[]*_`~|!\r\n"})
 
 
 def read_rows(path):
@@ -109,8 +111,20 @@ def preview_image(row, preview_names, *, thumbnail=False):
     return f'<img src="{path}" width="240" alt="{alt}">'
 
 
-def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_names=()):
+def read_diagram_links(path):
+    """Index the labeled uses in the published diagram by catalog model."""
+    anchors = ElementTree.parse(path).findall(".//{http://www.w3.org/2000/svg}a[@data-part-model]")
+    by_model = defaultdict(list)
+    for anchor in sorted(anchors, key=lambda node: node.attrib["data-part-use"]):
+        label = escape(anchor.attrib["data-part-use"], quote=False).translate(LINK_LABEL_ESCAPES)
+        fragment = quote(anchor.attrib["id"], safe="")
+        by_model[anchor.attrib["data-part-model"]].append(f"[{label}](../wiring/diagram.svg#{fragment})")
+    return by_model
+
+
+def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_names=(), diagram_links=None):
     downloads = downloads or {}
+    diagram_links = diagram_links or {}
     references = defaultdict(list)
     for ref in read_rows(CAD / "standalone-references.csv"):
         references[ref["model_tag"]].append(ref)
@@ -170,6 +184,8 @@ def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_n
                     anchor = key.lower()
                     links.append(f'<a name="{anchor}"></a>[{key}]({index}#{anchor})')
                 lines += ["**Used in** · " + " · ".join(links), ""]
+            if tag in diagram_links:
+                lines += ["**Wiring diagram** · " + " · ".join(diagram_links[tag]), ""]
             if tag in downloads:
                 files = [f"[{p.suffix[1:].upper()}]({p.relative_to(PARTS)})" for p in downloads[tag]]
                 lines += ["**Builder files** · " + " · ".join(files), ""]
@@ -269,10 +285,11 @@ def refresh_catalog(check):
         raise ValueError(f"acquiring.csv refers to unknown model tags: {sorted(unknown)}")
     downloads = builder_files()
     preview_names = {p.name for p in (PARTS / "previews").glob("*.png") if p.is_file()}
+    diagram_links = read_diagram_links(PARTS.parent / "wiring/diagram.svg")
     outputs = {
         parts_csv: refreshed_parts,
         PARTS / "catalog.md": render_catalog(models, acquisitions, {p["placement_tag"] for p in wiring_placements},
-                                             downloads, preview_names),
+                                             downloads, preview_names, diagram_links),
         PARTS / "downloads/README.md": render_downloads(models, downloads),
         CAD / "placement-index.md": render_placements(placements),
     }

@@ -6,7 +6,7 @@ import unittest
 
 PARTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PARTS))
-from render_catalog import derive_placed_parts, render_catalog
+from render_catalog import derive_placed_parts, read_diagram_links, render_catalog
 from builder_files import build_category
 
 
@@ -47,6 +47,31 @@ class CatalogPreviewTests(unittest.TestCase):
         self.assertNotIn("<img ", details.split("#### SEN-LIM-003\n")[1])
         for tag in switch["used_in"].split():
             self.assertIn(f"[{tag}](../cad/placement-index.md#{tag.lower()})", catalog)
+
+
+class CatalogDiagramTests(unittest.TestCase):
+    def test_only_illustrated_models_link_to_all_their_uses(self):
+        with tempfile.TemporaryDirectory() as folder:
+            diagram = Path(folder) / "diagram.svg"
+            diagram.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg"><g>'
+                '<a data-part-model="WIR-HAR-002" data-part-use="R-MOTOR-LEAD" id="r-lead"/>'
+                '<a data-part-model="WIR-HAR-002" data-part-use="H [left] &amp; right" id="h%20lead"/>'
+                '<a href="catalog.md#unrelated"/>'
+                '</g></svg>'
+            )
+            links = read_diagram_links(diagram)
+        with (PARTS / "parts-list.csv").open(encoding="utf-8", newline="") as stream:
+            rows = [row for row in csv.DictReader(stream) if row["model_tag"] in ("WIR-HAR-002", "WIR-HAR-003")]
+        catalog = render_catalog(rows, {}, set(), diagram_links=links)
+        diagram_rows = [line for line in catalog.splitlines() if line.startswith("**Wiring diagram**")]
+        self.assertEqual(diagram_rows, [
+            "**Wiring diagram** · [H &#91;left&#93; &amp; right](../wiring/diagram.svg#h%2520lead)"
+            " · [R-MOTOR-LEAD](../wiring/diagram.svg#r-lead)"
+        ])
+        first, second = catalog.split("#### WIR-HAR-003")
+        self.assertIn(diagram_rows[0], first.split("#### WIR-HAR-002")[1])
+        self.assertNotIn("**Wiring diagram**", second)
 
 
 class BuildQuantityTests(unittest.TestCase):

@@ -9,7 +9,7 @@ Open the [parts catalog](catalog.md) for the parts to buy, salvage, print or fab
 | What do I need for this build? | [Parts for one machine](catalog.md#parts-for-one-machine) or [filter the parts CSV](parts-list.csv) |
 | What comes in the kit, or what stock do I modify? | [Materials, supplier SKUs and fixing sets](acquiring.csv) |
 | Which other models can I recognize by tag? | [Options, spares and earlier models](catalog.md#options-spares-and-earlier-models) |
-| Where is this part used? | Follow **Used in** to the [Fusion placement index](../cad/placement-index.md) or the [installed device in the wiring table](../wiring/connections.md#component-interfaces). |
+| Where is this part used? | Open its model entry. **Wiring diagram** links to each illustrated placement or cable. **Used in** links to the [Fusion placement index](../cad/placement-index.md) or the [device in the wiring table](../wiring/connections.md#component-interfaces). |
 | Which mesh, plate or sliced job applies? | [Print files by model tag](print-files/README.md) |
 | Which target can I print on paper? | [CALTag artwork](paper-targets/README.md) |
 | How do I add a new model or placement? | [Part and placement tags](../../docs/part-tags.md) |
