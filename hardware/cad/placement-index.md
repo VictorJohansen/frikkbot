@@ -24,6 +24,14 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 
 **Selected body** · `MKS official 110 x 84 PCB envelope`
 
+### ELE-LGT-001-001
+
+**Temporary microscope ring light** · [Model ELE-LGT-001](../parts/catalog.md#ele-lgt-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `ELE-LGT-001 - Temporary microscope ring light - reference envelope:1`
+
+**Selected bodies** · `Dark ring housing and lateral cable outlet` · `Downward light face - envelope`
+
 ### ELE-SWI-001-001
 
 **KCD4 mains rocker switch** · [Model ELE-SWI-001](../parts/catalog.md#ele-swi-001) · [Open assembly][fusion]

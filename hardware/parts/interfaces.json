@@ -419,7 +419,7 @@
       }
     },
     "ELE-ADP-001": {
-      "description": "Luxonis OAK Y adapter. The marked data and auxiliary power inputs feed the camera-facing USB-C plug.",
+      "description": "Luxonis OAK Y adapter. The data and auxiliary power inputs feed a fixed lead ending in a USB-C plug for the camera.",
       "ports": {
         "DATA": {
           "label": "Host data · USB symbol",
@@ -428,10 +428,6 @@
         "AUX": {
           "label": "Power · lightning symbol",
           "connector_type": "USB Type-C receptacle"
-        },
-        "CAMERA": {
-          "label": "Camera · power and data",
-          "connector_type": "USB Type-C plug"
         }
       },
       "sources": [

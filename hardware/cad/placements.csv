@@ -4,6 +4,7 @@ ACT-STP-001-002,ACT-STP-001,FLSUN 42SHDC4047Z-23B radial stepper,r-axis,FrikkBot
 ACT-STP-001-003,ACT-STP-001,FLSUN 42SHDC4047Z-23B platter stepper,theta-axis,FrikkBot - Theta axis:1+Theta axis:1+02 Rotary module incl decorated base plate:1+Stationary module:1+TH-MOTOR | Rotary detailed stepper - Mlepnos test:1,1
 ELE-CMP-001-001,ELE-CMP-001,"Raspberry Pi 5, 8 GB",electronics,FrikkBot - Electronics:1+Electronics:1+13 Underplate electronics and segmented controls - DRAFT:1+CTRL-HOST | REF Raspberry Pi 5 - board and mounting reference:1,1
 ELE-CTL-001-001,ELE-CTL-001,Makerbase MKS Gen_L V1.0 motion controller,electronics,FrikkBot - Electronics:1+Electronics:1+13 Underplate electronics and segmented controls - DRAFT:1+CTRL-MOTION | REF MKS Gen L v1.0 - official PCB pattern - verify owned revision:1,1
+ELE-LGT-001-001,ELE-LGT-001,Temporary microscope ring light,electronics,FrikkBot - Electronics:1+ELE-LGT-001 - Temporary microscope ring light - reference envelope:1,2
 ELE-RFD-001-001,ELE-RFD-001,NTAG215 circular tag insert,tool-interface,FrikkBot - Tool interface - rounded CUT-001 M5:1+CUT-001-R - rounded tool head:1+RFID NTAG215 - measured flat insert R:1,1
 ELE-SWI-001-001,ELE-SWI-001,KCD4 mains rocker switch,electronics,FrikkBot - Electronics:1+Electronics:1+13 Underplate electronics and segmented controls - DRAFT:1+SW-MAINS | REF owned KCD4 switch:1,6
 FST-NUT-001-001,FST-NUT-001,M4 hex nut,h-axis,FrikkBot - H axis - two carriage study:1+H axis - salvaged:1+09 Simplified interface fasteners:1+SUP M4 steel hex nuts and upper washers:1,1

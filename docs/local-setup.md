@@ -40,4 +40,4 @@ To pick a file interactively, pass a directory such as `just simulate software/m
 
 </details>
 
-[Use the Python client](../software/machine/README.md#use-the-python-client) · [Use the lab machine](../software/access/README.md) · [Look up measured travel](../machine/README.md)
+[Use the Python client](../software/machine/README.md#use-the-python-client) · [Connect to the machine](../software/access/README.md) · [Look up measured travel](../machine/README.md)

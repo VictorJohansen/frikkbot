@@ -64,6 +64,8 @@ def finish(part):
     tag = part["model_tag"]
     description = f"{part['part']} {part['specification']}".lower()
     # Linear RGB, metallic and roughness. STL exports contain no materials.
+    if tag == "ELE-LGT-001":
+        return (0.025, 0.028, 0.033), 0.0, 0.57
     if part["how_to_obtain"] == "Print":
         return (0.047, 0.052, 0.058), 0.0, 0.68
     if "black bengalack" in description or "painted black" in description:
@@ -104,6 +106,9 @@ def frame(scene, obj, tag):
         # Its terminals extend down and the lever extends up in the source CAD.
         rotation = np.eye(3)
         view = Vector((0.75, -3, 0.7)).normalized()
+    elif tag == "ELE-LGT-001":
+        # Its mounting surface is local +Z. Show the emitting ring on the underside.
+        rotation = np.diag((1, -1, -1))
     elif tag == "SEN-CAM-002":
         # The enclosure sits diagonally in the exported assembly coordinates.
         diagonal = np.sqrt(0.5)
@@ -158,6 +163,15 @@ def main():
             shader.inputs["Metallic"].default_value = metallic
             shader.inputs["Roughness"].default_value = roughness
             mesh.materials.append(material)
+            if tag == "ELE-LGT-001":
+                # Only the annular diffuser reaches the lowest plane in the native model.
+                emitter = material.copy()
+                emitter.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.86, 0.88, 0.9, 1)
+                mesh.materials.append(emitter)
+                bottom = min(v.co.z for v in mesh.vertices)
+                for face in mesh.polygons:
+                    if abs(face.center.z - bottom) < 1e-4:
+                        face.material_index = 1
             bpy.ops.render.render(write_still=True)
             # Downsample alpha and discard Blender's render timestamps.
             with Image.open(frame_png) as image:

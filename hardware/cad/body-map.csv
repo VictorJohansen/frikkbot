@@ -813,3 +813,7 @@ electronics,FrikkBot - Electronics:1+Overhead MakerBot camera crossrail:1+Camera
 electronics,FrikkBot - Electronics:1+Overhead MakerBot camera crossrail:1+Camera rail 90 degree angle - representative A1001:4,Body1,yes,STR-BRK-001-047,,
 electronics,FrikkBot - Electronics:1+Overhead MakerBot camera crossrail:1+T2020 overhead camera rail:1,T2020 electronics support 420 mm,yes,STR-EXT-005-004,,
 electronics,FrikkBot - Electronics:1+Overhead MakerBot camera crossrail:1+CAM-M02 MakerBot underside rail adapter:1,CAM-M02 centred rail camera adapter,yes,STR-MNT-021-001,,
+electronics,FrikkBot - Electronics:1+ELE-LGT-001 - Temporary microscope ring light - reference envelope:1,Dark ring housing and lateral cable outlet,yes,ELE-LGT-001-001,,
+electronics,FrikkBot - Electronics:1+ELE-LGT-001 - Temporary microscope ring light - reference envelope:1,Downward light face - envelope,yes,ELE-LGT-001-001,,
+electronics,FrikkBot - Electronics:1+REF Camera rail work light straps:1,Ring side strap - representative route,yes,,CAD-REF-064-001,"Representative strap routes around the work light and upper camera rail. Strap dimensions, spacing and routing await measurement."
+electronics,FrikkBot - Electronics:1+REF Camera rail work light straps:1,Housing side strap - representative route,yes,,CAD-REF-064-001,"Representative strap routes around the work light and upper camera rail. Strap dimensions, spacing and routing await measurement."

@@ -29,3 +29,5 @@ Model numbers `ACT-STP-002` and `ACT-STP-003` are retired. When migrating anothe
 The earlier v39 assembly contained 525 part placements, 63 reference sets and the two motor aliases. The [verification record](audit.json) identifies the six linked source versions and the membership checksums.
 
 In v41 the saved and reopened assembly has 533 placement sets, 63 reference sets and the same two motor aliases. The verification includes the overhead camera support and the under-deck Pi supply. [v41 assembly check](assembly-v41.json)
+
+In v42 the electronics assembly adds the temporary ring light `ELE-LGT-001-001` to the camera rail. `CAD-REF-064-001` groups two representative strap bodies. The status of the saved Selection Sets is recorded in the [v42 assembly check](assembly-v42.json).

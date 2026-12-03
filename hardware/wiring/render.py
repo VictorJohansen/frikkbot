@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
-from wiring_atlas import Circuit, ComponentEndpoint, PortEndpoint, SpliceEndpoint, cable_rows, connection_rows, render_svg
+from wiring_atlas import Cable, Circuit, ComponentEndpoint, PortEndpoint, SpliceEndpoint, cable_rows, connection_rows, render_svg
 
 from validate import PLACEMENT_TAG, ROOT, cable_memberships, ordered_cable_ends, repository_inputs
 
@@ -124,6 +124,58 @@ def show_plug_ins(circuit, plug_ins):
         if module not in keep_boxes:
             del components[module]
     return replace(circuit, components=components)
+
+
+def render_plug_in_diagram(circuit, plug_ins):
+    drawing = show_plug_ins(circuit, plug_ins)
+    cables = dict(drawing.cables)
+    direct_fits = {}
+    fitted_ports = set()
+    numbers = count(1)
+    for module, record in sorted(plug_ins.items()):
+        if module not in drawing.components:
+            continue
+        # Atlas routes between two ports using a cable. Use this edge only for
+        # layout, crossings and label placement, then draw it as a direct fit.
+        ends = (PortEndpoint(module, record["plug"]), PortEndpoint(**record["socket"]))
+        while True:
+            n = next(numbers)
+            label = "Direct fit" if n == 1 else f"Direct fit {n}"
+            if label not in cables:
+                break
+        cables[label] = Cable(label, ends=ends)
+        direct_fits[label] = module
+        fitted_ports.update(ends)
+
+    title = "frikkbot wiring diagram"
+    if not direct_fits:
+        return render_svg(drawing, title=title)
+    cable_ports = [PortEndpoint(key, port) for key, device in drawing.components.items()
+                   for port in device.ports if PortEndpoint(key, port) not in fitted_ports]
+    svg = render_svg(replace(drawing, cables=cables), title=title, cutaway_ports=cable_ports)
+    root = ET.fromstring(svg)
+    for group in root.findall(".//*[@data-cable-id]"):
+        label = group.get("data-cable-id")
+        if label not in direct_fits:
+            continue
+        module = direct_fits[label]
+        del group.attrib["data-cable-id"]
+        group.set("data-plug-in-id", module)
+        group.set("id", f"direct-fit-{module}")
+        # Drop the jacket outline and end caps. Keep the routed stroke, its
+        # crossing mask, the endpoint description and the collision-placed label.
+        outline, stroke = group.findall(f"{{{SVG}}}path")
+        group.remove(outline)
+        for cap in group.findall(f"{{{SVG}}}rect"):
+            group.remove(cap)
+        stroke.set("stroke-width", "3")
+        stroke.set("stroke-dasharray", "8 5")
+    root.find(f"{{{SVG}}}desc").text = (
+        f"{len(drawing.components)} components, {len(drawing.wires)} wires, "
+        f"{len(drawing.cables)} cables, {len(drawing.splices)} splices, "
+        f"{len(drawing.jumper_bars)} jumper bars. Dashed lines mark direct plug-in connections."
+    )
+    return ET.tostring(root, encoding="unicode")
 
 
 def link_tag_labels(svg, devices, cables):
@@ -346,8 +398,7 @@ def connection_guide(circuit, wiring):
 def render(root, *, check=False):
     wiring, interfaces, placements = repository_inputs(root)
     circuit = atlas_circuit(wiring, interfaces, placements)
-    drawing = show_plug_ins(circuit, wiring.get("plug_ins", {}))
-    diagram = link_tag_labels(render_svg(drawing, title="frikkbot wiring diagram"),
+    diagram = link_tag_labels(render_plug_in_diagram(circuit, wiring.get("plug_ins", {})),
                               circuit.components, wiring.get("cables", {}))
     outputs = {
         "diagram.svg": diagram + "\n",

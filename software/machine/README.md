@@ -1,6 +1,6 @@
 # Shared machine service
 
-On the lab Pi, the `rig-motion` service keeps a single USB connection open to the controller. Operators can read status at any time. When a program requests motion, it queues for a turn and gives it back when it releases the reservation or disconnects. [Operator access](../access/README.md) · [Try a file on the simulator](../../docs/local-setup.md)
+The `rig-motion` service runs on the onboard computer and keeps a single USB connection open to the motion controller. Operators can read status at any time. When a program requests motion, it queues for a turn and gives it back when it releases the reservation or disconnects. [Operator access](../access/README.md) · [Try a file on the simulator](../../docs/local-setup.md)
 
 ## Use the Python client
 

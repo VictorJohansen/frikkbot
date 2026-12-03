@@ -13,7 +13,7 @@ A standalone 3D model describes a part’s shape. A placement in the Fusion asse
 | `SEN-LIM-001` | The lever switch used on frikkbot. Both positions share one [model record](../hardware/parts/catalog.md#sen-lim-001). |
 | `SEN-LIM-001-001` | Height-axis home switch. The original CAD role is `H-HOME`. |
 | `SEN-LIM-001-002` | Radial-axis home switch. The original CAD role is `R-HOME`. The H module owns its CAD geometry. |
-| `PWR-SUP-001-001` | Installed Dell USB-C adapter that powers the Pi. Its [wiring entry](../hardware/wiring/connections.md#pwr-sup-001-001) identifies the charger even without a Fusion placement. |
+| `PWR-SUP-001-001` | Installed Dell USB-C adapter that powers the onboard computer. The same tag identifies its [electrical connections](../hardware/wiring/connections.md#pwr-sup-001-001) and its [placement in the assembly](../hardware/cad/placement-index.md#pwr-sup-001-001). |
 
 A tag has **three uppercase letters for category, three for type, three digits for model and three digits for placement**. The model number starts at `001` within a category and type. Placement numbers start at `001` within a model. A different switch model could be `SEN-LIM-002`, with its own first placement `SEN-LIM-002-001`. Geometry and the placement index supply the assembly location. Manufacturer part numbers, supplier SKUs and dimensions have their own fields.
 
@@ -35,7 +35,7 @@ The full prefix matters. For example, `FST-NUT` identifies a fastening nut and `
 | `TRN` · Transmission | `BLT` belt, `BRG` bearing, `CAR` carriage, `HOU` housing, `HUB` hub, `IDL` idler, `NUT` lead-screw nut, `PLT` driven platter, `PUL` timing pulley or driven gear, `RET` bearing retainer, `ROD` guide rod, `SCR` lead screw, `SPC` drive spacer, `SUP` drive support |
 | `WIR` · Wiring and cable management | `CHN` cable carrier chain, `HAR` harness, `PWR` power cord, `USB` USB cable |
 
-The `CAD-REF` prefix is reserved for hidden or clearance geometry in the [reference index](../hardware/cad/reference-geometry.csv). For example, a clearance envelope can have a selection set in Fusion without adding to a builder’s purchase quantity.
+The `CAD-REF` prefix covers hidden bodies, clearance envelopes and illustrative routes in the [reference index](../hardware/cad/reference-geometry.csv). For example, a clearance envelope can have a selection set in Fusion without adding to a builder’s purchase quantity.
 
 ## Add a part
 

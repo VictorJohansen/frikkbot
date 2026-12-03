@@ -1,0 +1,57 @@
+{
+  "assembly": "FrikkBot",
+  "date": "2026-12-03",
+  "saved_and_reopened_version": 42,
+  "previous_version": 41,
+  "linked_source_versions": {
+    "FrikkBot - Electronics": 16,
+    "FrikkBot - Frame - editable source": 7,
+    "FrikkBot - Theta axis": 11,
+    "FrikkBot - Tool interface - rounded CUT-001 M5": 3,
+    "FrikkBot - R axis - shortened rail study": 10,
+    "FrikkBot - H axis - two carriage study": 23
+  },
+  "placement_sets": 534,
+  "reference_sets": 64,
+  "historical_motor_aliases": 2,
+  "total_sets": 600,
+  "member_sha256": "fe3ee6068f0147feb87cfc807a165140690b1a3f245c3209a73cb09bf2e2f9c0",
+  "membership_encoding": "UTF-8 compact JSON with sorted object keys and sorted unique [root-context occurrence path, body name] pairs for each named set.",
+  "previous_sets_preserved": 598,
+  "previous_sets_rebound": [
+    "SEN-CAM-002-001"
+  ],
+  "unhealthy_root_timeline_entries": 0,
+  "added_placements": [
+    "ELE-LGT-001-001"
+  ],
+  "added_reference_sets": [
+    "CAD-REF-064-001"
+  ],
+  "work_light": {
+    "design_source_id": "urn:adsk.wipprod:dm.lineage:7CTHYFv7S9OMC4gfdsk10Q",
+    "design_version": 2,
+    "rail": "STR-EXT-005-004",
+    "camera": "SEN-CAM-001-001",
+    "source_local_extents_mm": [
+      -50.0,
+      -50.0,
+      -24.0,
+      87.0,
+      50.0,
+      0.0
+    ],
+    "modelled_ring_mm": {
+      "outside_diameter": 100,
+      "face_opening": 60,
+      "depth": 24
+    },
+    "face_direction": "down",
+    "modelled_clearance_mm": {
+      "rail": 0.0,
+      "camera_mount": 3.36436,
+      "camera": 13.48187
+    },
+    "basis": "The fitted lamp and straps are visible in a machine photograph. Envelope dimensions, rotation about the optical axis and strap routes are approximate."
+  }
+}

@@ -1,6 +1,6 @@
 # Guides
 
-[Try the simulator](local-setup.md) · [Use the lab machine](../software/access/README.md) · [Write an experiment](../software/machine/README.md#use-the-python-client)
+[Try the simulator](local-setup.md) · [Connect to the machine](../software/access/README.md) · [Write an experiment](../software/machine/README.md#use-the-python-client)
 
 ## Contribute
 

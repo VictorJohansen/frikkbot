@@ -258,7 +258,7 @@ class RenderTests(unittest.TestCase):
                     self.assertIn(term, row)
 
     def test_socket_shows_installed_module_and_preserves_module_wiring(self):
-        from render import atlas_circuit, connection_guide, link_tag_labels, render_svg, show_plug_ins
+        from render import atlas_circuit, connection_guide, link_tag_labels, render_plug_in_diagram, show_plug_ins
 
         interfaces, wiring = fixture()
         interfaces["models"][BOARD]["ports"]["DRIVER_X"] = {"label": "X driver socket"}
@@ -272,11 +272,13 @@ class RenderTests(unittest.TestCase):
         circuit = atlas_circuit(wiring, interfaces, placements)
         drawing = show_plug_ins(circuit, wiring["plug_ins"])
 
-        def linked_svg(drawing):
-            return ElementTree.fromstring(link_tag_labels(render_svg(drawing), circuit.components, wiring["cables"]))
+        def linked_svg(circuit):
+            svg = render_plug_in_diagram(circuit, wiring["plug_ins"])
+            return ElementTree.fromstring(link_tag_labels(svg, circuit.components, wiring["cables"]))
 
         target = f"{{*}}a[@id='locate-device-{driver}']"
-        svg = linked_svg(drawing)
+        svg = linked_svg(circuit)
+        self.assertIsNone(svg.find(".//*[@data-plug-in-id]"))
         socket = svg.find(".//*[@data-port-id='DRIVER_X']")
         self.assertIn(f"{driver} fitted", list(socket.itertext()))
         self.assertEqual(svg.findall(".//" + target), [socket.find(target)])
@@ -291,10 +293,15 @@ class RenderTests(unittest.TestCase):
 
         wiring["wires"] = {"signal": {"ends": [{"component": driver, "terminal": "step"},
                                                {"component": CONTROL, "terminal": "X1"}]}}
-        wired = show_plug_ins(atlas_circuit(wiring, interfaces, placements), wiring["plug_ins"])
-        self.assertIn(driver, wired.components)
-        self.assertIn("signal", wired.wires)
+        wired = atlas_circuit(wiring, interfaces, placements)
         svg = linked_svg(wired)
+        self.assertIsNotNone(svg.find(".//*[@data-wire-id='signal']"))
+        fit = svg.find(f".//*[@data-plug-in-id='{driver}']")
+        self.assertEqual(fit.find("{*}desc").text, f"{driver} / plug — {CONTROL} / DRIVER_X")
+        self.assertTrue(fit.find("{*}path").get("stroke-dasharray"))
+        self.assertEqual(fit.find("{*}text").text, "Direct fit")
+        self.assertEqual({g.get("data-cable-id") for g in svg.findall(".//*[@data-cable-id]")},
+                         set(wiring["cables"]))
         driver_box = svg.find(f".//*[@data-component-id='{driver}']")
         self.assertEqual(svg.findall(".//" + target), [driver_box.find(target)])
 

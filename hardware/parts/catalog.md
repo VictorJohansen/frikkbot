@@ -16,7 +16,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/ELE-CTL-001.png" width="64" alt="Enlarge CAD view of Makerbase MKS Gen_L V1.0 motion controller">](previews/ELE-CTL-001.png) | [ELE-CTL-001](#ele-ctl-001) | Makerbase MKS Gen_L V1.0 motion controller | 1 | Existing stock | — |
 | — | [ELE-DRV-001](#ele-drv-001) | Socketed stepper-driver carriers | 4 | Existing stock | — |
 | — | [ELE-JMP-001](#ele-jmp-001) | Configuration jumper shunts | Unknown | Existing stock | — |
-| — | [ELE-LGT-001](#ele-lgt-001) | Temporary always-on work light | 1 | Source equivalent | — |
+| [<img src="previews/ELE-LGT-001.png" width="64" alt="Enlarge CAD view of Temporary microscope ring light">](previews/ELE-LGT-001.png) | [ELE-LGT-001](#ele-lgt-001) | Temporary microscope ring light | 1 | Salvage | Digital microscope kit (AliExpress) |
 | [<img src="previews/ELE-RFD-001.png" width="64" alt="Enlarge CAD view of NTAG215 circular tag insert">](previews/ELE-RFD-001.png) | [ELE-RFD-001](#ele-rfd-001) | NTAG215 circular tag insert | 1 | Source equivalent | AliExpress |
 | [<img src="previews/ELE-SWI-001.png" width="64" alt="Enlarge CAD view of KCD4 mains rocker switch">](previews/ELE-SWI-001.png) | [ELE-SWI-001](#ele-swi-001) | KCD4 mains rocker switch | 1 | Existing stock | — |
 | — | [ELE-TRM-001](#ele-trm-001) | Three-position protective-earth termination rack | 1 | Source equivalent | — |
@@ -327,19 +327,29 @@ Standalone geometry unavailable.
 
 #### ELE-LGT-001
 
-**Temporary always-on work light** · Electronics · Physical build
+**Temporary microscope ring light** · Electronics · Assembly model
 
-An integral cord supplies the light directly from the 230 V AC wall outlet. Lamp model, rating and mounting are unrecorded.
+<img src="previews/ELE-LGT-001.png" width="240" alt="CAD view of Temporary microscope ring light">
 
-**Quantity per build** · 1 (Installed configuration)
+Ring light from a digital microscope kit. It surrounds the downward-facing MakerBot camera, straps to the upper rail and has an integral cord to a wall outlet. Manufacturer and rating are unidentified.
 
-**How to obtain** · Source equivalent
+**Quantity per build** · 1 (CAD placements)
 
-**Used in** · <a name="ele-lgt-001-001"></a>[ELE-LGT-001-001](../wiring/connections.md#ele-lgt-001-001)
+**How to obtain** · Salvage
+
+**Used in** · <a name="ele-lgt-001-001"></a>[ELE-LGT-001-001](../cad/placement-index.md#ele-lgt-001-001)
 
 **Wiring diagram** · [ELE-LGT-001-001](../wiring/diagram.svg#locate-device-ELE-LGT-001-001)
 
-3D model missing for the installed work light.
+**Archived CAD file** · `hardware/cad/models/ELE-LGT-001.step` · [CAD access](../cad/README.md)
+
+Photo-based fitting envelope. The CAD ring is 100 mm outside diameter and 24 mm deep, with a 60 mm clear opening at the light face. Confirm these dimensions, housing orientation and strap spacing on the machine.
+
+**Standalone part references** · [Source and verification register](../cad/standalone-references.csv)
+
+Editable Fusion v2 envelope of the microscope ring light, with a dark housing, side lead outlet and downward emitting face. Photo-based dimensions await measurement. · `models/library/ELE-LGT-001-library.f3d`
+
+**Supplier or donor** · Digital microscope kit (AliExpress)
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 

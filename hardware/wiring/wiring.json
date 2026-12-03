@@ -33,11 +33,7 @@
     "SEN-LIM-001-001",
     "SEN-LIM-001-002",
     "STR-EXT-005-001",
-    {
-      "id": "ELE-LGT-001-001",
-      "model": "ELE-LGT-001",
-      "label": "Temporary work light"
-    },
+    "ELE-LGT-001-001",
     "SEN-CAM-001-001",
     "PWR-SUP-001-001",
     {
@@ -211,6 +207,18 @@
         }
       ],
       "note": "An additional power lead supplies the splitter. Its source is unknown."
+    },
+    "OAK-CAMERA-LEAD": {
+      "ends": [
+        {
+          "component": "ELE-ADP-001-001"
+        },
+        {
+          "component": "SEN-CAM-002-001",
+          "port": "USB"
+        }
+      ],
+      "note": "The splitter’s fixed lead carries power and data to the camera through its USB-C plug."
     }
   },
   "splices": {
@@ -869,13 +877,6 @@
       "socket": {
         "component": "ELE-CTL-001-001",
         "port": "DRIVER_E0"
-      }
-    },
-    "ELE-ADP-001-001": {
-      "plug": "CAMERA",
-      "socket": {
-        "component": "SEN-CAM-002-001",
-        "port": "USB"
       }
     }
   }
