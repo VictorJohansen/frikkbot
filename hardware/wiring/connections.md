@@ -1,8 +1,13 @@
 # frikkbot wiring connections
 
-![frikkbot wiring diagram](diagram.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagram-dark.svg">
+  <img src="diagram.svg" alt="frikkbot wiring diagram showing devices, cables and terminal connections">
+</picture>
 
-Open [the SVG](diagram.svg) in a browser. Select an underlined device tag for its placement or a cable name for its part model. The [cable table](#cables) and [component interface table](#component-interfaces) carry the same links.
+Open the full-size SVG in [light](diagram.svg?raw=true) or [dark](diagram-dark.svg?raw=true).
+
+In a browser, select an underlined device tag for its placement or a cable name for its part model. The [cable table](#cables) and [component interface table](#component-interfaces) carry the same links.
 
 The diagram shows the configured wiring. Individual conductors run to their assigned terminals. Where only a plug is identified, the cable jacket ends at the plug.
 

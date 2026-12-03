@@ -413,6 +413,18 @@ class RenderTests(unittest.TestCase):
             self.assertIn("| board lead | 7 | green/yellow |", guide)
             self.assertIn("Continuity checked. [Source](<../../machine/check.md>)", guide)
             render(root, check=True)
+            dark_path = hardware / "wiring/diagram-dark.svg"
+            dark = ElementTree.parse(dark_path)
+            self.assertIn('media="(prefers-color-scheme: dark)" srcset="diagram-dark.svg"', guide)
+            self.assertNotEqual(svg.find(".//{*}style").text, dark.find(".//{*}style").text)
+            self.assertEqual(
+                [(a.get("id"), a.get("href")) for a in svg.findall(".//{*}a")],
+                [(a.get("id"), a.get("href")) for a in dark.findall(".//{*}a")],
+            )
+            dark_path.unlink()
+            with self.assertRaisesRegex(ValueError, r"refresh diagram-dark\.svg$"):
+                render(root, check=True)
+            render(root)
             guide_path.write_text("changed")
             svg_path.unlink()
             with self.assertRaisesRegex(ValueError, "diagram.svg, connections.md"):

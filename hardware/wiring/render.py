@@ -123,7 +123,7 @@ def show_plug_ins(circuit, plug_ins):
     return replace(circuit, components=components)
 
 
-def render_plug_in_diagram(circuit, plug_ins):
+def render_plug_in_diagram(circuit, plug_ins, *, theme="light"):
     drawing = show_plug_ins(circuit, plug_ins)
     cables = dict(drawing.cables)
     direct_fits = {}
@@ -146,10 +146,10 @@ def render_plug_in_diagram(circuit, plug_ins):
 
     title = "frikkbot wiring diagram"
     if not direct_fits:
-        return render_svg(drawing, title=title)
+        return render_svg(drawing, title=title, theme=theme)
     cable_ports = [PortEndpoint(key, port) for key, device in drawing.components.items()
                    for port in device.ports if PortEndpoint(key, port) not in fitted_ports]
-    svg = render_svg(replace(drawing, cables=cables), title=title, cutaway_ports=cable_ports)
+    svg = render_svg(replace(drawing, cables=cables), title=title, theme=theme, cutaway_ports=cable_ports)
     root = ET.fromstring(svg)
     for group in root.findall(".//*[@data-cable-id]"):
         label = group.get("data-cable-id")
@@ -175,11 +175,13 @@ def render_plug_in_diagram(circuit, plug_ins):
     return ET.tostring(root, encoding="unicode")
 
 
-def link_tag_labels(svg, devices, cables):
+def link_tag_labels(svg, devices, cables, *, background=None):
     """Link catalog entries and their visible labels in both directions."""
     ET.register_namespace("", SVG)
     root = ET.fromstring(svg)
     root.set("role", "group")
+    if background:
+        root.set("style", f"background-color:{background}")
     targets = {}
     for group in root.iter(f"{{{SVG}}}g"):
         cable_id = group.get("data-cable-id")
@@ -308,8 +310,12 @@ def connection_guide(circuit, wiring):
     drawing_references = set()
     lines = [
         "# frikkbot wiring connections", "",
-        "![frikkbot wiring diagram](diagram.svg)", "",
-        "Open [the SVG](diagram.svg) in a browser. Select an underlined device tag for its placement "
+        "<picture>",
+        '  <source media="(prefers-color-scheme: dark)" srcset="diagram-dark.svg">',
+        '  <img src="diagram.svg" alt="frikkbot wiring diagram showing devices, cables and terminal connections">',
+        "</picture>", "",
+        "Open the full-size SVG in [light](diagram.svg?raw=true) or [dark](diagram-dark.svg?raw=true).", "",
+        "In a browser, select an underlined device tag for its placement "
         "or a cable name for its part model. The [cable table](#cables) and "
         "[component interface table](#component-interfaces) carry the same links.", "",
         "The diagram shows the configured wiring. Individual conductors run to their assigned terminals. "
@@ -395,12 +401,12 @@ def connection_guide(circuit, wiring):
 def render(root, *, check=False):
     wiring, interfaces, model_names = repository_inputs(root)
     circuit = atlas_circuit(wiring, interfaces, model_names)
-    diagram = link_tag_labels(render_plug_in_diagram(circuit, wiring.get("plug_ins", {})),
-                              circuit.components, wiring.get("cables", {}))
-    outputs = {
-        "diagram.svg": diagram + "\n",
-        "connections.md": connection_guide(circuit, wiring),
-    }
+    outputs = {}
+    for theme, name, background in (("light", "diagram.svg", None), ("dark", "diagram-dark.svg", "#0d1117")):
+        svg = render_plug_in_diagram(circuit, wiring.get("plug_ins", {}), theme=theme)
+        linked = link_tag_labels(svg, circuit.components, wiring.get("cables", {}), background=background)
+        outputs[name] = linked + "\n"
+    outputs["connections.md"] = connection_guide(circuit, wiring)
     folder = Path(root) / "hardware/wiring"
     stale = []
     for name, content in outputs.items():
