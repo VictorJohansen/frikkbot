@@ -26,10 +26,11 @@ parts:
     @python3 hardware/parts/render_catalog.py
     @python3 hardware/parts/render_prints.py
 
-# Check regenerated indexes against their inputs (works in a fresh clone).
+# Check generated indexes and the README assembly image in a fresh clone.
 parts-check:
     @python3 hardware/parts/render_catalog.py --check
     @python3 hardware/parts/render_prints.py --check
+    @python3 hardware/cad/readme_render.py
 
 # Verify checksums of the local CAD and manufacturing files.
 parts-files-check:

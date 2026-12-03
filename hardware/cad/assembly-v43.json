@@ -1,0 +1,242 @@
+{
+  "assembly": "FrikkBot",
+  "date": "2026-12-03",
+  "saved_and_reopened_version": 43,
+  "previous_version": 42,
+  "linked_source_versions": {
+    "FrikkBot - Frame - editable source": 7,
+    "FrikkBot - H axis - two carriage study": 23,
+    "FrikkBot - R axis - shortened rail study": 10,
+    "FrikkBot - Tool interface - rounded CUT-001 M5": 3,
+    "FrikkBot - Theta axis": 11,
+    "FrikkBot - Electronics": 17
+  },
+  "placement_sets": 541,
+  "reference_sets": 64,
+  "historical_motor_aliases": 2,
+  "total_sets": 607,
+  "member_sha256": "530a96e05724ce2c9cae8e67f38d4deab3406fdab56ef0b6580cb5631e4fe047",
+  "membership_encoding": "UTF-8 compact JSON with sorted object keys and sorted unique [root-context occurrence path, body name] pairs for each named set.",
+  "previous_sets_preserved": 600,
+  "previous_sets_rebound": [
+    "SEN-CAM-002-001"
+  ],
+  "unhealthy_root_timeline_entries": 0,
+  "added_placements": [
+    "STR-EXT-005-005",
+    "STR-BRK-001-048",
+    "STR-BRK-001-049",
+    "STR-BRK-001-050",
+    "STR-BRK-001-051",
+    "STR-BRK-001-052",
+    "ELE-LGT-002-001"
+  ],
+  "existing_geometry_max_extent_difference_mm": 0,
+  "existing_geometry_max_volume_difference_mm3": 1.4210854715202004e-11,
+  "line_laser": {
+    "baseline_source_version": 16,
+    "group": "Line laser - left frame centre - nominal installed layout",
+    "positions_source": {
+      "STR-EXT-005-005": "T2020 overhead camera rail:2",
+      "STR-BRK-001-048": "Camera rail 90 degree angle - representative A1001:5",
+      "STR-BRK-001-049": "Camera rail 90 degree angle - representative A1001:6",
+      "STR-BRK-001-050": "Camera rail 90 degree angle - representative A1001:7",
+      "STR-BRK-001-051": "Camera rail 90 degree angle - representative A1001:8",
+      "STR-BRK-001-052": "Camera rail 90 degree angle - representative A1001:9",
+      "ELE-LGT-002-001": "ELE-LGT-002 line laser - APPROXIMATE 12x35 mm envelope:1"
+    },
+    "rail_center_xy_mm": [
+      -220,
+      0
+    ],
+    "rail_z_mm": [
+      290,
+      710
+    ],
+    "rail_nominal_length_mm": 420,
+    "laser_back_mm": [
+      -205.0,
+      0,
+      505.9194125008015
+    ],
+    "laser_axis": [
+      0.9865687501335945,
+      0,
+      0.1633465679463066
+    ],
+    "target_mm": [
+      -90.33723744164844,
+      0,
+      524.9041702610821
+    ],
+    "target_basis": "Centre of saved rounded cutting loop bounding envelope, top-level v42",
+    "laser_diameter_mm": 12,
+    "laser_length_mm": 35,
+    "side_bracket_top_z_mm": 500,
+    "sketch_fully_constrained": true,
+    "baseline_timeline_health_preserved": true,
+    "new_timeline_entries": 10,
+    "module_retention": "Illustrative envelope resting on representative angle. Actual clamp/fastener interface unknown; not a fabrication design."
+  },
+  "mesh_export": "build/laser-v43/line-laser-v43-world-meshes.json",
+  "mesh_layout": "Mapping placement tag to body records. xyz_mm contains world-space [x,y,z] vertices in mm; triangles contains zero-based index triples.",
+  "mesh_checks": {
+    "STR-EXT-005-005": {
+      "mesh_bbox_max_difference_mm": 1.4000178794049134e-10,
+      "triangles": 940,
+      "bounds_mm": [
+        [
+          -230.0,
+          -10.0,
+          290.0
+        ],
+        [
+          -210.0,
+          10.0,
+          710.0
+        ]
+      ]
+    },
+    "STR-BRK-001-048": {
+      "mesh_bbox_max_difference_mm": 2.842170943040401e-14,
+      "triangles": 196,
+      "bounds_mm": [
+        [
+          -228.5,
+          -30.0,
+          290.0
+        ],
+        [
+          -211.5,
+          -10.0,
+          310.0
+        ]
+      ]
+    },
+    "STR-BRK-001-049": {
+      "mesh_bbox_max_difference_mm": 2.842170943040401e-14,
+      "triangles": 196,
+      "bounds_mm": [
+        [
+          -228.5,
+          10.0,
+          290.0
+        ],
+        [
+          -211.5,
+          30.0,
+          310.0
+        ]
+      ]
+    },
+    "STR-BRK-001-050": {
+      "mesh_bbox_max_difference_mm": 2.842170943040401e-14,
+      "triangles": 196,
+      "bounds_mm": [
+        [
+          -228.5,
+          -30.0,
+          690.0
+        ],
+        [
+          -211.5,
+          -10.0,
+          710.0
+        ]
+      ]
+    },
+    "STR-BRK-001-051": {
+      "mesh_bbox_max_difference_mm": 2.842170943040401e-14,
+      "triangles": 196,
+      "bounds_mm": [
+        [
+          -228.5,
+          10.0,
+          690.0
+        ],
+        [
+          -211.5,
+          30.0,
+          710.0
+        ]
+      ]
+    },
+    "STR-BRK-001-052": {
+      "mesh_bbox_max_difference_mm": 1.4210854715202004e-14,
+      "triangles": 196,
+      "bounds_mm": [
+        [
+          -210.0,
+          -8.5,
+          480.0
+        ],
+        [
+          -190.0,
+          8.5,
+          500.0
+        ]
+      ]
+    },
+    "ELE-LGT-002-001": {
+      "mesh_bbox_max_difference_mm": 0.046675999999990836,
+      "triangles": 96,
+      "bounds_mm": [
+        [
+          -205.980079,
+          -5.98816,
+          500.046676
+        ],
+        [
+          -169.497743,
+          5.98816,
+          517.555955
+        ]
+      ]
+    }
+  },
+  "limitations": "Left-side centre and vertical line toward tool head reported by user. 420 mm length follows frame gap; five angles reuse representative A1001. Laser 12x35 mm envelope, exact mounting pose, retention, aim and power await lab check.",
+  "native_clearances_mm": {
+    "upright to lower frame": 4.618527782440651e-13,
+    "upright to upper frame": 4.263256414560601e-13,
+    "STR-BRK-001-048 to upright": 1.0239216000328388e-10,
+    "STR-BRK-001-048 to frame": 4.618527782440651e-13,
+    "STR-BRK-001-049 to upright": 1.6257030674982927e-10,
+    "STR-BRK-001-049 to frame": 4.618527782440651e-13,
+    "STR-BRK-001-050 to upright": 1.0236339115126375e-10,
+    "STR-BRK-001-050 to frame": 4.263256414560601e-13,
+    "STR-BRK-001-051 to upright": 1.6258836842898933e-10,
+    "STR-BRK-001-051 to frame": 4.263256414560601e-13,
+    "side angle to upright": 8.288481012641569e-11,
+    "laser to side angle": 0.0,
+    "laser to upright": 4.220203123994471
+  },
+  "nearby_visible_body_intersections": [],
+  "unresolved_intersection_checks": [],
+  "optical_axis_target_error_mm": 6.039613253960852e-14,
+  "clearance_scope": "Saved pose only. Nominal envelopes; physical retention, exact rail cut, fasteners, full travel and power remain unverified.",
+  "step_roundtrip": {
+    "bytes": 6006,
+    "sha256": "350734b0737de0f4bb097298117133b8d1f08cf8211cb0a6de7cf8e546a61949",
+    "bodies": 1,
+    "volume_mm3": 3958.406743522969,
+    "bbox_mm": [
+      [
+        -6.0,
+        -6.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        35.0
+      ]
+    ],
+    "largest_step_body_volume_difference_percent": 4.308052901876509e-12,
+    "largest_step_bbox_extent_difference_mm": 0.0,
+    "source_origin_world_mm": [
+      -205,
+      0,
+      505.9194125008015
+    ]
+  }
+}

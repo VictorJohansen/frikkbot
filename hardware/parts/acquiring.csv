@@ -3,7 +3,7 @@ STR-EXT-001,750 mm upright,T4040-C-750,"40 × 40 mm, 750 mm finished length, 6 m
 STR-EXT-002,420 mm frame rail,T4040-C-420,"40 × 40 mm, 420 mm finished length."
 STR-EXT-006,Front-panel support rail,T2040-C-420,"20 × 40 mm, 420 mm finished length."
 STR-EXT-004,Radial moving rail,T2020-C-500,20 × 20 mm. Cut the 500 mm stock to the design length of 420 mm.
-STR-EXT-005,420 mm platter support and overhead camera rails,T2020-C-420,"20 × 20 mm, 420 mm finished length."
+STR-EXT-005,"420 mm platter support, overhead camera and vertical laser rails",T2020-C-420,"20 × 20 mm, 420 mm modelled length. The laser rail reuses this geometry because its nominal frame gap is 420 mm; confirm its actual cut length and end machining."
 STR-BRK-001 STR-BRK-004,External 90-degree extrusion angle,A1001,6 mm slots. The H-support variant uses the same angle with the ledge filed.
 FST-NUT-003,M5 drop-in profile nut,A5002,M5 drop-in nut for a 6 mm slot.
 FST-NUT-007,M4 roll-in profile nut,A5046,M4 roll-in profile nut for a 6 mm slot.
@@ -38,6 +38,6 @@ FST-SCR-030,MakerBot camera fitting screws,,Four proposed M1.6 × 16 fixings for
 FST-SCR-002 FST-WSH-006 FST-NUT-003,H 500 mm rail mounting screws,,"16 modeled fixing positions, each with an M5 × 8 screw, 1 mm washer and T6 M5 profile nut."
 WIR-HAR-002,Motor header plug housings,,One four-position controller housing per motor lead. XH is a candidate series. Pitch and keying are unconfirmed.
 WIR-HAR-003,Home sensor plug housings,,"One three-position controller housing per home-switch harness, with two contacts populated. Series and pin order are unconfirmed."
-ELE-LGT-002,Laser support rail,,One 20 × 20 mm extrusion. The cut length is unknown.
-ELE-LGT-002,Laser rail end brackets,,Four 90° angle brackets secure the rail in the same arrangement as the overhead camera rail. Bracket models and fasteners are unidentified.
-ELE-LGT-002,Laser mounting bracket,,One additional 90° bracket carries the laser on the side of the rail. Its dimensions and fixings are unknown.
+ELE-LGT-002 STR-EXT-005,Laser support rail,,"One 20 × 20 mm extrusion at the centre of the left frame face, viewed from the power-button panel. CAD uses the 420 mm frame gap as its nominal length; actual cut length is unknown."
+ELE-LGT-002 STR-BRK-001,Laser rail end brackets,,"Four 90° end angles, represented by the same A1001 definition as the overhead camera rail. The actual bracket models and fasteners remain unidentified."
+ELE-LGT-002 STR-BRK-001,Laser mounting bracket,,"One 90° side angle near midheight, represented by A1001 geometry in an approximate pose. Actual bracket dimensions, laser retention and fixings remain unknown."

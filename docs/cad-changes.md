@@ -13,6 +13,17 @@ For a new part, choose the module responsible for its function. For example, Ele
 3. **Review how it will be made.** For a printed bracket, trace the load from the camera into the frame, check the print-layer direction and identify what keeps the joint from rotating. Have another reviewer check function, structural robustness and manufacturability.
 4. **Verify the saved result.** Save the module, update its intended reference in the top assembly and give each new placement a Selection Set named with its full tag. Save and reopen the machine. Select the tag, confirm the bodies and linked revision, and check the critical interfaces in the assembled machine. Record the before and after design versions, checks and findings in the change description. [Updating a Fusion reference](https://help.autodesk.com/cloudhelp/ENU/Fusion-Assemble/files/ASM-UPDATE-ASSEMBLY.htm)
 
+## Refresh the README render
+
+When you record a new saved and reopened top-level Fusion assembly, refresh the [homepage image](images/frikkbot.png) in the same change.
+
+1. Export the visible bodies from that revision in their assembled positions. Include moved and added parts and remove any geometry retired since the last export.
+2. Render the assembly in Blender Cycles using the established low front three-quarter view, soft lighting and transparent background. Use the body map and parts catalog for materials, including the aluminum extrusions and matte black printed parts. The current output is a 1250 × 1480 RGBA PNG.
+3. Replace `docs/images/frikkbot.png`. Open it at the README display width of 360 pixels and compare it with the reopened assembly, especially the parts changed in this revision. Update the README alt text if the visible features have changed.
+4. Run `python3 hardware/cad/readme_render.py --record N` with the assembly version you reviewed. Commit the PNG and its [revision and checksum](images/frikkbot.json) with the assembly record. `just parts-check` and GitHub Actions check the image against the latest assembly revision recorded in Git.
+
+The archived Blender recipe uses a base mesh scene plus later exports in assembled coordinates. For the [line laser](../machine/as-built.md#line-laser), the export includes the upright, all five brackets and the module. Render the homepage with `arch-low final`. Add `laser-detail` for a close-up that makes the mounting face and aim easier to inspect. Saving a design in Fusion alone does not update the Git checkout.
+
 ## Keep the repo and physical record in step
 
 | When | What to update |

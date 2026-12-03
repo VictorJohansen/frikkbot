@@ -79,7 +79,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/SEN-CAM-002.png" width="64" alt="Enlarge CAD view of Luxonis OAK-D Pro autofocus, DM9098 enclosure">](previews/SEN-CAM-002.png) | [SEN-CAM-002](#sen-cam-002) | Luxonis OAK-D Pro autofocus, DM9098 enclosure | 1 | Source equivalent | — |
 | [<img src="previews/SEN-LIM-001.png" width="64" alt="Enlarge CAD view of Lever home switch, 20 × 9.8 × 6 mm">](previews/SEN-LIM-001.png) | [SEN-LIM-001](#sen-lim-001) | Lever home switch, 20 × 9.8 × 6 mm | 2 | Existing stock | — |
 | — | [SEN-TGT-001](#sen-tgt-001) | Platter-mounted CALTag reference sheet | 1 | Print on paper | — |
-| [<img src="previews/STR-BRK-001.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 cast angle">](previews/STR-BRK-001.png) | [STR-BRK-001](#str-brk-001) | ZeptoBit A1001 cast angle | 47 | Buy | ZeptoBit |
+| [<img src="previews/STR-BRK-001.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 cast angle">](previews/STR-BRK-001.png) | [STR-BRK-001](#str-brk-001) | ZeptoBit A1001 cast angle | 52 | Buy | ZeptoBit |
 | [<img src="previews/STR-BRK-002.png" width="64" alt="Enlarge CAD view of VA5002 concealed frame corner set">](previews/STR-BRK-002.png) | [STR-BRK-002](#str-brk-002) | VA5002 concealed frame corner set | 16 | Buy | ZeptoBit |
 | [<img src="previews/STR-BRK-003.png" width="64" alt="Enlarge CAD view of BRK-001 steel motor mount">](previews/STR-BRK-003.png) | [STR-BRK-003](#str-brk-003) | BRK-001 steel motor mount | 2 | Existing stock | — |
 | [<img src="previews/STR-BRK-004.png" width="64" alt="Enlarge CAD view of ZeptoBit A1001 filed support ledge">](previews/STR-BRK-004.png) | [STR-BRK-004](#str-brk-004) | ZeptoBit A1001 filed support ledge | 26 | Buy and modify | ZeptoBit |
@@ -89,7 +89,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/STR-EXT-002.png" width="64" alt="Enlarge CAD view of T4040-C frame rail, 420 mm">](previews/STR-EXT-002.png) | [STR-EXT-002](#str-ext-002) | T4040-C frame rail, 420 mm | 8 | Buy | ZeptoBit |
 | [<img src="previews/STR-EXT-003.png" width="64" alt="Enlarge CAD view of T2040-C lower H crossrail, physical stock 500 mm">](previews/STR-EXT-003.png) | [STR-EXT-003](#str-ext-003) | T2040-C lower H crossrail, physical stock 500 mm | 1 | Existing stock | — |
 | [<img src="previews/STR-EXT-004.png" width="64" alt="Enlarge CAD view of T2020-C moving radial rail, 420 mm finished">](previews/STR-EXT-004.png) | [STR-EXT-004](#str-ext-004) | T2020-C moving radial rail, 420 mm finished | 1 | Buy and cut | ZeptoBit |
-| [<img src="previews/STR-EXT-005.png" width="64" alt="Enlarge CAD view of T2020-C support rail, 420 mm">](previews/STR-EXT-005.png) | [STR-EXT-005](#str-ext-005) | T2020-C support rail, 420 mm | 4 | Buy | ZeptoBit |
+| [<img src="previews/STR-EXT-005.png" width="64" alt="Enlarge CAD view of T2020-C support rail, 420 mm">](previews/STR-EXT-005.png) | [STR-EXT-005](#str-ext-005) | T2020-C support rail, 420 mm | 5 | Buy | ZeptoBit |
 | [<img src="previews/STR-EXT-006.png" width="64" alt="Enlarge CAD view of T2040-C front panel crossrail, 420 mm">](previews/STR-EXT-006.png) | [STR-EXT-006](#str-ext-006) | T2040-C front panel crossrail, 420 mm | 1 | Buy | ZeptoBit |
 | [<img src="previews/STR-GRD-001.png" width="64" alt="Enlarge CAD view of Removable platter splash skirt">](previews/STR-GRD-001.png) | [STR-GRD-001](#str-grd-001) | Removable platter splash skirt | 1 | Print | — |
 | [<img src="previews/STR-MNT-001.png" width="64" alt="Enlarge CAD view of HR5-T13 H upper guide and switch mount">](previews/STR-MNT-001.png) | [STR-MNT-001](#str-mnt-001) | HR5-T13 H upper guide and switch mount | 1 | Print | — |
@@ -356,25 +356,27 @@ Editable Fusion v2 envelope of the microscope ring light, with a dark housing, s
 
 #### ELE-LGT-002
 
-**Line laser module** · Electronics · Physical build
+**Line laser module** · Electronics · Assembly model
 
-Projects a vertical line on the workpiece. Manufacturer and model are unidentified.
+Installed module projects a vertical line onto the workpiece and points toward the tool head. Manufacturer, model, mounting details and supply are unidentified.
 
-**Quantity per build** · 1 (Installed configuration)
+**Quantity per build** · 1 (CAD placements)
 
 **How to obtain** · To determine
 
-**Used in** · <a name="ele-lgt-002-001"></a>[ELE-LGT-002-001](../wiring/connections.md#ele-lgt-002-001)
+**Used in** · <a name="ele-lgt-002-001"></a>[ELE-LGT-002-001](../cad/placement-index.md#ele-lgt-002-001)
 
 **Wiring diagram** · [ELE-LGT-002-001](../wiring/diagram.svg#locate-device-ELE-LGT-002-001)
 
-Assembly placement and standalone geometry are unavailable.
+**Archived CAD file** · `hardware/cad/models/ELE-LGT-002.step` · [CAD access](../cad/README.md)
+
+Fusion v43 places an explicitly approximate Ø12 × 35 mm cylindrical envelope on the left-side support rail. Its illustrative axis points toward the saved rounded cutting-loop position. Envelope dimensions, mounting height, exact bracket pose, retention and optical aim require a lab check; this is not a measured module model.
 
 **Materials and fixing sets**
 
-- Laser support rail. One 20 × 20 mm extrusion. The cut length is unknown.
-- Laser rail end brackets. Four 90° angle brackets secure the rail in the same arrangement as the overhead camera rail. Bracket models and fasteners are unidentified.
-- Laser mounting bracket. One additional 90° bracket carries the laser on the side of the rail. Its dimensions and fixings are unknown.
+- Laser support rail. One 20 × 20 mm extrusion at the centre of the left frame face, viewed from the power-button panel. CAD uses the 420 mm frame gap as its nominal length; actual cut length is unknown.
+- Laser rail end brackets. Four 90° end angles, represented by the same A1001 definition as the overhead camera rail. The actual bracket models and fasteners remain unidentified.
+- Laser mounting bracket. One 90° side angle near midheight, represented by A1001 geometry in an approximate pose. Actual bracket dimensions, laser retention and fixings remain unknown.
 
 [machine/as-built.md#line-laser](../../machine/as-built.md#line-laser)
 
@@ -1875,13 +1877,13 @@ Standalone geometry unavailable.
 
 <img src="previews/STR-BRK-001.png" width="240" alt="CAD view of ZeptoBit A1001 cast angle">
 
-20-series external angle for a 6 mm slot. Six top frame braces and four PSU angles use this design. Four overhead camera rail angles use representative A1001 geometry. The fitted camera angle casting and hardware remain to be identified.
+20-series external angle for a 6 mm slot. Six top frame braces and four PSU angles use this design. Four overhead camera rail angles and five laser support angles use representative A1001 geometry. The fitted camera and laser angle castings and hardware remain to be identified.
 
-**Quantity per build** · 47 (CAD placements)
+**Quantity per build** · 52 (CAD placements)
 
 **How to obtain** · Buy
 
-**Used in** · <a name="str-brk-001-001"></a>[STR-BRK-001-001](../cad/placement-index.md#str-brk-001-001) · <a name="str-brk-001-002"></a>[STR-BRK-001-002](../cad/placement-index.md#str-brk-001-002) · <a name="str-brk-001-003"></a>[STR-BRK-001-003](../cad/placement-index.md#str-brk-001-003) · <a name="str-brk-001-004"></a>[STR-BRK-001-004](../cad/placement-index.md#str-brk-001-004) · <a name="str-brk-001-005"></a>[STR-BRK-001-005](../cad/placement-index.md#str-brk-001-005) · <a name="str-brk-001-006"></a>[STR-BRK-001-006](../cad/placement-index.md#str-brk-001-006) · <a name="str-brk-001-007"></a>[STR-BRK-001-007](../cad/placement-index.md#str-brk-001-007) · <a name="str-brk-001-008"></a>[STR-BRK-001-008](../cad/placement-index.md#str-brk-001-008) · <a name="str-brk-001-009"></a>[STR-BRK-001-009](../cad/placement-index.md#str-brk-001-009) · <a name="str-brk-001-010"></a>[STR-BRK-001-010](../cad/placement-index.md#str-brk-001-010) · <a name="str-brk-001-011"></a>[STR-BRK-001-011](../cad/placement-index.md#str-brk-001-011) · <a name="str-brk-001-012"></a>[STR-BRK-001-012](../cad/placement-index.md#str-brk-001-012) · <a name="str-brk-001-013"></a>[STR-BRK-001-013](../cad/placement-index.md#str-brk-001-013) · <a name="str-brk-001-014"></a>[STR-BRK-001-014](../cad/placement-index.md#str-brk-001-014) · <a name="str-brk-001-015"></a>[STR-BRK-001-015](../cad/placement-index.md#str-brk-001-015) · <a name="str-brk-001-016"></a>[STR-BRK-001-016](../cad/placement-index.md#str-brk-001-016) · <a name="str-brk-001-017"></a>[STR-BRK-001-017](../cad/placement-index.md#str-brk-001-017) · <a name="str-brk-001-018"></a>[STR-BRK-001-018](../cad/placement-index.md#str-brk-001-018) · <a name="str-brk-001-019"></a>[STR-BRK-001-019](../cad/placement-index.md#str-brk-001-019) · <a name="str-brk-001-020"></a>[STR-BRK-001-020](../cad/placement-index.md#str-brk-001-020) · <a name="str-brk-001-021"></a>[STR-BRK-001-021](../cad/placement-index.md#str-brk-001-021) · <a name="str-brk-001-022"></a>[STR-BRK-001-022](../cad/placement-index.md#str-brk-001-022) · <a name="str-brk-001-023"></a>[STR-BRK-001-023](../cad/placement-index.md#str-brk-001-023) · <a name="str-brk-001-024"></a>[STR-BRK-001-024](../cad/placement-index.md#str-brk-001-024) · <a name="str-brk-001-025"></a>[STR-BRK-001-025](../cad/placement-index.md#str-brk-001-025) · <a name="str-brk-001-026"></a>[STR-BRK-001-026](../cad/placement-index.md#str-brk-001-026) · <a name="str-brk-001-027"></a>[STR-BRK-001-027](../cad/placement-index.md#str-brk-001-027) · <a name="str-brk-001-028"></a>[STR-BRK-001-028](../cad/placement-index.md#str-brk-001-028) · <a name="str-brk-001-029"></a>[STR-BRK-001-029](../cad/placement-index.md#str-brk-001-029) · <a name="str-brk-001-030"></a>[STR-BRK-001-030](../cad/placement-index.md#str-brk-001-030) · <a name="str-brk-001-031"></a>[STR-BRK-001-031](../cad/placement-index.md#str-brk-001-031) · <a name="str-brk-001-032"></a>[STR-BRK-001-032](../cad/placement-index.md#str-brk-001-032) · <a name="str-brk-001-033"></a>[STR-BRK-001-033](../cad/placement-index.md#str-brk-001-033) · <a name="str-brk-001-034"></a>[STR-BRK-001-034](../cad/placement-index.md#str-brk-001-034) · <a name="str-brk-001-035"></a>[STR-BRK-001-035](../cad/placement-index.md#str-brk-001-035) · <a name="str-brk-001-036"></a>[STR-BRK-001-036](../cad/placement-index.md#str-brk-001-036) · <a name="str-brk-001-037"></a>[STR-BRK-001-037](../cad/placement-index.md#str-brk-001-037) · <a name="str-brk-001-038"></a>[STR-BRK-001-038](../cad/placement-index.md#str-brk-001-038) · <a name="str-brk-001-039"></a>[STR-BRK-001-039](../cad/placement-index.md#str-brk-001-039) · <a name="str-brk-001-040"></a>[STR-BRK-001-040](../cad/placement-index.md#str-brk-001-040) · <a name="str-brk-001-041"></a>[STR-BRK-001-041](../cad/placement-index.md#str-brk-001-041) · <a name="str-brk-001-042"></a>[STR-BRK-001-042](../cad/placement-index.md#str-brk-001-042) · <a name="str-brk-001-043"></a>[STR-BRK-001-043](../cad/placement-index.md#str-brk-001-043) · <a name="str-brk-001-044"></a>[STR-BRK-001-044](../cad/placement-index.md#str-brk-001-044) · <a name="str-brk-001-045"></a>[STR-BRK-001-045](../cad/placement-index.md#str-brk-001-045) · <a name="str-brk-001-046"></a>[STR-BRK-001-046](../cad/placement-index.md#str-brk-001-046) · <a name="str-brk-001-047"></a>[STR-BRK-001-047](../cad/placement-index.md#str-brk-001-047)
+**Used in** · <a name="str-brk-001-001"></a>[STR-BRK-001-001](../cad/placement-index.md#str-brk-001-001) · <a name="str-brk-001-002"></a>[STR-BRK-001-002](../cad/placement-index.md#str-brk-001-002) · <a name="str-brk-001-003"></a>[STR-BRK-001-003](../cad/placement-index.md#str-brk-001-003) · <a name="str-brk-001-004"></a>[STR-BRK-001-004](../cad/placement-index.md#str-brk-001-004) · <a name="str-brk-001-005"></a>[STR-BRK-001-005](../cad/placement-index.md#str-brk-001-005) · <a name="str-brk-001-006"></a>[STR-BRK-001-006](../cad/placement-index.md#str-brk-001-006) · <a name="str-brk-001-007"></a>[STR-BRK-001-007](../cad/placement-index.md#str-brk-001-007) · <a name="str-brk-001-008"></a>[STR-BRK-001-008](../cad/placement-index.md#str-brk-001-008) · <a name="str-brk-001-009"></a>[STR-BRK-001-009](../cad/placement-index.md#str-brk-001-009) · <a name="str-brk-001-010"></a>[STR-BRK-001-010](../cad/placement-index.md#str-brk-001-010) · <a name="str-brk-001-011"></a>[STR-BRK-001-011](../cad/placement-index.md#str-brk-001-011) · <a name="str-brk-001-012"></a>[STR-BRK-001-012](../cad/placement-index.md#str-brk-001-012) · <a name="str-brk-001-013"></a>[STR-BRK-001-013](../cad/placement-index.md#str-brk-001-013) · <a name="str-brk-001-014"></a>[STR-BRK-001-014](../cad/placement-index.md#str-brk-001-014) · <a name="str-brk-001-015"></a>[STR-BRK-001-015](../cad/placement-index.md#str-brk-001-015) · <a name="str-brk-001-016"></a>[STR-BRK-001-016](../cad/placement-index.md#str-brk-001-016) · <a name="str-brk-001-017"></a>[STR-BRK-001-017](../cad/placement-index.md#str-brk-001-017) · <a name="str-brk-001-018"></a>[STR-BRK-001-018](../cad/placement-index.md#str-brk-001-018) · <a name="str-brk-001-019"></a>[STR-BRK-001-019](../cad/placement-index.md#str-brk-001-019) · <a name="str-brk-001-020"></a>[STR-BRK-001-020](../cad/placement-index.md#str-brk-001-020) · <a name="str-brk-001-021"></a>[STR-BRK-001-021](../cad/placement-index.md#str-brk-001-021) · <a name="str-brk-001-022"></a>[STR-BRK-001-022](../cad/placement-index.md#str-brk-001-022) · <a name="str-brk-001-023"></a>[STR-BRK-001-023](../cad/placement-index.md#str-brk-001-023) · <a name="str-brk-001-024"></a>[STR-BRK-001-024](../cad/placement-index.md#str-brk-001-024) · <a name="str-brk-001-025"></a>[STR-BRK-001-025](../cad/placement-index.md#str-brk-001-025) · <a name="str-brk-001-026"></a>[STR-BRK-001-026](../cad/placement-index.md#str-brk-001-026) · <a name="str-brk-001-027"></a>[STR-BRK-001-027](../cad/placement-index.md#str-brk-001-027) · <a name="str-brk-001-028"></a>[STR-BRK-001-028](../cad/placement-index.md#str-brk-001-028) · <a name="str-brk-001-029"></a>[STR-BRK-001-029](../cad/placement-index.md#str-brk-001-029) · <a name="str-brk-001-030"></a>[STR-BRK-001-030](../cad/placement-index.md#str-brk-001-030) · <a name="str-brk-001-031"></a>[STR-BRK-001-031](../cad/placement-index.md#str-brk-001-031) · <a name="str-brk-001-032"></a>[STR-BRK-001-032](../cad/placement-index.md#str-brk-001-032) · <a name="str-brk-001-033"></a>[STR-BRK-001-033](../cad/placement-index.md#str-brk-001-033) · <a name="str-brk-001-034"></a>[STR-BRK-001-034](../cad/placement-index.md#str-brk-001-034) · <a name="str-brk-001-035"></a>[STR-BRK-001-035](../cad/placement-index.md#str-brk-001-035) · <a name="str-brk-001-036"></a>[STR-BRK-001-036](../cad/placement-index.md#str-brk-001-036) · <a name="str-brk-001-037"></a>[STR-BRK-001-037](../cad/placement-index.md#str-brk-001-037) · <a name="str-brk-001-038"></a>[STR-BRK-001-038](../cad/placement-index.md#str-brk-001-038) · <a name="str-brk-001-039"></a>[STR-BRK-001-039](../cad/placement-index.md#str-brk-001-039) · <a name="str-brk-001-040"></a>[STR-BRK-001-040](../cad/placement-index.md#str-brk-001-040) · <a name="str-brk-001-041"></a>[STR-BRK-001-041](../cad/placement-index.md#str-brk-001-041) · <a name="str-brk-001-042"></a>[STR-BRK-001-042](../cad/placement-index.md#str-brk-001-042) · <a name="str-brk-001-043"></a>[STR-BRK-001-043](../cad/placement-index.md#str-brk-001-043) · <a name="str-brk-001-044"></a>[STR-BRK-001-044](../cad/placement-index.md#str-brk-001-044) · <a name="str-brk-001-045"></a>[STR-BRK-001-045](../cad/placement-index.md#str-brk-001-045) · <a name="str-brk-001-046"></a>[STR-BRK-001-046](../cad/placement-index.md#str-brk-001-046) · <a name="str-brk-001-047"></a>[STR-BRK-001-047](../cad/placement-index.md#str-brk-001-047) · <a name="str-brk-001-048"></a>[STR-BRK-001-048](../cad/placement-index.md#str-brk-001-048) · <a name="str-brk-001-049"></a>[STR-BRK-001-049](../cad/placement-index.md#str-brk-001-049) · <a name="str-brk-001-050"></a>[STR-BRK-001-050](../cad/placement-index.md#str-brk-001-050) · <a name="str-brk-001-051"></a>[STR-BRK-001-051](../cad/placement-index.md#str-brk-001-051) · <a name="str-brk-001-052"></a>[STR-BRK-001-052](../cad/placement-index.md#str-brk-001-052)
 
 **Builder files** · [STEP](downloads/structure/STR-BRK-001.step)
 
@@ -1896,6 +1898,8 @@ Cloud-reopened v2 common cast angle reference. Gussets and slots are modeled. Ca
 **Materials and fixing sets**
 
 - External 90-degree extrusion angle (`A1001`). 6 mm slots. The H-support variant uses the same angle with the ledge filed.
+- Laser rail end brackets. Four 90° end angles, represented by the same A1001 definition as the overhead camera rail. The actual bracket models and fasteners remain unidentified.
+- Laser mounting bracket. One 90° side angle near midheight, represented by A1001 geometry in an approximate pose. Actual bracket dimensions, laser retention and fixings remain unknown.
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 
@@ -2130,13 +2134,13 @@ Isolated geometry from the Fusion assembly.
 
 <img src="previews/STR-EXT-005.png" width="240" alt="CAD view of T2020-C support rail, 420 mm">
 
-20 × 20 mm profile, 420 mm modelled length. Three supports sit under the platter drive. A fourth spans the top side rails for the MakerBot camera. End machining determines interchangeability.
+20 × 20 mm profile, 420 mm modelled length. Three supports sit under the platter drive; one spans the top side rails for the MakerBot camera; one stands at the centre of the left frame face for the line laser. The laser rail length follows the nominal frame gap and is not a measured cut length. End machining determines interchangeability.
 
-**Quantity per build** · 4 (CAD placements)
+**Quantity per build** · 5 (CAD placements)
 
 **How to obtain** · Buy
 
-**Used in** · <a name="str-ext-005-001"></a>[STR-EXT-005-001](../cad/placement-index.md#str-ext-005-001) · <a name="str-ext-005-002"></a>[STR-EXT-005-002](../cad/placement-index.md#str-ext-005-002) · <a name="str-ext-005-003"></a>[STR-EXT-005-003](../cad/placement-index.md#str-ext-005-003) · <a name="str-ext-005-004"></a>[STR-EXT-005-004](../cad/placement-index.md#str-ext-005-004)
+**Used in** · <a name="str-ext-005-001"></a>[STR-EXT-005-001](../cad/placement-index.md#str-ext-005-001) · <a name="str-ext-005-002"></a>[STR-EXT-005-002](../cad/placement-index.md#str-ext-005-002) · <a name="str-ext-005-003"></a>[STR-EXT-005-003](../cad/placement-index.md#str-ext-005-003) · <a name="str-ext-005-004"></a>[STR-EXT-005-004](../cad/placement-index.md#str-ext-005-004) · <a name="str-ext-005-005"></a>[STR-EXT-005-005](../cad/placement-index.md#str-ext-005-005)
 
 **Wiring diagram** · [STR-EXT-005-001](../wiring/diagram.svg#locate-device-STR-EXT-005-001)
 
@@ -2148,7 +2152,8 @@ Isolated geometry from the Fusion assembly.
 
 **Materials and fixing sets**
 
-- 420 mm platter support and overhead camera rails (`T2020-C-420`). 20 × 20 mm, 420 mm finished length.
+- 420 mm platter support, overhead camera and vertical laser rails (`T2020-C-420`). 20 × 20 mm, 420 mm modelled length. The laser rail reuses this geometry because its nominal frame gap is 420 mm; confirm its actual cut length and end machining.
+- Laser support rail. One 20 × 20 mm extrusion at the centre of the left frame face, viewed from the power-button panel. CAD uses the 420 mm frame gap as its nominal length; actual cut length is unknown.
 
 [hardware/cad/placements.csv](../cad/placements.csv)
 

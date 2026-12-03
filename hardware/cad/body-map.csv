@@ -817,3 +817,10 @@ electronics,FrikkBot - Electronics:1+ELE-LGT-001 - Temporary microscope ring lig
 electronics,FrikkBot - Electronics:1+ELE-LGT-001 - Temporary microscope ring light - reference envelope:1,Downward light face - envelope,yes,ELE-LGT-001-001,,
 electronics,FrikkBot - Electronics:1+REF Camera rail work light straps:1,Ring side strap - representative route,yes,,CAD-REF-064-001,"Representative strap routes around the work light and upper camera rail. Strap dimensions, spacing and routing await measurement."
 electronics,FrikkBot - Electronics:1+REF Camera rail work light straps:1,Housing side strap - representative route,yes,,CAD-REF-064-001,"Representative strap routes around the work light and upper camera rail. Strap dimensions, spacing and routing await measurement."
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+T2020 overhead camera rail:2,T2020 electronics support 420 mm,yes,STR-EXT-005-005,,
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+Camera rail 90 degree angle - representative A1001:5,Body1,yes,STR-BRK-001-048,,
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+Camera rail 90 degree angle - representative A1001:6,Body1,yes,STR-BRK-001-049,,
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+Camera rail 90 degree angle - representative A1001:7,Body1,yes,STR-BRK-001-050,,
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+Camera rail 90 degree angle - representative A1001:8,Body1,yes,STR-BRK-001-051,,
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+Camera rail 90 degree angle - representative A1001:9,Body1,yes,STR-BRK-001-052,,
+electronics,FrikkBot - Electronics:1+Line laser - left frame centre - nominal installed layout:1+ELE-LGT-002 line laser - APPROXIMATE 12x35 mm envelope:1,Line laser 12 x 35 mm APPROXIMATE envelope - aim toward tool,yes,ELE-LGT-002-001,,

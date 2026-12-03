@@ -32,6 +32,14 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 
 **Selected bodies** · `Dark ring housing and lateral cable outlet` · `Downward light face - envelope`
 
+### ELE-LGT-002-001
+
+**Line laser, approximate Ø12 × 35 mm envelope** · [Model ELE-LGT-002](../parts/catalog.md#ele-lgt-002) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `ELE-LGT-002 line laser - APPROXIMATE 12x35 mm envelope:1`
+
+**Selected body** · `Line laser 12 x 35 mm APPROXIMATE envelope - aim toward tool`
+
 ### ELE-SWI-001-001
 
 **KCD4 mains rocker switch** · [Model ELE-SWI-001](../parts/catalog.md#ele-swi-001) · [Open assembly][fusion]
@@ -260,6 +268,46 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 
 **Selected body** · `Body1`
 
+### STR-BRK-001-048
+
+**Laser rail lower end angle, negative Y (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `Camera rail 90 degree angle - representative A1001:5`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-049
+
+**Laser rail lower end angle, positive Y (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `Camera rail 90 degree angle - representative A1001:6`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-050
+
+**Laser rail upper end angle, negative Y (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `Camera rail 90 degree angle - representative A1001:7`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-051
+
+**Laser rail upper end angle, positive Y (representative A1001)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `Camera rail 90 degree angle - representative A1001:8`
+
+**Selected body** · `Body1`
+
+### STR-BRK-001-052
+
+**Laser side mounting angle (representative A1001, approximate pose)** · [Model STR-BRK-001](../parts/catalog.md#str-brk-001) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `Camera rail 90 degree angle - representative A1001:9`
+
+**Selected body** · `Body1`
+
 ### STR-BRK-004-025
 
 **ZeptoBit A1001 filed support ledge** · [Model STR-BRK-004](../parts/catalog.md#str-brk-004) · [Open assembly][fusion]
@@ -281,6 +329,14 @@ Find a full tag here, open the [frikkbot assembly][fusion] and select that tag u
 **Overhead MakerBot camera crossrail, T2020 × 420 mm** · [Model STR-EXT-005](../parts/catalog.md#str-ext-005) · [Open assembly][fusion]
 
 **Browser path** · `FrikkBot - Electronics:1` › `Overhead MakerBot camera crossrail:1` › `T2020 overhead camera rail:1`
+
+**Selected body** · `T2020 electronics support 420 mm`
+
+### STR-EXT-005-005
+
+**Left-side vertical line-laser rail, T2020 × 420 mm nominal** · [Model STR-EXT-005](../parts/catalog.md#str-ext-005) · [Open assembly][fusion]
+
+**Browser path** · `FrikkBot - Electronics:1` › `Line laser - left frame centre - nominal installed layout:1` › `T2020 overhead camera rail:2`
 
 **Selected body** · `T2020 electronics support 420 mm`
 

@@ -5,7 +5,7 @@ frikkbot is a research machine with a rotating platter. The tool moves up and do
 [Try the simulator](docs/local-setup.md) · [Connect to the machine](software/access/README.md) · [Write an experiment](software/machine/README.md#use-the-python-client) · [Contribute](docs/README.md#contribute)
 
 <p align="center">
-  <a href="hardware/assembly/README.md"><img src="docs/images/frikkbot.png" width="360" alt="frikkbot’s aluminum frame holds a black rotating platter, the radial tool rail, and a downward-facing camera surrounded by a ring light on the upper beam"></a>
+  <a href="hardware/assembly/README.md"><img src="docs/images/frikkbot.png" width="360" alt="frikkbot with a black platter, a camera and ring light overhead, and a line laser on the left upright aimed toward the tool head"></a>
 </p>
 
 ## How the repository fits together

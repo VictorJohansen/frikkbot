@@ -30,10 +30,7 @@
     "SEN-LIM-001-002",
     "STR-EXT-005-001",
     "ELE-LGT-001-001",
-    {
-      "id": "ELE-LGT-002-001",
-      "model": "ELE-LGT-002"
-    },
+    "ELE-LGT-002-001",
     "SEN-CAM-001-001",
     "PWR-SUP-001-001",
     {
