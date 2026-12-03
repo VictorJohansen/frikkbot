@@ -16,3 +16,9 @@ This is the documented configuration of the lab frikkbot. The [CAD assembly](../
 The MakerBot camera (`SEN-CAM-001-001`) points down from the CAM-M02 mount at the center of the upper camera rail (`STR-EXT-005-004`). The ring light is strapped to that rail around the camera, facing down. The OAK-D Pro corner mount (`STR-MNT-017-001`) has a drilled opening for its USB-C splitter. The splitter takes data from the Pi and additional power from a lead whose source is unidentified. [Camera connections](../hardware/wiring/connections.md#cables)
 
 The [frame measurements](frame-measurements.json) give the axis scales and offsets for this setup. The recorded theta zero is valid only for its original controller reference. Use the [machine evidence log](evidence/README.md) to find subsequent modifications and corrections.
+
+## Line laser
+
+A 20 × 20 mm extrusion spans the upper and lower horizontal frame members. Its ends use the same four-angle arrangement as the MakerBot camera rail. A separate 90° bracket on the side, near the midpoint, holds the line laser. The laser projects a vertical line onto the workpiece. Its power source and connector are unknown.
+
+The [laser catalog entry](../hardware/parts/catalog.md#ele-lgt-002) lists the mounting hardware. The installed module is [`ELE-LGT-002-001`](../hardware/wiring/connections.md#ele-lgt-002-001). The rail, mount and laser do not yet have placements in the Fusion assembly.

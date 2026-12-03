@@ -217,7 +217,7 @@
       "description": "Plug-in stepper-driver carrier marked BT7221A. This marking identifies the carrier. The driver IC model is unknown.",
       "ports": {
         "pins": {
-          "label": "Carrier pins into board driver socket"
+          "label": "Carrier pins"
         }
       }
     },
@@ -341,7 +341,7 @@
       "description": "Fabricated MakerBot camera harness with a USB-A host plug. Looking into its mating face with the white tongue below, S1–S4 run left to right and correspond to USB pins 4, 3, 2 and 1.",
       "ports": {
         "mating-face": {
-          "label": "Retained USB-A plug",
+          "label": "USB-A plug",
           "connector_type": "USB 2.0 Type-A plug",
           "terminals": [
             "1",
@@ -374,7 +374,7 @@
       "description": "Dell 9430J compact 65 W USB-C GaN adapter. The three-pin IEC 60320 C6 inlet accepts a C5 cord connector. Rated USB-C output profiles are 5, 9, 15 and 20 V.",
       "ports": {
         "AC": {
-          "label": "C6 inlet (C5 cord)",
+          "label": "C6 inlet",
           "connector_type": "IEC 60320 C6",
           "terminals": [
             "L",
@@ -414,7 +414,7 @@
       "description": "Conductive T-slot extrusion. PE identifies the bolted ring-lug attachment when this rail is used for bonding. The wiring record identifies the fitted placement.",
       "terminals": {
         "PE": {
-          "label": "Ring lug at rail bolt"
+          "label": "Bonding bolt"
         }
       }
     },
@@ -422,7 +422,7 @@
       "description": "Luxonis OAK Y adapter. The data and auxiliary power inputs feed a fixed lead ending in a USB-C plug for the camera.",
       "ports": {
         "DATA": {
-          "label": "Host data · USB symbol",
+          "label": "Data · USB symbol",
           "connector_type": "USB Type-C receptacle"
         },
         "AUX": {
@@ -434,6 +434,9 @@
         "https://github.com/luxonis/oak-hardware/tree/0df22b26389f14305365ea69a5eaf1f9565bb56a/DM6010_Y-adapter",
         "https://shop.luxonis.com/products/oak-y-adapter"
       ]
+    },
+    "ELE-LGT-002": {
+      "description": "Line laser module. Its electrical connector and supply rating are unknown."
     }
   }
 }

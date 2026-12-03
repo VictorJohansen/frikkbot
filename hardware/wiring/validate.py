@@ -242,9 +242,10 @@ def device_interfaces(entries, interfaces, placement_models, model_tags):
                 raise ValueError(f"{where}: unknown placement {tag!r} in placements.csv")
             model = placement_models[tag]
         else:
-            fields(entry, where, {"id", "model", "label"}, {"id", "model", "label"})
+            fields(entry, where, {"id", "model", "label"}, {"id", "model"})
             tag = text(entry["id"], f"{where}.id")
-            text(entry["label"], f"{where}.label")
+            if "label" in entry:
+                text(entry["label"], f"{where}.label")
             model = text(entry["model"], f"{where}.model")
             if tag in placement_models:
                 raise ValueError(f"{where}.id: {tag!r} already identifies a CAD placement; reference it by tag")
@@ -363,7 +364,9 @@ def csv_index(path, key, *columns):
 def repository_inputs(root, *, interfaces=None):
     """Load a consistent, validated set of records, optionally testing a candidate interface edit."""
     root = Path(root) / "hardware"
-    tags = csv_index(root / "parts/parts-list.csv", "model_tag").keys()
+    catalog = csv_index(root / "parts/parts-list.csv", "model_tag", "part")
+    model_names = {tag: text(row["part"], f"parts-list.csv: {tag} part") for tag, row in catalog.items()}
+    tags = model_names.keys()
     rows = csv_index(root / "cad/placements.csv", "placement_tag", "model_tag")
     placements = {}
     for tag, row in rows.items():
@@ -376,7 +379,7 @@ def repository_inputs(root, *, interfaces=None):
     validate_interfaces(interfaces, tags)
     wiring = load_json(root / "wiring/wiring.json")
     validate_wiring(wiring, interfaces, placements, tags)
-    return wiring, interfaces, rows
+    return wiring, interfaces, model_names
 
 
 def validate_repository(root, *, interfaces=None):

@@ -38,3 +38,6 @@ FST-SCR-030,MakerBot camera fitting screws,,Four proposed M1.6 × 16 fixings for
 FST-SCR-002 FST-WSH-006 FST-NUT-003,H 500 mm rail mounting screws,,"16 modeled fixing positions, each with an M5 × 8 screw, 1 mm washer and T6 M5 profile nut."
 WIR-HAR-002,Motor header plug housings,,One four-position controller housing per motor lead. XH is a candidate series. Pitch and keying are unconfirmed.
 WIR-HAR-003,Home sensor plug housings,,"One three-position controller housing per home-switch harness, with two contacts populated. Series and pin order are unconfirmed."
+ELE-LGT-002,Laser support rail,,One 20 × 20 mm extrusion. The cut length is unknown.
+ELE-LGT-002,Laser rail end brackets,,Four 90° angle brackets secure the rail in the same arrangement as the overhead camera rail. Bracket models and fasteners are unidentified.
+ELE-LGT-002,Laser mounting bracket,,One additional 90° bracket carries the laser on the side of the rail. Its dimensions and fixings are unknown.

@@ -44,17 +44,14 @@ def untraced_landing(components, references, source):
     return {"component": reference, "terminal": marker}
 
 
-def atlas_circuit(wiring, interfaces, placements):
+def atlas_circuit(wiring, interfaces, model_names):
     components = deepcopy(wiring.get("boundaries", {}))
     for device in wiring["devices"]:
-        if isinstance(device, str):
-            tag = device
-            placement = placements[tag]
-            model, label = placement["model_tag"], placement.get("part") or tag
-        else:
-            tag, model, label = device["id"], device["model"], device["label"]
+        tag = device if isinstance(device, str) else device["id"]
+        model = tag.rsplit("-", 1)[0]
         interface = interfaces["models"][model]
-        components[tag] = {"label": label, **deepcopy({k: v for k, v in interface.items() if k != "sources"})}
+        components[tag] = {k: deepcopy(v) for k, v in interface.items() if k != "sources"}
+        components[tag]["label"] = model_names[model]
     topology = {}
     for kind in ("cables", "wires"):
         topology[kind] = {
@@ -390,14 +387,14 @@ def connection_guide(circuit, wiring):
         lines.extend(["", "## Evidence", ""])
         for (scope, source), number in observations.items():
             lines.append(f'- <a id="evidence-{number}"></a>**{number}.** {cell(scope)} {source_link(source)}')
-    lines.extend(["", "Generated with `just wiring` from [the wiring record](wiring.json) "
-                  "and [model interfaces](../parts/interfaces.json).", ""])
+    lines.extend(["", "Generated with `just wiring` from the [wiring record](wiring.json), "
+                  "[model interfaces](../parts/interfaces.json) and [part names](../parts/parts-list.csv).", ""])
     return "\n".join(lines)
 
 
 def render(root, *, check=False):
-    wiring, interfaces, placements = repository_inputs(root)
-    circuit = atlas_circuit(wiring, interfaces, placements)
+    wiring, interfaces, model_names = repository_inputs(root)
+    circuit = atlas_circuit(wiring, interfaces, model_names)
     diagram = link_tag_labels(render_plug_in_diagram(circuit, wiring.get("plug_ins", {})),
                               circuit.components, wiring.get("cables", {}))
     outputs = {

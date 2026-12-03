@@ -9,7 +9,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from test_validate import BOARD, CONTROL, DRIVER, LEAD, RADIAL, SWITCH, TAGS, fixture
+from test_validate import BOARD, CONTROL, DRIVER, LEAD, MODEL_NAMES, RADIAL, SWITCH, fixture
 
 
 @unittest.skipUnless(importlib.util.find_spec("wiring_atlas"), "requires the pinned wiring environment")
@@ -72,7 +72,8 @@ class RenderTests(unittest.TestCase):
         rack = LEAD + "-001"
         interfaces["models"][LEAD] = {"kind": "rack", "terminals": {pin: {} for pin in ("1", "2", "3")}}
         wiring["devices"].append({"id": rack, "model": LEAD, "label": "Earth rack"})
-        placements = {CONTROL: {"model_tag": BOARD}, RADIAL: {"model_tag": SWITCH}}
+        model_names = {**MODEL_NAMES, LEAD: "Earth rack"}
+
         def pin(position, side):
             return {"component": rack, "terminal": position, "side": side}
         wiring["wires"] = {
@@ -83,7 +84,7 @@ class RenderTests(unittest.TestCase):
             "wire-23": {"ends": [pin("2", "b"), pin("3", "b")]},
         }
 
-        circuit = atlas_circuit(wiring, interfaces, placements)
+        circuit = atlas_circuit(wiring, interfaces, model_names)
         svg = ElementTree.fromstring(render_svg(circuit))
         group = svg.find(f".//*[@data-component-id='{rack}']")
         self.assertEqual({(pin.get("data-side"), pin.get("data-terminal-id"))
@@ -104,8 +105,7 @@ class RenderTests(unittest.TestCase):
         from wiring_atlas import ComponentEndpoint, PortEndpoint, auto_route
 
         interfaces, wiring = fixture()
-        placements = {CONTROL: {"model_tag": BOARD, "part": "Supply"},
-                      RADIAL: {"model_tag": SWITCH, "part": "Charger"}}
+        model_names = {**MODEL_NAMES, BOARD: "Supply", SWITCH: "Charger"}
         cable = wiring["cables"]["harness"]
         cable["colors"] = ["black"]
         for destination, expected_end, style in [
@@ -118,14 +118,14 @@ class RenderTests(unittest.TestCase):
                     "cable": "harness", "colors": ["brown"],
                     "ends": [destination, {"component": CONTROL, "terminal": "X1"}],
                 }}
-                circuit = atlas_circuit(wiring, interfaces, placements)
+                circuit = atlas_circuit(wiring, interfaces, model_names)
                 self.assertEqual(circuit.wires["power"].ends[0], expected_end)
                 unknown, traced = auto_route(circuit).wires["power"]
                 self.assertFalse(unknown)
                 self.assertTrue(traced)
 
                 with tempfile.TemporaryDirectory() as temp, patch(
-                    "render.repository_inputs", return_value=(wiring, interfaces, placements)
+                    "render.repository_inputs", return_value=(wiring, interfaces, model_names)
                 ):
                     root = Path(temp)
                     folder = root / "hardware/wiring"
@@ -158,8 +158,7 @@ class RenderTests(unittest.TestCase):
         screws = {f"T{number}": {} for number in range(1, 10)}
         interfaces["models"]["PWR-PSU-001"] = {"terminals": screws}
         wiring["devices"].append(psu)
-        placements = {CONTROL: {"model_tag": BOARD}, RADIAL: {"model_tag": SWITCH},
-                      psu: {"model_tag": "PWR-PSU-001", "part": "Power supply"}}
+        model_names = {**MODEL_NAMES, "PWR-PSU-001": "Power supply"}
         candidates = {"positive": ["T1", "T2", "T3"], "return": ["T4", "T5", "T6"]}
         wiring["wires"] = {
             wire: {"ends": [{"component": psu, "possible_terminals": choices},
@@ -167,7 +166,7 @@ class RenderTests(unittest.TestCase):
             for (wire, choices), controller_pin in zip(candidates.items(), ["X1", "X2"])
         }
 
-        circuit = atlas_circuit(wiring, interfaces, placements)
+        circuit = atlas_circuit(wiring, interfaces, model_names)
         svg = ElementTree.fromstring(render_svg(circuit))
         supply = svg.find(f".//*[@data-component-id='{psu}']")
         self.assertIsNotNone(supply)
@@ -199,7 +198,6 @@ class RenderTests(unittest.TestCase):
         for shared in (False, True):
             with self.subTest(shared=shared), tempfile.TemporaryDirectory() as temp:
                 interfaces, wiring = fixture()
-                placements = {CONTROL: {"model_tag": BOARD}, RADIAL: {"model_tag": SWITCH}}
                 landing = {"component": CONTROL, "terminal": "X1"}
                 wiring["wires"] = {
                     "return": {"ends": [{"component": RADIAL, "terminal": "outer"}, landing]},
@@ -211,7 +209,7 @@ class RenderTests(unittest.TestCase):
                 folder = root / "hardware/wiring"
                 folder.mkdir(parents=True)
                 diagram, table = folder / "diagram.svg", folder / "connections.md"
-                with patch("render.repository_inputs", return_value=(wiring, interfaces, placements)):
+                with patch("render.repository_inputs", return_value=(wiring, interfaces, MODEL_NAMES)):
                     render(root)
                     baseline_svg, baseline_table = diagram.read_bytes(), table.read_text()
                     landing["inferred"] = True
@@ -245,10 +243,9 @@ class RenderTests(unittest.TestCase):
                     {"component": CONTROL, "terminal": "X1"},
                     {"component": RADIAL, "possible_terminals": choices},
                 ]}}
-                placements = {CONTROL: {"model_tag": BOARD}, RADIAL: {"model_tag": SWITCH}}
-                circuit = atlas_circuit(wiring, interfaces, placements)
+                circuit = atlas_circuit(wiring, interfaces, MODEL_NAMES)
                 self.assertEqual(circuit.wires["candidate"].ends[1], expected)
-                self.assertEqual(set(circuit.components), set(placements))
+                self.assertEqual(set(circuit.components), {CONTROL, RADIAL})
                 traced, untraced = auto_route(circuit).wires["candidate"]
                 self.assertTrue(traced)
                 self.assertFalse(untraced)
@@ -268,8 +265,7 @@ class RenderTests(unittest.TestCase):
             "plug": "plug", "socket": {"component": CONTROL, "port": "DRIVER_X"},
             "evidence": [{"scope": "Fitted carrier.", "source": "machine/check.md"}],
         }}
-        placements = {CONTROL: {"model_tag": BOARD}, RADIAL: {"model_tag": SWITCH}}
-        circuit = atlas_circuit(wiring, interfaces, placements)
+        circuit = atlas_circuit(wiring, interfaces, MODEL_NAMES)
         drawing = show_plug_ins(circuit, wiring["plug_ins"])
 
         def linked_svg(circuit):
@@ -293,7 +289,7 @@ class RenderTests(unittest.TestCase):
 
         wiring["wires"] = {"signal": {"ends": [{"component": driver, "terminal": "step"},
                                                {"component": CONTROL, "terminal": "X1"}]}}
-        wired = atlas_circuit(wiring, interfaces, placements)
+        wired = atlas_circuit(wiring, interfaces, MODEL_NAMES)
         svg = linked_svg(wired)
         self.assertIsNotNone(svg.find(".//*[@data-wire-id='signal']"))
         fit = svg.find(f".//*[@data-plug-in-id='{driver}']")
@@ -317,8 +313,6 @@ class RenderTests(unittest.TestCase):
         spare = SWITCH + "-003"
         wiring["devices"].append({"id": spare, "label": "Spare switch", "model": SWITCH})
         wiring["boundaries"] = {"wall": {"label": "Wall", "ports": {"outlet": {}}}}
-        placements = {CONTROL: {"model_tag": BOARD, "part": "Board"},
-                      RADIAL: {"model_tag": SWITCH, "part": "Radial switch"}}
         lead = {"component": RADIAL, "port": "lead"}
         wiring["wires"] = {
             "known": {"cable": "harness", "ends": [{"component": RADIAL, "terminal": "outer"},
@@ -328,7 +322,7 @@ class RenderTests(unittest.TestCase):
             "three": {"ends": [lead, {"component": CONTROL, "terminal": "X2"}]},
         }
         original = deepcopy((interfaces, wiring))
-        circuit = atlas_circuit(wiring, interfaces, placements)
+        circuit = atlas_circuit(wiring, interfaces, MODEL_NAMES)
         self.assertEqual((interfaces, wiring), original)
         leads = circuit.components[RADIAL].ports["lead"].terminals
         self.assertIn("outer", leads)
@@ -339,7 +333,7 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("?1", loose_terminals)
         self.assertEqual(circuit.components[spare].ports["lead"].terminals, ())
         guide = connection_guide(circuit, wiring)
-        self.assertIn("Radial switch (" + RADIAL + ")<br>lead · contact unspecified", guide)
+        self.assertIn("Switch (" + RADIAL + ")<br>lead · contact unspecified", guide)
         self.assertIn("Wall (wall)<br>outlet · contact unspecified", guide)
         self.assertIn("?1 (Printed contact)", guide)
         for terminal in loose_terminals:
@@ -348,7 +342,7 @@ class RenderTests(unittest.TestCase):
         for key in ("one", "two"):
             self.assertIsNotNone(drawing.find(f".//*[@data-wire-id='{key}']"))
         wiring["wires"] = dict(reversed(list(wiring["wires"].items())))
-        again = atlas_circuit(wiring, interfaces, placements)
+        again = atlas_circuit(wiring, interfaces, MODEL_NAMES)
         self.assertEqual(again.wires, circuit.wires)
 
     def test_native_diagram_and_table_keep_partial_landings_and_evidence(self):
@@ -357,7 +351,9 @@ class RenderTests(unittest.TestCase):
         interfaces, wiring = fixture()
         ids = {"board lead": LEAD, "pigtail": LEAD}
         bench = SWITCH + "-003"
-        wiring["devices"].append({"id": bench, "model": SWITCH, "label": "Bench | switch"})
+        wiring["devices"].append({"id": bench, "model": SWITCH, "label": "Legacy bench placement"})
+        spare = SWITCH + "-004"
+        wiring["devices"].append({"id": spare, "model": SWITCH})
         wiring["splices"] = {"S1": {"label": "Solder joint"}}
         wiring["cables"].update({key: {"model": model} for key, model in ids.items()})
         wiring["cables"]["pigtail"]["colors"] = ["grey"]
@@ -374,7 +370,9 @@ class RenderTests(unittest.TestCase):
             hardware = root / "hardware"
             for subdir in ("parts", "cad", "wiring"):
                 (hardware / subdir).mkdir(parents=True)
-            (hardware / "parts/parts-list.csv").write_text("model_tag\n" + "\n".join(sorted(TAGS)) + "\n")
+            model_names = {**MODEL_NAMES, SWITCH: "Lever | switch"}
+            (hardware / "parts/parts-list.csv").write_text(
+                "model_tag,part\n" + "".join(f"{tag},{name}\n" for tag, name in model_names.items()))
             (hardware / "cad/placements.csv").write_text(
                 f"placement_tag,model_tag,part\n{CONTROL},{BOARD},Board\n{RADIAL},{SWITCH},R Switch\n")
             (hardware / "parts/interfaces.json").write_text(json.dumps(interfaces))
@@ -401,7 +399,13 @@ class RenderTests(unittest.TestCase):
                     self.assertIsNotNone(svg.find(f".//*[@data-{attr}-id='{value}']"))
             guide = guide_path.read_text()
             self.assertIn("green/yellow", guide)
-            self.assertIn("Bench &#124; switch", guide)
+            for tag in (RADIAL, bench, spare):
+                component = svg.find(f".//*[@data-component-id='{tag}']")
+                self.assertIn("Lever | switch", [node.text for node in component.findall("{*}text")])
+                self.assertIn(f'<a id="{tag.lower()}"></a>Lever &#124; switch ([{tag}]', guide)
+            for placement_note in ("R Switch", "Legacy bench placement"):
+                self.assertNotIn(placement_note, guide)
+                self.assertNotIn(placement_note, list(svg.getroot().itertext()))
             self.assertIn("middle", guide)  # unused contact
             self.assertIn("Splice S1 (Solder joint)", guide)
             self.assertIn("| pigtail | See individual wire segments below | grey |", guide)

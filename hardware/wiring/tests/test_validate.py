@@ -15,7 +15,8 @@ SWITCH = "SEN-LIM-001"
 LEAD = "WIR-HAR-003"
 CONTROL = BOARD + "-001"
 RADIAL = SWITCH + "-002"
-TAGS = {BOARD, DRIVER, SWITCH, LEAD}
+MODEL_NAMES = {BOARD: "Board", DRIVER: "Driver module", SWITCH: "Switch", LEAD: "Harness"}
+TAGS = set(MODEL_NAMES)
 PLACEMENTS = {CONTROL: BOARD, RADIAL: SWITCH}
 
 
@@ -198,7 +199,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_off_cad_device_resolves_its_catalogued_interface(self):
         remote = SWITCH + "-003"
-        self.wiring["devices"].append({"id": remote, "model": SWITCH, "label": "Remote switch"})
+        self.wiring["devices"].append({"id": remote, "model": SWITCH})
         self.wiring["cables"]["harness"]["ends"][1]["component"] = remote
         wire = conductor()
         wire["ends"][0]["component"] = remote
@@ -425,7 +426,7 @@ class ValidationTests(unittest.TestCase):
             for subdir in ("parts", "cad", "wiring"):
                 (root / "hardware" / subdir).mkdir(parents=True)
             (root / "hardware/parts/parts-list.csv").write_text(
-                "model_tag\n" + "\n".join(sorted(TAGS)) + "\n")
+                "model_tag,part\n" + "".join(f"{tag},{name}\n" for tag, name in MODEL_NAMES.items()))
             (root / "hardware/cad/placements.csv").write_text(
                 "placement_tag,model_tag\n" + "".join(f"{k},{v}\n" for k, v in PLACEMENTS.items()))
             path = root / "hardware/parts/interfaces.json"

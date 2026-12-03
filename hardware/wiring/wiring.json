@@ -6,23 +6,19 @@
     "ACT-STP-001-003",
     {
       "id": "ELE-DRV-001-001",
-      "model": "ELE-DRV-001",
-      "label": "Plug-in driver at X"
+      "model": "ELE-DRV-001"
     },
     {
       "id": "ELE-DRV-001-002",
-      "model": "ELE-DRV-001",
-      "label": "Plug-in driver at Y"
+      "model": "ELE-DRV-001"
     },
     {
       "id": "ELE-DRV-001-003",
-      "model": "ELE-DRV-001",
-      "label": "Plug-in driver at Z"
+      "model": "ELE-DRV-001"
     },
     {
       "id": "ELE-DRV-001-004",
-      "model": "ELE-DRV-001",
-      "label": "Plug-in driver at E0"
+      "model": "ELE-DRV-001"
     },
     "ELE-CMP-001-001",
     "ELE-CTL-001-001",
@@ -34,17 +30,19 @@
     "SEN-LIM-001-002",
     "STR-EXT-005-001",
     "ELE-LGT-001-001",
+    {
+      "id": "ELE-LGT-002-001",
+      "model": "ELE-LGT-002"
+    },
     "SEN-CAM-001-001",
     "PWR-SUP-001-001",
     {
       "id": "ELE-TRM-001-001",
-      "model": "ELE-TRM-001",
-      "label": "Protective-earth termination rack"
+      "model": "ELE-TRM-001"
     },
     {
       "id": "ELE-ADP-001-001",
-      "model": "ELE-ADP-001",
-      "label": "OAK USB-C power and data splitter"
+      "model": "ELE-ADP-001"
     }
   ],
   "cables": {
@@ -151,7 +149,7 @@
       "ends": [
         {
           "component": "WALL",
-          "port": "machine"
+          "port": "A"
         },
         {
           "component": "PWR-INL-001-001",
@@ -164,7 +162,7 @@
       "ends": [
         {
           "component": "WALL",
-          "port": "lamp"
+          "port": "B"
         },
         {
           "component": "ELE-LGT-001-001"
@@ -838,16 +836,16 @@
     "WALL": {
       "label": "230 V AC wall supply",
       "ports": {
-        "machine": {
-          "label": "Machine cord"
+        "A": {
+          "label": "AC outlet"
         },
-        "lamp": {
-          "label": "Light cord"
+        "B": {
+          "label": "AC outlet"
         }
       }
     },
     "OAK-AUX-FEED": {
-      "label": "OAK auxiliary power · source unidentified"
+      "label": "Unidentified auxiliary power source"
     }
   },
   "plug_ins": {

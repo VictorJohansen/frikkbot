@@ -23,7 +23,7 @@ class InterfaceCommandTests(unittest.TestCase):
         self.registry = self.parts / "interfaces.json"
         self.initial = {"ports": {"lead": {"label": "Lead attachment"}}}
         self.registry.write_bytes(cli.json_bytes({"schema_version": 1, "models": {"SEN-LIM-001": self.initial}}))
-        (self.parts / "parts-list.csv").write_text("model_tag\nSEN-LIM-001\nSEN-CAM-001\n")
+        (self.parts / "parts-list.csv").write_text("model_tag,part\nSEN-LIM-001,Switch\nSEN-CAM-001,Camera\n")
         cad = self.root / "hardware/cad"
         cad.mkdir()
         (cad / "placements.csv").write_text("placement_tag,model_tag\nSEN-LIM-001-001,SEN-LIM-001\n")

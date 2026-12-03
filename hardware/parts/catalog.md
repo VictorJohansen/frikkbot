@@ -11,15 +11,16 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | Preview | Model | Part | Quantity per build | How to obtain | Supplier or donor |
 | :---: | --- | --- | ---: | --- | --- |
 | [<img src="previews/ACT-STP-001.png" width="64" alt="Enlarge CAD view of FLSUN 42SHDC4047Z-23B stepper motor">](previews/ACT-STP-001.png) | [ACT-STP-001](#act-stp-001) | FLSUN 42SHDC4047Z-23B stepper motor | 3 | Existing stock | — |
-| — | [ELE-ADP-001](#ele-adp-001) | OAK USB-C power and data splitter | 1 | Supplied with camera | Luxonis |
+| — | [ELE-ADP-001](#ele-adp-001) | Luxonis OAK USB-C Y adapter | 1 | Supplied with camera | Luxonis |
 | [<img src="previews/ELE-CMP-001.png" width="64" alt="Enlarge CAD view of Raspberry Pi 5, 8 GB">](previews/ELE-CMP-001.png) | [ELE-CMP-001](#ele-cmp-001) | Raspberry Pi 5, 8 GB | 1 | Buy | RaspberryPi.dk |
 | [<img src="previews/ELE-CTL-001.png" width="64" alt="Enlarge CAD view of Makerbase MKS Gen_L V1.0 motion controller">](previews/ELE-CTL-001.png) | [ELE-CTL-001](#ele-ctl-001) | Makerbase MKS Gen_L V1.0 motion controller | 1 | Existing stock | — |
-| — | [ELE-DRV-001](#ele-drv-001) | Socketed stepper-driver carriers | 4 | Existing stock | — |
+| — | [ELE-DRV-001](#ele-drv-001) | Plug-in stepper-driver carrier | 4 | Existing stock | — |
 | — | [ELE-JMP-001](#ele-jmp-001) | Configuration jumper shunts | Unknown | Existing stock | — |
-| [<img src="previews/ELE-LGT-001.png" width="64" alt="Enlarge CAD view of Temporary microscope ring light">](previews/ELE-LGT-001.png) | [ELE-LGT-001](#ele-lgt-001) | Temporary microscope ring light | 1 | Salvage | Digital microscope kit (AliExpress) |
+| [<img src="previews/ELE-LGT-001.png" width="64" alt="Enlarge CAD view of Microscope ring light">](previews/ELE-LGT-001.png) | [ELE-LGT-001](#ele-lgt-001) | Microscope ring light | 1 | Salvage | Digital microscope kit (AliExpress) |
+| — | [ELE-LGT-002](#ele-lgt-002) | Line laser module | 1 | To determine | — |
 | [<img src="previews/ELE-RFD-001.png" width="64" alt="Enlarge CAD view of NTAG215 circular tag insert">](previews/ELE-RFD-001.png) | [ELE-RFD-001](#ele-rfd-001) | NTAG215 circular tag insert | 1 | Source equivalent | AliExpress |
 | [<img src="previews/ELE-SWI-001.png" width="64" alt="Enlarge CAD view of KCD4 mains rocker switch">](previews/ELE-SWI-001.png) | [ELE-SWI-001](#ele-swi-001) | KCD4 mains rocker switch | 1 | Existing stock | — |
-| — | [ELE-TRM-001](#ele-trm-001) | Three-position protective-earth termination rack | 1 | Source equivalent | — |
+| — | [ELE-TRM-001](#ele-trm-001) | Three-position feed-through terminal strip | 1 | Source equivalent | — |
 | [<img src="previews/FST-NUT-001.png" width="64" alt="Enlarge CAD view of M4 hex nut">](previews/FST-NUT-001.png) | [FST-NUT-001](#fst-nut-001) | M4 hex nut | 10 | Source equivalent | — |
 | [<img src="previews/FST-NUT-002.png" width="64" alt="Enlarge CAD view of M5 hex nut">](previews/FST-NUT-002.png) | [FST-NUT-002](#fst-nut-002) | M5 hex nut | 22 | Existing stock | — |
 | [<img src="previews/FST-NUT-003.png" width="64" alt="Enlarge CAD view of M5 T-slot nut">](previews/FST-NUT-003.png) | [FST-NUT-003](#fst-nut-003) | M5 T-slot nut | 43 | Source equivalent | ZeptoBit |
@@ -74,7 +75,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/PWR-INL-001.png" width="64" alt="Enlarge CAD view of AC-14 mains inlet">](previews/PWR-INL-001.png) | [PWR-INL-001](#pwr-inl-001) | AC-14 mains inlet | 1 | Existing stock | — |
 | [<img src="previews/PWR-PSU-001.png" width="64" alt="Enlarge CAD view of JGY-360-12 12 V power supply">](previews/PWR-PSU-001.png) | [PWR-PSU-001](#pwr-psu-001) | JGY-360-12 12 V power supply | 1 | Existing stock | — |
 | [<img src="previews/PWR-SUP-001.png" width="64" alt="Enlarge CAD view of Dell 65 W USB-C GaN AC adapter (9430J)">](previews/PWR-SUP-001.png) | [PWR-SUP-001](#pwr-sup-001) | Dell 65 W USB-C GaN AC adapter (9430J) | 1 | Buy | Dell |
-| [<img src="previews/SEN-CAM-001.png" width="64" alt="Enlarge CAD view of MakerBot Replicator Z18 donor camera, DMM-1118 V1.0">](previews/SEN-CAM-001.png) | [SEN-CAM-001](#sen-cam-001) | MakerBot Replicator Z18 donor camera, DMM-1118 V1.0 | 1 | Salvage | MakerBot Replicator Z18 donor |
+| [<img src="previews/SEN-CAM-001.png" width="64" alt="Enlarge CAD view of MakerBot Replicator Z18 camera, DMM-1118 V1.0">](previews/SEN-CAM-001.png) | [SEN-CAM-001](#sen-cam-001) | MakerBot Replicator Z18 camera, DMM-1118 V1.0 | 1 | Salvage | MakerBot Replicator Z18 donor |
 | [<img src="previews/SEN-CAM-002.png" width="64" alt="Enlarge CAD view of Luxonis OAK-D Pro autofocus, DM9098 enclosure">](previews/SEN-CAM-002.png) | [SEN-CAM-002](#sen-cam-002) | Luxonis OAK-D Pro autofocus, DM9098 enclosure | 1 | Source equivalent | — |
 | [<img src="previews/SEN-LIM-001.png" width="64" alt="Enlarge CAD view of Lever home switch, 20 × 9.8 × 6 mm">](previews/SEN-LIM-001.png) | [SEN-LIM-001](#sen-lim-001) | Lever home switch, 20 × 9.8 × 6 mm | 2 | Existing stock | — |
 | — | [SEN-TGT-001](#sen-tgt-001) | Platter-mounted CALTag reference sheet | 1 | Print on paper | — |
@@ -144,13 +145,13 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/TRN-SPC-003.png" width="64" alt="Enlarge CAD view of R idler front metal spacer">](previews/TRN-SPC-003.png) | [TRN-SPC-003](#trn-spc-003) | R idler front metal spacer | 2 | Fabricate | — |
 | [<img src="previews/TRN-SUP-001.png" width="64" alt="Enlarge CAD view of SUP-001 screw end support with bearing inserts">](previews/TRN-SUP-001.png) | [TRN-SUP-001](#trn-sup-001) | SUP-001 screw end support with bearing inserts | 1 | Salvage | — |
 | [<img src="previews/WIR-CHN-001.png" width="64" alt="Enlarge CAD view of H cable carrier, fixed and moving ends included">](previews/WIR-CHN-001.png) | [WIR-CHN-001](#wir-chn-001) | H cable carrier, fixed and moving ends included | 1 | Existing stock | ZeptoBit |
-| — | [WIR-HAR-001](#wir-har-001) | Fabricated USB-A to MakerBot camera harness | 1 | Fabricate | MakerBot Replicator Z18 donor |
+| — | [WIR-HAR-001](#wir-har-001) | USB-A to five-pin camera harness | 1 | Fabricate | MakerBot Replicator Z18 donor |
 | — | [WIR-HAR-002](#wir-har-002) | Four-core stepper motor lead | 3 | Source equivalent | — |
-| — | [WIR-HAR-003](#wir-har-003) | Two-wire home-switch harnesses | 2 | Source equivalent | — |
-| — | [WIR-PWR-001](#wir-pwr-001) | Main AC cord for AC-14 inlet | 1 | Existing stock | — |
-| — | [WIR-PWR-002](#wir-pwr-002) | Three-core AC cord to Dell charger | 1 | Source equivalent | — |
-| — | [WIR-USB-001](#wir-usb-001) | Pi to OAK splitter USB data cable | 1 | Source equivalent | — |
-| — | [WIR-USB-002](#wir-usb-002) | MKS controller to Pi USB data cable | 1 | Source equivalent | — |
+| — | [WIR-HAR-003](#wir-har-003) | Two-wire limit-switch harness | 2 | Source equivalent | — |
+| — | [WIR-PWR-001](#wir-pwr-001) | AC mains cord | 1 | Existing stock | — |
+| — | [WIR-PWR-002](#wir-pwr-002) | Three-core IEC C5 mains cord | 1 | Source equivalent | — |
+| — | [WIR-USB-001](#wir-usb-001) | USB-A to USB-C SuperSpeed data cable | 1 | Source equivalent | — |
+| — | [WIR-USB-002](#wir-usb-002) | USB-A to USB-B data cable | 1 | Source equivalent | — |
 
 ## Options, spares and earlier models
 
@@ -215,7 +216,7 @@ Isolated geometry from the Fusion assembly.
 
 #### ELE-ADP-001
 
-**OAK USB-C power and data splitter** · Electronics · Physical build
+**Luxonis OAK USB-C Y adapter** · Electronics · Physical build
 
 The supplied Y adapter combines the USB data link and auxiliary power at the OAK-D Pro USB-C socket.
 
@@ -291,7 +292,7 @@ Isolated geometry from the Fusion assembly.
 
 #### ELE-DRV-001
 
-**Socketed stepper-driver carriers** · Electronics · Physical build
+**Plug-in stepper-driver carrier** · Electronics · Physical build
 
 Carrier marking BT7221A/20170727. The IC identities and effective microstep settings on the installed carriers are unconfirmed.
 
@@ -327,9 +328,9 @@ Standalone geometry unavailable.
 
 #### ELE-LGT-001
 
-**Temporary microscope ring light** · Electronics · Assembly model
+**Microscope ring light** · Electronics · Assembly model
 
-<img src="previews/ELE-LGT-001.png" width="240" alt="CAD view of Temporary microscope ring light">
+<img src="previews/ELE-LGT-001.png" width="240" alt="CAD view of Microscope ring light">
 
 Ring light from a digital microscope kit. It surrounds the downward-facing MakerBot camera, straps to the upper rail and has an integral cord to a wall outlet. Manufacturer and rating are unidentified.
 
@@ -352,6 +353,30 @@ Editable Fusion v2 envelope of the microscope ring light, with a dark housing, s
 **Supplier or donor** · Digital microscope kit (AliExpress)
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
+
+#### ELE-LGT-002
+
+**Line laser module** · Electronics · Physical build
+
+Projects a vertical line on the workpiece. Manufacturer and model are unidentified.
+
+**Quantity per build** · 1 (Installed configuration)
+
+**How to obtain** · To determine
+
+**Used in** · <a name="ele-lgt-002-001"></a>[ELE-LGT-002-001](../wiring/connections.md#ele-lgt-002-001)
+
+**Wiring diagram** · [ELE-LGT-002-001](../wiring/diagram.svg#locate-device-ELE-LGT-002-001)
+
+Assembly placement and standalone geometry are unavailable.
+
+**Materials and fixing sets**
+
+- Laser support rail. One 20 × 20 mm extrusion. The cut length is unknown.
+- Laser rail end brackets. Four 90° angle brackets secure the rail in the same arrangement as the overhead camera rail. Bracket models and fasteners are unidentified.
+- Laser mounting bracket. One additional 90° bracket carries the laser on the side of the rail. Its dimensions and fixings are unknown.
+
+[machine/as-built.md#line-laser](../../machine/as-built.md#line-laser)
 
 ### ELE-RFD
 
@@ -411,7 +436,7 @@ Rocker switch fitting reference. Retention clips and surface details are approxi
 
 #### ELE-TRM-001
 
-**Three-position protective-earth termination rack** · Electronics · Physical build
+**Three-position feed-through terminal strip** · Electronics · Physical build
 
 Three feed-through positions with six screw landings. The visible side carries the inlet, PSU and extrusion bonds in positions 1, 2 and 3. Two individual wire links on the reverse side bridge the three positions. Manufacturer and rating are unrecorded.
 
@@ -1684,9 +1709,9 @@ Editable photo-proportioned envelope. External casing and rail location approxim
 
 #### SEN-CAM-001
 
-**MakerBot Replicator Z18 donor camera, DMM-1118 V1.0** · Electronics · Assembly model
+**MakerBot Replicator Z18 camera, DMM-1118 V1.0** · Electronics · Assembly model
 
-<img src="previews/SEN-CAM-001.png" width="240" alt="CAD view of MakerBot Replicator Z18 donor camera, DMM-1118 V1.0">
+<img src="previews/SEN-CAM-001.png" width="240" alt="CAD view of MakerBot Replicator Z18 camera, DMM-1118 V1.0">
 
 DMM-1118 V1.0 PCB 25 × 25 × 1 mm, Ø2 mounting holes, approximate 21 mm square pitch. The custom USB harness serves the downward-facing camera centred under the overhead rail.
 
@@ -3723,7 +3748,7 @@ Measured library v1 end forms and reference carrier envelope. End B shares the m
 
 #### WIR-HAR-001
 
-**Fabricated USB-A to MakerBot camera harness** · Electronics · Physical build
+**USB-A to five-pin camera harness** · Electronics · Physical build
 
 Shielded USB 2.0 Type-A donor lead marked 28AWG/2C+24AWG/2C, joined to the five-wire MakerBot camera harness. Four cores connect to USB.
 
@@ -3766,7 +3791,7 @@ Standalone geometry unavailable.
 
 #### WIR-HAR-003
 
-**Two-wire home-switch harnesses** · H/R · Physical build
+**Two-wire limit-switch harness** · H/R · Physical build
 
 Each lead connects controller GND (black) to the common lug and signal (red) to the normally closed lug. Connector series and lead lengths are unknown.
 
@@ -3788,7 +3813,7 @@ Standalone geometry unavailable.
 
 #### WIR-PWR-001
 
-**Main AC cord for AC-14 inlet** · Electronics · Physical build
+**AC mains cord** · Electronics · Physical build
 
 The baseline shows a standard mains cord from a 230 V wall socket to the AC-14 inlet. The design specifies IEC C13 at the machine end. Fitted cord markings and rating remain unconfirmed.
 
@@ -3804,7 +3829,7 @@ Standalone geometry unavailable.
 
 #### WIR-PWR-002
 
-**Three-core AC cord to Dell charger** · Electronics · Physical build
+**Three-core IEC C5 mains cord** · Electronics · Physical build
 
 IEC 60320 C5 connector at the charger. At the machine supply the three individual conductors land on L, N and Earth. The installed cord length and rating are unrecorded.
 
@@ -3822,7 +3847,7 @@ Standalone geometry unavailable.
 
 #### WIR-USB-001
 
-**Pi to OAK splitter USB data cable** · Electronics · Physical build
+**USB-A to USB-C SuperSpeed data cable** · Electronics · Physical build
 
 USB SuperSpeed data cable from the Pi Type-A socket to the OAK Y adapter data input. Cable SKU, length and routing are unknown.
 
@@ -3838,7 +3863,7 @@ Standalone geometry unavailable.
 
 #### WIR-USB-002
 
-**MKS controller to Pi USB data cable** · Electronics · Physical build
+**USB-A to USB-B data cable** · Electronics · Physical build
 
 USB data link from Pi Type-A to the MKS controller’s full-size Type-B socket and CH340G serial bridge. Cable SKU and length are unknown.
 
