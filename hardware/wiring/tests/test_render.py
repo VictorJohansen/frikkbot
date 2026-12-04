@@ -14,13 +14,13 @@ from test_validate import BOARD, CONTROL, DRIVER, LEAD, MODEL_NAMES, RADIAL, SWI
 
 @unittest.skipUnless(importlib.util.find_spec("wiring_atlas"), "requires the pinned wiring environment")
 class RenderTests(unittest.TestCase):
-    def test_visible_placement_tags_open_their_own_catalog_entries(self):
+    def test_visible_placement_tags_open_their_model_headings(self):
         from render import CATALOG_URL, ROOT, TAG_IN_LABEL
 
         folder = ROOT / "hardware/wiring"
         wiring = json.loads((folder / "wiring.json").read_text())
         devices = {d if isinstance(d, str) else d["id"] for d in wiring["devices"]}
-        catalog = (ROOT / "hardware/parts/catalog.md").read_text()
+        headings = (ROOT / "hardware/parts/catalog.md").read_text().splitlines()
         guide = (folder / "connections.md").read_text()
         svg = ElementTree.parse(folder / "diagram.svg")
         parents = {child: node for node in svg.iter() for child in node}
@@ -33,9 +33,11 @@ class RenderTests(unittest.TestCase):
                 continue
             self.assertEqual(parent.tag.endswith("}a"), bool(tags))
             for tag in tags:
-                self.assertEqual(parent.get("href"), f"{CATALOG_URL}#{tag.lower()}")
-                self.assertEqual(catalog.count(f'<a name="{tag.lower()}"></a>'), 1)
-                self.assertIn(f"[{tag}](../parts/catalog.md#{tag.lower()})", guide)
+                model = tag.rsplit("-", 1)[0]
+                self.assertEqual(parent.get("href"), f"{CATALOG_URL}#{model.lower()}")
+                self.assertEqual(headings.count(f"#### {model}"), 1)
+                self.assertIn(f"[{tag}](../parts/catalog.md#{model.lower()})", guide)
+                self.assertIn(f'<a id="{tag.lower()}"></a>', guide)
                 linked.add(tag)
         self.assertEqual(linked, devices)
 
@@ -98,7 +100,7 @@ class RenderTests(unittest.TestCase):
             for tag in tags:
                 self.assertIn("<br>" + tag + " |", row)
         self.assertIn("A1 ↔ B1<br>A2 ↔ B2<br>A3 ↔ B3", guide)
-        self.assertIn(f'<a id="{rack.lower()}"></a>Earth rack ([{rack}](../parts/catalog.md#{rack.lower()}))', guide)
+        self.assertIn(f'<a id="{rack.lower()}"></a>Earth rack ([{rack}](../parts/catalog.md#{LEAD.lower()}))', guide)
 
     def test_cable_fans_out_only_at_traced_terminal_and_styles_ports_automatically(self):
         from render import atlas_circuit, render

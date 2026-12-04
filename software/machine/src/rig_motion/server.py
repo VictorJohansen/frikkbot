@@ -3,8 +3,8 @@ server.py
 =========
 
 The rig-motion service: the one process that opens the Marlin board's serial port.
-scan3d, frikkbot and anyone at a terminal connect to it over a local Unix socket and
-speak JSON lines (one request, one response; see the upstream protocol linked in the service README).
+Clients connect over a local Unix socket and exchange newline-delimited JSON.
+The service README documents the socket protocol.
 
 What it guarantees:
     - one G-code line in flight at a time, each reply routed back to its sender
@@ -14,17 +14,16 @@ What it guarantees:
       share a resource can be held at the same time
     - first come, first served per resource: a later request never overtakes an earlier
       one that waits for the same resource; `status` shows holders and the queue
-    - while a reservation holds a camera, rig-motion holds that camera's lock file, so
-      programs that use the same lock file (frikkbot's camera code) stay off it; a camera
-      locked by someone outside rig-motion simply keeps its requests waiting
+    - camera reservations take an exclusive lock on the configured camera lock file.
+      A program holding the same lock outside the service keeps camera requests waiting
     - motion commands only from the holder of 'motion'
     - report-only queries (M114, M119, M115, M503, ...) from anyone at any time
     - stop (M112) from anyone at any time, written past the queue
     - when a reservation ends, an M400 so the next job starts from a still machine, then
       an M114 snapshot so the last known position survives in the state file
-    - on spindle firmware, an M5 before motion passes to a different owner, so nobody
-      inherits a spinning turntable (the same owner coming straight back keeps it: a
-      cutting session that jogs between short runs isn't interrupted)
+    - on spindle firmware, an M5 when motion passes to another account or client.
+      The same account using the same client label can release and reacquire motion
+      while the turntable keeps spinning
     - a reservation dies with its client's connection, and a 'console' reservation is
       also released after an idle period, so a crashed script or a forgotten terminal
       can't hold the rig forever
@@ -38,6 +37,7 @@ import os
 import secrets
 import socket
 import struct
+import sys
 import time
 import tomllib
 from collections import deque
@@ -74,24 +74,32 @@ class Config:
     lock_dir: str = "/run/rig-motion/locks"
     # camera name -> lock file ("" = <lock_dir>/<name>.lock); [cameras] table in TOML
     cameras: dict = field(default_factory=dict)
+    # Optional hardware placement tags for configured resources, for display in clients.
+    resource_tags: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls, path):
         """Read a TOML file with [serial], [socket], [state], [reservations] and
-        [cameras] tables."""
+        [cameras] and [resource_tags] tables."""
         with open(path, "rb") as f:
             data = tomllib.load(f)
         flat = {}
         for name, section in data.items():
-            if name == "cameras":
-                flat["cameras"] = dict(section)
+            if name in {"cameras", "resource_tags"}:
+                flat[name] = dict(section)
             elif isinstance(section, dict):
                 flat.update(section)
         names = {f.name for f in fields(cls)}
         unknown = set(flat) - names
         if unknown:
             raise ValueError(f"unknown settings in {path}: {', '.join(sorted(unknown))}")
-        return cls(**flat)
+        config = cls(**flat)
+        for resource, tag in config.resource_tags.items():
+            if resource != "motion" and resource not in config.cameras:
+                raise ValueError(f"unknown resource in [resource_tags]: {resource}")
+            if not isinstance(tag, str) or not tag.strip():
+                raise ValueError(f"expected a placement tag for {resource}")
+        return config
 
     def camera_locks(self):
         return {name: path or str(Path(self.lock_dir) / f"{name}.lock")
@@ -99,9 +107,8 @@ class Config:
 
 
 class CameraLock:
-    """An exclusive flock on a camera's lock file, held for a reservation. The same file
-    is what other cooperating programs (frikkbot's camera code) lock before opening the
-    camera, so whoever holds it owns the camera; the kernel drops it if we die."""
+    """Hold an exclusive flock for a camera reservation. External camera programs
+    can use the same lock. The kernel releases it when its file descriptor closes."""
 
     def __init__(self, name, path):
         self.name, self.path = name, path
@@ -184,17 +191,28 @@ def _peer_user(writer):
     """OS user name of the process on the other end of a Unix socket."""
     sock = writer.get_extra_info("socket")
     try:
-        creds = sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
-        _, uid, _ = struct.unpack("3i", creds)
+        if hasattr(sock, "getpeereid"):
+            uid, _ = sock.getpeereid()
+        elif sys.platform == "darwin":
+            # Darwin's SOL_LOCAL is 0. The first two fields of struct xucred
+            # are the layout version and the peer's effective UID (sys/ucred.h).
+            creds = sock.getsockopt(0, socket.LOCAL_PEERCRED, struct.calcsize("=II"))
+            version, uid = struct.unpack("=II", creds)
+            if version != 0:
+                return "unknown"
+        else:
+            creds = sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("iII"))
+            _, uid, _ = struct.unpack("iII", creds)
         import pwd
         return pwd.getpwuid(uid).pw_name
-    except (OSError, KeyError, AttributeError):
+    except (OSError, KeyError, AttributeError, struct.error):
         return "unknown"
 
 
 class RigService:
-    def __init__(self, config, link=None):
+    def __init__(self, config, link=None, *, simulated=False):
         self.config = config
+        self.simulated = simulated
         self.link = link or MarlinLink(config.device, config.baud, on_line=self._from_reader)
         if link is not None:
             link.on_line = self._from_reader
@@ -202,7 +220,7 @@ class RigService:
         self.holders = []                # granted reservations (disjoint resources)
         self.waiting = []                # queued reservations, oldest first
         self.cameras = {name: CameraLock(name, path) for name, path in config.camera_locks().items()}
-        self.last_motion_owner = None    # whose job had motion last (spindle handover)
+        self.last_motion_owner: tuple[str, str] | None = None  # (socket peer account, client label)
         self.events = deque(maxlen=config.recent_events)
         self.subscribers = set()
         self._seq = 0
@@ -291,7 +309,7 @@ class RigService:
 
     # -- controller ----------------------------------------------------------
 
-    async def _command(self, line):
+    async def _command(self, line, *, user=None):
         """Send one line to the board, one at a time. Returns a marlin.Reply."""
         async with self._cmd_lock:
             try:
@@ -299,7 +317,7 @@ class RigService:
                                                self.config.command_timeout_s,
                                                self.config.wait_timeout_s)
             except LinkTimeout as exc:
-                self._event("command.timeout", line=line)
+                self._event("command.timeout", line=line, user=user)
                 raise ServiceError("timeout", str(exc)) from exc
             except ControllerReset as exc:
                 raise ServiceError("controller_reset", str(exc)) from exc
@@ -364,9 +382,8 @@ class RigService:
         """Grant res if none of its resources is held or claimed by an earlier waiter and
         all its camera locks can be taken now. Returns True if granted.
 
-        A request blocked only by a camera lock held outside rig-motion (e.g. a frikkbot
-        preview that doesn't reserve) doesn't claim its resources meanwhile, so it can't
-        hold up others: otherwise an operator couldn't jog while their own preview runs."""
+        A request blocked only by an external camera lock leaves its other resources
+        free. An operator can still jog while a camera preview holds that lock."""
         res.claims = True
         for resource in sorted(res.resources):
             holder = self._held_by(resource)
@@ -433,22 +450,26 @@ class RigService:
                           requested_at=time.time(), granted=self.loop.create_future(),
                           resources=self._check_resources(resources))
         claimed = set().union(*(r.resources for r in self.waiting if r.claims)) if self.waiting else set()
-        if self._try_grant(res, claimed):
-            await self._handover(res)
-            return res
-        if not wait:
-            raise ServiceError("busy", f"not available now: {res.waiting_for}")
-        self.waiting.append(res)
-        self._event("reservation.queued", position=len(self.waiting), **res.summary())
         try:
-            await asyncio.wait_for(asyncio.shield(res.granted), timeout)
-        except (asyncio.TimeoutError, asyncio.CancelledError) as exc:
+            if not self._try_grant(res, claimed):
+                if not wait:
+                    raise ServiceError("busy", f"not available now: {res.waiting_for}")
+                self.waiting.append(res)
+                self._event("reservation.queued", position=len(self.waiting), **res.summary())
+                await asyncio.wait_for(asyncio.shield(res.granted), timeout)
+            # A client can also withdraw after the grant while the spindle stops.
+            await self._handover(res)
+        except asyncio.TimeoutError as exc:
             await self.release(res, "gave up waiting")
-            if isinstance(exc, asyncio.TimeoutError):
-                raise ServiceError("timeout", f"still queued after {timeout} s, waiting for "
-                                              f"{res.waiting_for}") from exc
+            raise ServiceError("timeout", f"still queued after {timeout} s, waiting for "
+                                          f"{res.waiting_for}") from exc
+        except asyncio.CancelledError:
+            await self.release(res, "client disconnected during acquisition")
             raise
-        await self._handover(res)
+        except ServiceError:
+            if res in self.holders:
+                await self.release(res, "handover failed")
+            raise
         return res
 
     async def _handover(self, res):
@@ -456,16 +477,24 @@ class RigService:
         spinning (M400 alone doesn't stop the theta spindle)."""
         if not res.has_motion:
             return
-        previous, self.last_motion_owner = self.last_motion_owner, res.owner
-        if previous is None or previous == res.owner:
-            return
-        if self.controller.get("capabilities", {}).get("THETA_SPINDLE") and \
-                self.link.is_open and not self.link.halted:
+        previous = self.last_motion_owner
+        current = (res.user, res.owner)
+        owner_changed = previous is not None and (previous != current or res.user == "unknown")
+        if owner_changed and self.controller.get("capabilities", {}).get("THETA_SPINDLE"):
             try:
-                await self._command("M5")
-                self._event("spindle.stopped_for_handover", previous=previous, next=res.owner)
+                self._require_motion_allowed()
+                reply = await self._command("M5", user=res.user)
+                if reply.error is not None:
+                    raise ServiceError("handover_failed", f"Controller rejected spindle stop: {reply.error}")
             except ServiceError as exc:
-                self._event("handover.spindle_stop_failed", error=str(exc))
+                self._event("handover.spindle_stop_failed", error=str(exc), user=res.user)
+                raise
+            previous_user, previous_owner = previous
+            self._event("spindle.stopped_for_handover", previous=previous_owner, next=res.owner,
+                        previous_user=previous_user, user=res.user)
+            if res not in self.holders:
+                raise ServiceError("not_holder", "Reservation ended during spindle handover")
+        self.last_motion_owner = current
 
     def _drop(self, res):
         for resource in res.resources - {"motion"}:
@@ -502,13 +531,13 @@ class RigService:
 
     # -- operations ----------------------------------------------------------
 
-    async def query(self, line):
+    async def query(self, line, *, user=None):
         if not gcode.is_read_only(line):
             raise ServiceError("needs_reservation",
                                f"{line!r} isn't report-only; reserve the rig to send it")
         if not self.link.is_open:
             raise ServiceError("controller_unavailable", self.controller["detail"])
-        reply = await self._command(line)
+        reply = await self._command(line, user=user)
         return reply
 
     async def send(self, res, line):
@@ -520,30 +549,30 @@ class RigService:
                                              "'motion' to send G-code")
         word = gcode.command_word(line)
         if word == "M112":
-            await self.stop(res.owner)
+            await self.stop(res.owner, user=res.user)
             return None
         self._require_motion_allowed()
         res.last_activity = time.time()
         res.busy = True
         try:
-            reply = await self._command(line)
+            reply = await self._command(line, user=res.user)
         finally:
             res.busy = False
             res.last_activity = time.time()
-        self._event("command", owner=res.owner, line=reply.line, error=reply.error,
+        self._event("command", user=res.user, owner=res.owner, line=reply.line, error=reply.error,
                     lines=reply.lines[:8], seconds=round(reply.seconds, 3))
         if word == "G28" and reply.error is None:
             axes = gcode.homed_axes(line, self.config.home_axes)
             self.state["homed_axes"] = sorted(set(self.state["homed_axes"]) | axes)
             position = gcode.parse_position((await self._command("M114")).lines)
             self._set_position(position, "after homing")
-            self._event("homing.done", axes=sorted(axes))
+            self._event("homing.done", user=res.user, axes=sorted(axes))
         elif word == "G92":
             self.state["position_note"] = "coordinates changed by G92"
             self._save_state()
         return reply
 
-    async def stop(self, by):
+    async def stop(self, by, *, user=None):
         """M112 now, from anyone. The board then needs a reset."""
         try:
             self.link.emergency_stop()
@@ -552,14 +581,14 @@ class RigService:
         self.controller["halted"] = True
         self.controller["detail"] = f"halted by M112 from {by}: reset needed"
         self._forget_homing("emergency stop")
-        self._event("stop", by=by)
+        self._event("stop", by=by, actor_user=user)
         holder = self.holder
         if holder is not None:
             self._drop(holder)   # no M400 drain: the board is halted; its cameras are freed too
             self._event("reservation.released", reason="emergency stop", **holder.summary())
             self._grant_next()
 
-    async def reset(self, by, force=False):
+    async def reset(self, by, force=False, *, user=None):
         """Restart the board (DTR pulse). Needed after M112. Loses position and homing."""
         if self.holder is not None and not force:
             raise ServiceError("busy", f"the rig is reserved by {self.holder.owner}; use force")
@@ -570,7 +599,7 @@ class RigService:
         if not came_back:
             raise ServiceError("controller_unavailable", "the board didn't restart after the reset pulse")
         self.controller.update(halted=False, detail="connected")
-        self._event("controller.reset_requested", by=by)
+        self._event("controller.reset_requested", by=by, actor_user=user)
         position = gcode.parse_position((await self._command("M114")).lines)
         self._set_position(position, "after reset")
 
@@ -581,7 +610,7 @@ class RigService:
             cameras[name] = {"lock_file": lock.path,
                              "held_by": holder.summary() if holder else None,
                              "in_use_outside": False if holder else lock.held_outside()}
-        return {"controller": dict(self.controller),
+        return {"controller": dict(self.controller), "simulated": self.simulated,
                 "homed_axes": self.state["homed_axes"],
                 "soft_limits_active": bool(self.state["homed_axes"]),
                 "position": self.state["position"],
@@ -591,6 +620,7 @@ class RigService:
                 "holders": [r.summary() for r in self.holders],
                 "waiting": [r.summary() for r in self.waiting],
                 "resources": ["motion", *sorted(self.cameras)],
+                "resource_tags": dict(self.config.resource_tags),
                 "cameras": cameras,
                 "recent": list(self.events)[-30:]}
 
@@ -659,7 +689,7 @@ class RigService:
         if op == "status":
             return {"ok": True, "status": self.status()}
         if op == "query":
-            return {"ok": True, "reply": (await self.query(req["line"])).as_dict()}
+            return {"ok": True, "reply": (await self.query(req["line"], user=user)).as_dict()}
         if op == "acquire":
             res = await _unless_disconnected(
                 self.acquire(req.get("owner"), req.get("purpose"), req.get("mode", "job"),
@@ -678,7 +708,8 @@ class RigService:
                 victim = self._held_by(resource)
                 if victim is None:
                     return {"ok": True, "released": None}
-                self._event("reservation.force_release", by=req.get("by", user), **victim.summary())
+                self._event("reservation.force_release", by=req.get("by", user),
+                            actor_user=user, **victim.summary())
                 await self.release(victim, f"force-released by {req.get('by', user)}")
                 return {"ok": True, "released": victim.summary()}
             res = self._owned(owned, req["token"])
@@ -686,10 +717,10 @@ class RigService:
             await self.release(res, "released by client")
             return {"ok": True}
         if op == "stop":
-            await self.stop(req.get("by", user))
+            await self.stop(req.get("by", user), user=user)
             return {"ok": True}
         if op == "reset":
-            await self.reset(req.get("by", user), bool(req.get("force")))
+            await self.reset(req.get("by", user), bool(req.get("force")), user=user)
             return {"ok": True, "status": self.status()}
         if op == "connect":
             await self.connect()

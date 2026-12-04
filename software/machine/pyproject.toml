@@ -1,7 +1,7 @@
 [project]
 name = "rig-motion"
 version = "0.1.0"
-description = "One shared owner for the rig's Marlin board: a queue of reservations so scan3d and frikkbot can both drive the motors"
+description = "Local service and Python client for reserving frikkbot motion and cameras and running G-code"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

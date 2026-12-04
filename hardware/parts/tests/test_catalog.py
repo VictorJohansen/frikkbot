@@ -30,16 +30,17 @@ class CatalogPreviewTests(unittest.TestCase):
                       scope="Assembly model", used_in="SEN-LIM-001-001 SEN-LIM-001-002")
         spare = dict(switch, model_tag="SEN-LIM-002", scope="Owned spare", used_in="")
         missing = dict(switch, model_tag="SEN-LIM-003", used_in="")
-        available = {"SEN-LIM-001.png", "SEN-LIM-002.png", "sen-lim-003.png"}
-        catalog = render_catalog([switch, spare, missing], {}, set(), preview_names=available)
+        available = {"SEN-LIM-001.png": (240, 144), "SEN-LIM-002.png": (400, 320), "sen-lim-003.png": (240, 144)}
+        catalog = render_catalog([switch, spare, missing], {}, set(), preview_sizes=available)
         tables, details = catalog.split("\n## Model details\n")
         build, options = tables.split("## Options, spares and earlier models")
-        for table, tag in ((build, "SEN-LIM-001"), (options, "SEN-LIM-002")):
+        for table, tag, thumb_height, detail_height in ((build, "SEN-LIM-001", 39, 144),
+                                                       (options, "SEN-LIM-002", 52, 192)):
             path = f"previews/{tag}.png"
-            self.assertIn(f'<img src="{path}" width="64"', table)
+            self.assertIn(f'<img src="{path}" width="65" height="{thumb_height}"', table)
             self.assertIn(f'>]({path}) | [{tag}](#{tag.lower()})', table)
             profile = details.split(f"#### {tag}\n", 1)[1].split("\n#### ", 1)[0]
-            self.assertIn(f'<img src="{path}" width="240" alt="CAD view of ', profile)
+            self.assertIn(f'<img src="{path}" width="240" height="{detail_height}" alt="CAD view of ', profile)
         self.assertIn('alt="Enlarge CAD view of Lever &quot;A&quot; &amp; spring &#124; switch"', build)
         self.assertIn("| — | [SEN-LIM-003](#sen-lim-003)", build)
         self.assertEqual(tables.count("<img "), 2)
@@ -115,14 +116,16 @@ class BuildQuantityTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate placement"):
                 derive_placed_parts(path, wired, wired)
 
-    def test_used_in_anchors_select_each_placement_and_preserve_its_destination(self):
+    def test_placement_bookmarks_land_at_model_heading_and_used_in_links_keep_their_destinations(self):
         with (PARTS / "parts-list.csv").open(newline="") as stream:
             row = dict.fromkeys(csv.DictReader(stream).fieldnames, "")
         model = "SEN-LIM-001"
         first, second = f"{model}-001", f"{model}-002"
         row.update(model_tag=model, used_in=f"{first} {second}")
         catalog = render_catalog([row], {}, {second})
+        anchors = "".join(f'<a name="{tag.lower()}"></a>' for tag in (first, second))
+        self.assertIn(f"{anchors}\n\n#### {model}\n", catalog)
         for tag, destination in ((first, "../cad/placement-index.md"), (second, "../wiring/connections.md")):
             anchor = f'<a name="{tag.lower()}"></a>'
             self.assertEqual(catalog.count(anchor), 1)
-            self.assertIn(f"{anchor}[{tag}]({destination}#{tag.lower()})", catalog)
+            self.assertIn(f"[{tag}]({destination}#{tag.lower()})", catalog)

@@ -30,6 +30,21 @@ just simulate software/machine/examples/first-move.gcode
 
 To pick a file interactively, pass a directory such as `just simulate software/machine/examples/`. Use the arrow keys to select a file, Enter to run it, or Esc to leave.
 
+## Try the terminal interface
+
+After `just setup`, run `just tui`. Each launch starts a local simulator with its own camera locks. Use **← / →** or **1–4** to switch tabs. While typing G-code, number keys enter digits and the arrows still switch tabs.
+
+| Tab | What you can do |
+| --- | --- |
+| **1 Status** | See who holds motion or a camera, the client, purpose and placement tag. Use ↑ / ↓ to select a resource and Enter to open its model profile in the GitHub parts catalog. Over SSH, the URL appears in the terminal. |
+| **2 Run file** | Select a folder and press Enter to open it, or Backspace to go to its parent. Press Enter on a file to preview its commands, then Enter again to confirm the run. To start in another folder, use `just tui ~/my-gcode`. |
+| **3 G-code** | Press Enter to request motion. Once granted, type `M114` and press Enter to read the position. You keep the reservation when switching tabs. Press Esc in G-code to release it. |
+| **4 Activity** | See when a reservation changed, who sent a command, or when the controller reported an error. Each event has one row with the time, user and event. The latest 30 appear newest first and clear when the service restarts. |
+
+To see a reservation arrive, open a second terminal in the same checkout. Copy the socket path from Status and run `software/machine/.venv/bin/frikkbot --socket <path> console` with that path. Your account now holds motion. Press Ctrl-D in the second terminal to release it. Use `tui` in place of `console` to open a second view of the same simulator.
+
+To operate a shared machine, use [`just tui-machine` over SSH](../software/access/README.md#open-the-machine-tui).
+
 <details>
 <summary>Setup details and troubleshooting</summary>
 

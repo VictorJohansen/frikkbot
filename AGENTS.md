@@ -1,5 +1,7 @@
 # Working on frikkbot
 
+Describe shared software from the perspective of someone using this checkout. Use generic clients in examples, package descriptions and test fixtures. Document downstream projects in their own repositories. Keep required third-party license and attribution notices with the material they cover.
+
 Use `just part-add` for a new model and `just interface-add` for its reusable ports and terminals. Validate direct JSON edits and wiring changes with `just wiring-check`. [Electrical authoring guide](hardware/wiring/README.md#add-an-interface-or-connection)
 
 For mechanical additions, follow the [CAD change guide](docs/cad-changes.md) from the owning Fusion design through saved-assembly verification and the dated physical fit record.

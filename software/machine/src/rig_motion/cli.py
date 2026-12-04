@@ -7,7 +7,8 @@ rig-motion's command line:
     rig-motion serve --config /etc/rig-motion/rig-motion.toml     # the service itself
     rig-motion serve --simulate --socket-path /tmp/rig.sock --state /tmp/rig.json   # simulated board
 
-    rig-motion status                  # who holds the rig, the queue, position, homing
+    rig-motion status                  # reservations, queue, position, homing
+    rig-motion --socket /tmp/rig.sock tui  # browse status, G-code files and activity
     rig-motion query M114              # report-only commands, any time
     rig-motion send "G91" "G1 A30 F600"     # reserve, send, M400, release
     rig-motion console                 # interactive G-code with a reservation
@@ -27,7 +28,6 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from . import gcode
 from .client import CommandRejected, RigClient, RigError, default_socket
 
 
@@ -91,7 +91,7 @@ def cmd_serve(args):
             fake = FakeMarlin(homing=args.fake_homing, time_scale=args.fake_time_scale).start(banner=False)
             config.device = fake.path
             link = fake.make_link(config.baud)
-        service = RigService(config, link)
+        service = RigService(config, link, simulated=args.fake)
         server = await service.start()
         print(f"rig-motion serving {config.socket_path} for {config.device}", flush=True)
         try:
@@ -114,6 +114,11 @@ def cmd_status(args, rig):
         print(json.dumps(status, indent=1))
     else:
         print_status(status)
+
+
+def cmd_tui(args, rig):
+    from .tui import run_tui
+    run_tui(rig, args.directory)
 
 
 def cmd_query(args, rig):
@@ -141,6 +146,8 @@ def cmd_send(args, rig):
 
 
 def cmd_run(args, rig):
+    from .tui_run import load_program, send_program
+
     path = args.file
     if path is None:
         from .file_picker import choose_file
@@ -148,29 +155,12 @@ def cmd_run(args, rig):
         if path is None:
             return
     try:
-        source = path.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeError) as exc:
-        raise SystemExit(f"Cannot read {path}: {exc}") from exc
-
-    commands = []
-    for number, raw in enumerate(source.splitlines(), 1):
-        line = gcode.strip_comment(raw)
-        if not line:
-            continue
-        if not line.isascii() or not gcode.command_word(line):
-            raise SystemExit(f"{path}:{number}: expected an ASCII G-code command")
-        commands.append((number, line))
-    if not commands:
-        raise SystemExit(f"{path}: file contains no commands")
-
-    with rig.reserve(f"run {path.name}") as job:
-        for number, line in commands:
-            try:
-                for reply in job.send(line):
-                    print(reply)
-            except RigError as exc:
-                raise SystemExit(f"{path}:{number}: {exc}") from exc
-        job.wait()
+        commands = load_program(path)
+        with rig.reserve(f"run {path.name}") as job:
+            send_program(job, path, commands, on_reply=print)
+            job.wait()
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     print(f"Completed {path}: {len(commands)} commands")
 
 
@@ -232,9 +222,9 @@ def cmd_connect(args, rig):
 
 def main(argv=None):
     prog = "frikkbot" if Path(sys.argv[0]).name == "frikkbot" else "rig-motion"
-    p = argparse.ArgumentParser(prog=prog, description="Shared access to the rig's Marlin board")
+    p = argparse.ArgumentParser(prog=prog, description="Reserve resources and send G-code to the motion controller")
     p.add_argument("--socket", default=None, help=f"service socket (default {default_socket()})")
-    p.add_argument("--owner", default=None, help="name shown in the queue (default: program and user)")
+    p.add_argument("--owner", default=None, help="client label shown on reservations (the service also records the account)")
     sub = p.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("serve", help="run the service (owns the serial port)")
@@ -247,13 +237,17 @@ def main(argv=None):
     s.add_argument("--fake-homing", action="store_true", help="enable G28 homing on the simulated board")
     s.add_argument("--fake-time-scale", type=float, default=0.05, help="simulated motion speed-up (default 0.05)")
 
-    s = sub.add_parser("status", help="who holds the rig, queue, position")
+    s = sub.add_parser("status", help="show resource holders, waiting requests and position")
     s.add_argument("--json", action="store_true")
+
+    s = sub.add_parser("tui", help="open the terminal interface for reservations, files and activity")
+    s.add_argument("directory", nargs="?", type=Path, default=Path("."),
+                   help="directory of G-code files (default: current directory)")
 
     s = sub.add_parser("query", help="send report-only commands (M114, M119, ...)")
     s.add_argument("lines", nargs="+")
 
-    s = sub.add_parser("send", help="reserve the rig, send lines, M400, release")
+    s = sub.add_parser("send", help="reserve motion and send G-code lines")
     s.add_argument("lines", nargs="+")
     s.add_argument("--purpose", default="rig-motion send")
     s.add_argument("--no-wait", action="store_true", help="don't send M400 before releasing")
@@ -286,7 +280,8 @@ def main(argv=None):
         if not args.socket_path and args.socket:
             args.socket_path = args.socket
         return cmd_serve(args)
-    rig = RigClient(args.socket, owner=args.owner)
+    owner = "frikkbot-tui" if args.command == "tui" and args.owner is None else args.owner
+    rig = RigClient(args.socket, owner=owner)
     if args.command == "check-settings":
         from .check_settings import cmd_check_settings
         handler = cmd_check_settings

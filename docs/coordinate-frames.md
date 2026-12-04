@@ -38,7 +38,7 @@ later steer a cut. The measured values live in [machine/frame-measurements.json]
 2. **Frame-locked comparison:** comparing a scan with the target to plan cuts keeps W fixed. Best-fit
    alignment is only for measuring scanner accuracy; in the loop it would hide where the material is.
 3. **What invalidates what:**
-   - camera moved: turntable calibration (scan3d)
+   - Moving the camera requires recalibrating its pose relative to the turntable.
    - sheet re-taped: `A_zero`, frikkbot's visual theta reference, turntable calibration
    - tool changed: `X_axis`, `Z_platter` (and `M206`, once used)
    - board reset: Home (H/R) and the theta reference

@@ -30,12 +30,22 @@ PY
 
 The final position has `X` at 5 mm. Press Ctrl+C in the service terminal to stop the simulator. [Coordinate frames](../../docs/coordinate-frames.md) · [Client API and errors](src/rig_motion/client.py)
 
+## Socket protocol
+
+Clients exchange one UTF-8 JSON object per line over a local Unix socket. Send one request and read its reply before sending the next. This line requests the current status.
+
+```json
+{"id":1,"op":"status"}
+```
+
+The reply echoes `id` and includes `ok`. On success, `status.resources` lists the configured resource names, `status.holders` lists current reservations, and `status.waiting` lists queued requests. Each reservation identifies the operating-system account (`user`), the client label (`owner`), the `purpose` and the `resources`. A failed request returns `ok: false`, a machine-readable `code` and an `error` message.
+
+To reserve resources, send `acquire` with `owner`, `purpose` and a list of `resources`. The service grants the requested resources together and returns a `token`. Use that token on the same connection for `send` and `release`. Closing the connection releases its reservations. [Request handlers](src/rig_motion/server.py)
+
 ## Work on the service
 
 - [Client](src/rig_motion/client.py) and [server](src/rig_motion/server.py) handle reservations and requests.
 - [Marlin connection](src/rig_motion/marlin.py) and [simulator](src/rig_motion/marlin_simulator.py) implement controller communication.
-- [CLI](src/rig_motion/cli.py), [file picker](src/rig_motion/file_picker.py) and [settings comparison](src/rig_motion/check_settings.py) implement the terminal commands.
+- [CLI](src/rig_motion/cli.py), [TUI](src/rig_motion/tui.py), [file picker](src/rig_motion/file_picker.py) and [settings comparison](src/rig_motion/check_settings.py) implement the terminal commands.
 
 Run `just test` at the repository root after changing the service. The Python entry point is `rig_motion.client.RigClient`. The CLI accepts `frikkbot` and `rig-motion`.
-
-The service and client originate in Jokubas’s [rig-motion source](https://github.com/NinjaV2/rig-motion/tree/89b92cc17c4880a725284ba978b7f26db7af708b). See the [upstream socket protocol](https://github.com/NinjaV2/rig-motion/blob/89b92cc17c4880a725284ba978b7f26db7af708b/README.md).

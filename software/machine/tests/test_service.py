@@ -1,3 +1,4 @@
+import asyncio
 import json
 import threading
 import time
@@ -43,12 +44,12 @@ def test_reservation_moves_and_records_position(make_rig):
 
 def test_second_job_waits_in_a_visible_queue(make_rig):
     st, fake, rig = make_rig()
-    other = RigClient(rig.socket_path, owner="frikkbot")
-    first = rig.reserve("scan")
+    other = RigClient(rig.socket_path, owner="queued-client")
+    first = rig.reserve("initial move")
     got = threading.Event()
 
     def second():
-        with other.reserve("cut pass"):
+        with other.reserve("next move"):
             got.set()
 
     t = threading.Thread(target=second)
@@ -56,7 +57,7 @@ def test_second_job_waits_in_a_visible_queue(make_rig):
     time.sleep(0.3)
     status = rig.status()
     assert status["holder"]["owner"] == "test"
-    assert [w["owner"] for w in status["waiting"]] == ["frikkbot"]
+    assert [w["owner"] for w in status["waiting"]] == ["queued-client"]
     assert not got.is_set()
     first.release()
     assert got.wait(3)
@@ -66,7 +67,7 @@ def test_second_job_waits_in_a_visible_queue(make_rig):
 
 def test_busy_fails_fast_when_asked(make_rig):
     st, fake, rig = make_rig()
-    with rig.reserve("scan"):
+    with rig.reserve("initial move"):
         with pytest.raises(RigError) as err:
             RigClient(rig.socket_path, owner="other").reserve("x", wait=False)
         assert err.value.code == "busy"
@@ -93,12 +94,17 @@ def test_idle_console_is_released(make_rig):
     job.release()
 
 
-def test_force_release(make_rig):
+def test_force_release(make_rig, monkeypatch):
     st, fake, rig = make_rig()
+    monkeypatch.setattr("rig_motion.server._peer_user", lambda writer: "first-operator")
     job = rig.reserve("hung script")
+    monkeypatch.setattr("rig_motion.server._peer_user", lambda writer: "second-operator")
     released = RigClient(rig.socket_path, owner="admin").force_release()
     assert released["purpose"] == "hung script"
-    assert rig.status()["holder"] is None
+    status = rig.status()
+    assert status["holder"] is None
+    event = next(e for e in status["recent"] if e["kind"] == "reservation.force_release")
+    assert event["actor_user"] == "second-operator" and event["user"] == "first-operator"
     job.release()
 
 
@@ -135,8 +141,11 @@ def test_stop_works_for_anyone_and_needs_a_reset(make_rig):
 def test_homing_is_tracked_and_survives_a_service_restart(make_rig, tmp_path):
     st, fake, rig = make_rig(homing=True)
     with rig.reserve("home") as job:
+        user = rig.status()["holder"]["user"]
         job.home()
     status = rig.status()
+    for kind in ("homing.done", "command"):
+        assert next(e for e in status["recent"] if e["kind"] == kind)["user"] == user
     assert status["homed_axes"] == ["X", "Z"] and status["soft_limits_active"]
     assert status["position"]["X"] == 198.0      # switch at 200, 2 mm post-homing back-off
 
@@ -205,18 +214,18 @@ def test_wrong_firmware_refuses_motion_but_allows_queries(make_rig):
 def test_spindle_is_stopped_before_another_owner_gets_the_rig(make_rig):
     st, fake, rig = make_rig(spindle=True)
     assert rig.status()["controller"]["capabilities"]["THETA_SPINDLE"]
-    with rig.reserve("cut with the turntable spinning") as job:
+    with rig.reserve("spin the platter") as job:
         job.send("M4 S10")
         assert fake.spindle_rpm == 10
         with pytest.raises(CommandRejected, match="spindle"):
             job.send("G1 A10")                  # theta belongs to the spindle while it runs
-    # the same owner coming back (a jog between cutting runs) keeps the spindle running
-    with rig.reserve("jog while cutting") as job:
+    # the same owner coming back keeps the spindle running
+    with rig.reserve("jog while spinning") as job:
         assert fake.spindle_rpm == 10
         job.send("G91")
     assert "M5" not in fake.received
     # another owner never inherits a spinning turntable
-    with RigClient(rig.socket_path, owner="scan3d").reserve("scan") as job:
+    with RigClient(rig.socket_path, owner="second-client").reserve("index the platter") as job:
         assert fake.spindle_rpm == 0
         assert "M5" in fake.received
         job.send("G1 A10")
@@ -227,6 +236,76 @@ def test_no_m5_on_release_without_a_spindle(make_rig):
     with rig.reserve("plain job") as job:
         job.send("G91")
     assert "M5" not in fake.received
+
+
+@pytest.mark.parametrize(("first_user", "next_user"), [("operator-a", "operator-b"), ("unknown", "unknown")])
+def test_shared_client_label_does_not_bypass_spindle_handover(make_rig, monkeypatch, first_user, next_user):
+    peer = first_user
+    monkeypatch.setattr("rig_motion.server._peer_user", lambda writer: peer)
+    _, fake, rig = make_rig(spindle=True)
+    tui = RigClient(rig.socket_path, owner="frikkbot-tui")
+    with tui.reserve("first session") as job:
+        job.send("M4 S10")
+    assert fake.spindle_rpm == 10
+
+    peer = next_user
+    with tui.reserve("next session"):
+        assert fake.spindle_rpm == 0
+        assert "M5" in fake.received
+
+
+def test_rejected_spindle_handover_frees_resources_and_retries(make_rig, tmp_path):
+    _, fake, rig = make_rig(spindle=True, lock_dir=str(tmp_path), cameras={"camera": ""})
+    with rig.reserve("first session") as job:
+        job.send("M4 S10")
+    other = RigClient(rig.socket_path, owner="second-client")
+    # The board advertised spindle support at startup but now rejects M5.
+    fake.spindle = False
+    with pytest.raises(RigError, match="rejected spindle stop") as error:
+        other.reserve("next session", resources=["motion", "camera"])
+    assert error.value.code == "handover_failed"
+    assert rig.status()["holders"] == []
+    assert fake.spindle_rpm == 10
+    with other.reserve("camera only", resources=["camera"], wait=False):
+        assert fake.received.count("M5") == 1
+
+    fake.spindle = True
+    with other.reserve("retry", wait=False):
+        assert fake.received.count("M5") == 2
+        assert fake.spindle_rpm == 0
+
+
+def test_cancelled_spindle_handover_retries_stop(make_rig, monkeypatch):
+    thread, fake, rig = make_rig(spindle=True)
+    with rig.reserve("first session") as job:
+        job.send("M4 S10")
+
+    service = thread.service
+
+    async def cancel_during_stop():
+        arrived = asyncio.Event()
+        command = service._command
+
+        async def pause_stop(line, **kwargs):
+            if line == "M5":
+                arrived.set()
+                await asyncio.Future()
+            return await command(line, **kwargs)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(service, "_command", pause_stop)
+            acquiring = asyncio.create_task(service.acquire("second-client", "next session", user="operator-b"))
+            await asyncio.wait_for(arrived.wait(), timeout=2)
+            acquiring.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await acquiring
+
+    thread.call(cancel_during_stop())
+    assert rig.status()["holders"] == []
+    assert fake.spindle_rpm == 10
+    monkeypatch.setattr("rig_motion.server._peer_user", lambda writer: "operator-b")
+    with RigClient(rig.socket_path, owner="second-client").reserve("retry", wait=False):
+        assert fake.spindle_rpm == 0
 
 
 def test_events_stream_shows_commands(make_rig):

@@ -1,8 +1,10 @@
 # Wiring
 
+[![Full-size frikkbot wiring diagram in dark mode](diagram-dark.svg)](diagram-dark.svg?raw=true)
+
 The diagram and connection tables show the machine’s configured wiring. A wire drawn to a named terminal identifies its assigned pin or screw. When only the plug is known, the cable ends at that plug. Both views come from the [wiring record](wiring.json) and [part interfaces](../parts/interfaces.json). [Wiring diagram and connection tables](connections.md)
 
-Open `diagram.svg` from your checkout in a browser. Select an underlined device tag to open its placement in the GitHub parts catalog, or a cable name to open its part model. On GitHub’s image preview, use the links in the [cable table](connections.md#cables) or [component interface table](connections.md#component-interfaces).
+Open `diagram.svg` from your checkout in a browser. Select an underlined device tag or cable name to open its model in the GitHub parts catalog. The model profile starts with the part name and available CAD preview, then lists its placements under **Used in**. On GitHub’s image preview, use the links in the [cable table](connections.md#cables) or [component interface table](connections.md#component-interfaces).
 
 In the [parts catalog](../parts/catalog.md), each illustrated part has a **Wiring diagram** line. Choose a placement or cable to open the drawing. A standalone SVG opened in a browser highlights that label. GitHub’s file preview displays the whole drawing.
 

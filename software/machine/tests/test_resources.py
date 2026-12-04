@@ -22,7 +22,7 @@ def other(client, owner):
 
 
 def external_lock(path):
-    """Lock a camera's lock file the way frikkbot's camera code does (flock)."""
+    """Act as an external program holding the camera's exclusive lock."""
     fd = os.open(path, os.O_RDWR)
     fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     return fd
@@ -50,21 +50,21 @@ def test_status_lists_resources_and_lock_files(rig):
 
 def test_camera_reservation_holds_the_lock_file_until_released(rig):
     st, fake, client, locks = rig
-    with client.reserve("scan", resources=("motion", "oakd")) as job:
-        assert not lock_is_free(locks / "oakd.lock")          # frikkbot's flock would fail now
+    with client.reserve("capture", resources=("motion", "oakd")) as job:
+        assert not lock_is_free(locks / "oakd.lock")
         assert lock_is_free(locks / "usbcam.lock")
-        assert client.cameras()["oakd"]["held_by"]["purpose"] == "scan"
+        assert client.cameras()["oakd"]["held_by"]["purpose"] == "capture"
         job.send("G91")
     assert lock_is_free(locks / "oakd.lock")
 
 
 def test_disjoint_reservations_are_held_at_the_same_time(rig):
     st, fake, client, locks = rig
-    with client.reserve("cut", resources=("motion",)):
+    with client.reserve("move", resources=("motion",)):
         with other(client, "preview").reserve("usb preview", resources=("usbcam",), wait=False):
             holders = client.status()["holders"]
-            assert sorted(h["purpose"] for h in holders) == ["cut", "usb preview"]
-            assert client.status()["holder"]["purpose"] == "cut"   # the motion holder
+            assert sorted(h["purpose"] for h in holders) == ["move", "usb preview"]
+            assert client.status()["holder"]["purpose"] == "move"   # the motion holder
 
 
 def test_camera_only_reservation_cannot_send_gcode(rig):
@@ -77,7 +77,7 @@ def test_camera_only_reservation_cannot_send_gcode(rig):
 
 def test_all_or_nothing_and_first_come_first_served_per_resource(rig):
     st, fake, client, locks = rig
-    a = client.reserve("cut", resources=("motion",))
+    a = client.reserve("move", resources=("motion",))
     order = []
 
     def want(owner, resources):
@@ -85,46 +85,46 @@ def test_all_or_nothing_and_first_come_first_served_per_resource(rig):
             order.append(owner)
             time.sleep(0.2)
 
-    b = threading.Thread(target=want, args=("scan", ("motion", "oakd")))
+    b = threading.Thread(target=want, args=("capture", ("motion", "oakd")))
     b.start()
     time.sleep(0.3)
-    # the scan waits for motion and holds nothing meanwhile: the camera is still free
+    # the capture request waits for motion and holds nothing meanwhile: the camera is still free
     assert lock_is_free(locks / "oakd.lock")
     assert client.status()["waiting"][0]["waiting_for"].startswith("motion")
-    # a later camera-only request must not overtake the scan on the camera it waits for
+    # a later camera-only request must not overtake the capture request on the camera it waits for
     c = threading.Thread(target=want, args=("preview", ("oakd",)))
     c.start()
     time.sleep(0.3)
-    assert [w["owner"] for w in client.status()["waiting"]] == ["scan", "preview"]
+    assert [w["owner"] for w in client.status()["waiting"]] == ["capture", "preview"]
     # ...but an unrelated request goes straight through
     with other(client, "usb").reserve("usb", resources=("usbcam",), wait=False):
         pass
     a.release()
     b.join(5)
     c.join(5)
-    assert order == ["scan", "preview"]
+    assert order == ["capture", "preview"]
 
 
 def test_camera_locked_outside_rig_motion_keeps_requests_waiting(rig):
     st, fake, client, locks = rig
-    fd = external_lock(locks / "oakd.lock")          # e.g. frikkbot's preview is running
+    fd = external_lock(locks / "oakd.lock")
     try:
         assert client.cameras()["oakd"]["in_use_outside"] is True
         with pytest.raises(RigError) as err:
-            client.reserve("scan", resources=("motion", "oakd"), wait=False)
+            client.reserve("capture", resources=("motion", "oakd"), wait=False)
         assert "outside rig-motion" in str(err.value)
         got = threading.Event()
 
-        def scan():
-            with client.reserve("scan", resources=("motion", "oakd")):
+        def capture():
+            with client.reserve("capture", resources=("motion", "oakd")):
                 got.set()
                 time.sleep(0.2)
 
-        t = threading.Thread(target=scan)
+        t = threading.Thread(target=capture)
         t.start()
         time.sleep(0.5)
         assert not got.is_set()
-        # motion alone must stay free meanwhile: the waiting scan holds nothing
+        # motion alone must stay free meanwhile: the waiting capture request holds nothing
         with other(client, "jog").reserve("jog", wait=False) as job:
             job.send("G91")
     finally:
@@ -145,7 +145,7 @@ def test_crashed_holder_frees_its_cameras(rig):
 
 def test_emergency_stop_frees_the_motion_holders_cameras(rig):
     st, fake, client, locks = rig
-    job = client.reserve("scan", resources=("motion", "oakd"))
+    job = client.reserve("capture", resources=("motion", "oakd"))
     other(client, "operator").stop()
     time.sleep(0.3)
     assert lock_is_free(locks / "oakd.lock")

@@ -7,7 +7,7 @@
 
 Open the full-size SVG in [light](diagram.svg?raw=true) or [dark](diagram-dark.svg?raw=true).
 
-In a browser, select an underlined device tag for its placement or a cable name for its part model. The [cable table](#cables) and [component interface table](#component-interfaces) carry the same links.
+In a browser, select an underlined device tag or cable name to open its model in the parts catalog. The [cable table](#cables) and [component interface table](#component-interfaces) carry the same links.
 
 The diagram shows the configured wiring. Individual conductors run to their assigned terminals. Where only a plug is identified, the cable jacket ends at the plug.
 
@@ -93,29 +93,29 @@ This inventory includes the documented ports and terminals on each device. The c
 
 | Component | Ports and their contacts | Other terminals |
 | --- | --- | --- |
-| <a id="act-stp-001-001"></a>FLSUN 42SHDC4047Z-23B stepper motor ([ACT-STP-001-001](../parts/catalog.md#act-stp-001-001)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
-| <a id="act-stp-001-002"></a>FLSUN 42SHDC4047Z-23B stepper motor ([ACT-STP-001-002](../parts/catalog.md#act-stp-001-002)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
-| <a id="act-stp-001-003"></a>FLSUN 42SHDC4047Z-23B stepper motor ([ACT-STP-001-003](../parts/catalog.md#act-stp-001-003)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
-| <a id="ele-adp-001-001"></a>Luxonis OAK USB-C Y adapter ([ELE-ADP-001-001](../parts/catalog.md#ele-adp-001-001)) | DATA (Data · USB symbol) · USB Type-C receptacle<br>AUX (Power · lightning symbol) · USB Type-C receptacle | — |
-| <a id="ele-cmp-001-001"></a>Raspberry Pi 5, 8 GB ([ELE-CMP-001-001](../parts/catalog.md#ele-cmp-001-001)) | USB0_P1 (usb0 port 1 · blue USB-A (USB 3)) · USB Type-A receptacle<br>USB0_P2 (usb0 port 2 · black USB-A (USB 2)) · USB Type-A receptacle — USB0_P2_1 (Pin 1 · VBUS), USB0_P2_2 (Pin 2 · D−), USB0_P2_3 (Pin 3 · D+), USB0_P2_4 (Pin 4 · GND)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3)) · USB Type-A receptacle<br>USB1_P2 (usb1 port 2 · black USB-A (USB 2)) · USB Type-A receptacle<br>USB_C (USB-C power) · USB Type-C receptacle | — |
-| <a id="ele-ctl-001-001"></a>Makerbase MKS Gen_L V1.0 motion controller ([ELE-CTL-001-001](../parts/catalog.md#ele-ctl-001-001)) | X_MINUS (X− endstop header) — X_MINUS_5V (Top · +5 V), X_MINUS_GND (Middle · GND), X_MINUS_SIGNAL (Bottom · signal D3)<br>Z_PLUS (Z+ endstop header) — Z_PLUS_5V (Top · +5 V), Z_PLUS_GND (Middle · GND), Z_PLUS_SIGNAL (Bottom · signal D19)<br>X (X motor · JM1_M3) — X_2B (Pin 4 · 2B), X_2A (Pin 3 · 2A), X_1A (Pin 2 · 1A), X_1B (Pin 1 · 1B)<br>Z (Z motor · JM1_M5) — Z_2B (Pin 4 · 2B), Z_2A (Pin 3 · 2A), Z_1A (Pin 2 · 1A), Z_1B (Pin 1 · 1B)<br>Y (Y motor socket)<br>E0 (E0 motor · JM1_M1) — E0_2B (Pin 4 · 2B), E0_2A (Pin 3 · 2A), E0_1A (Pin 2 · 1A), E0_1B (Pin 1 · 1B)<br>J14 (J14 auxiliary output)<br>DRIVER_X (X plug-in driver socket)<br>DRIVER_Y (Y plug-in driver socket)<br>DRIVER_Z (Z plug-in driver socket)<br>DRIVER_E0 (E0 plug-in driver socket)<br>DRIVER_E1 (E1 plug-in driver socket)<br>USB (USB serial data) · USB Type-B (full size) | J12_POS (J12 +)<br>J12_NEG (J12 −) |
-| <a id="ele-drv-001-001"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-001](../parts/catalog.md#ele-drv-001-001)) | pins (Carrier pins) | — |
-| <a id="ele-drv-001-002"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-002](../parts/catalog.md#ele-drv-001-002)) | pins (Carrier pins) | — |
-| <a id="ele-drv-001-003"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-003](../parts/catalog.md#ele-drv-001-003)) | pins (Carrier pins) | — |
-| <a id="ele-drv-001-004"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-004](../parts/catalog.md#ele-drv-001-004)) | pins (Carrier pins) | — |
-| <a id="ele-lgt-001-001"></a>Microscope ring light ([ELE-LGT-001-001](../parts/catalog.md#ele-lgt-001-001)) | — | — |
-| <a id="ele-lgt-002-001"></a>Line laser module ([ELE-LGT-002-001](../parts/catalog.md#ele-lgt-002-001)) | — | — |
-| <a id="ele-swi-001-001"></a>KCD4 mains rocker switch ([ELE-SWI-001-001](../parts/catalog.md#ele-swi-001-001)) | — | ?1<br>?2<br>?3<br>?4 |
-| <a id="ele-trm-001-001"></a>Three-position feed-through terminal strip ([ELE-TRM-001-001](../parts/catalog.md#ele-trm-001-001)) | — | A1 ↔ B1<br>A2 ↔ B2<br>A3 ↔ B3 |
+| <a id="act-stp-001-001"></a>FLSUN 42SHDC4047Z-23B stepper motor ([ACT-STP-001-001](../parts/catalog.md#act-stp-001)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
+| <a id="act-stp-001-002"></a>FLSUN 42SHDC4047Z-23B stepper motor ([ACT-STP-001-002](../parts/catalog.md#act-stp-001)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
+| <a id="act-stp-001-003"></a>FLSUN 42SHDC4047Z-23B stepper motor ([ACT-STP-001-003](../parts/catalog.md#act-stp-001)) | lead (Motor plug) · Six-position motor plug — P1, P2, P3, P4, P5, P6 | — |
+| <a id="ele-adp-001-001"></a>Luxonis OAK USB-C Y adapter ([ELE-ADP-001-001](../parts/catalog.md#ele-adp-001)) | DATA (Data · USB symbol) · USB Type-C receptacle<br>AUX (Power · lightning symbol) · USB Type-C receptacle | — |
+| <a id="ele-cmp-001-001"></a>Raspberry Pi 5, 8 GB ([ELE-CMP-001-001](../parts/catalog.md#ele-cmp-001)) | USB0_P1 (usb0 port 1 · blue USB-A (USB 3)) · USB Type-A receptacle<br>USB0_P2 (usb0 port 2 · black USB-A (USB 2)) · USB Type-A receptacle — USB0_P2_1 (Pin 1 · VBUS), USB0_P2_2 (Pin 2 · D−), USB0_P2_3 (Pin 3 · D+), USB0_P2_4 (Pin 4 · GND)<br>USB1_P1 (usb1 port 1 · blue USB-A (USB 3)) · USB Type-A receptacle<br>USB1_P2 (usb1 port 2 · black USB-A (USB 2)) · USB Type-A receptacle<br>USB_C (USB-C power) · USB Type-C receptacle | — |
+| <a id="ele-ctl-001-001"></a>Makerbase MKS Gen_L V1.0 motion controller ([ELE-CTL-001-001](../parts/catalog.md#ele-ctl-001)) | X_MINUS (X− endstop header) — X_MINUS_5V (Top · +5 V), X_MINUS_GND (Middle · GND), X_MINUS_SIGNAL (Bottom · signal D3)<br>Z_PLUS (Z+ endstop header) — Z_PLUS_5V (Top · +5 V), Z_PLUS_GND (Middle · GND), Z_PLUS_SIGNAL (Bottom · signal D19)<br>X (X motor · JM1_M3) — X_2B (Pin 4 · 2B), X_2A (Pin 3 · 2A), X_1A (Pin 2 · 1A), X_1B (Pin 1 · 1B)<br>Z (Z motor · JM1_M5) — Z_2B (Pin 4 · 2B), Z_2A (Pin 3 · 2A), Z_1A (Pin 2 · 1A), Z_1B (Pin 1 · 1B)<br>Y (Y motor socket)<br>E0 (E0 motor · JM1_M1) — E0_2B (Pin 4 · 2B), E0_2A (Pin 3 · 2A), E0_1A (Pin 2 · 1A), E0_1B (Pin 1 · 1B)<br>J14 (J14 auxiliary output)<br>DRIVER_X (X plug-in driver socket)<br>DRIVER_Y (Y plug-in driver socket)<br>DRIVER_Z (Z plug-in driver socket)<br>DRIVER_E0 (E0 plug-in driver socket)<br>DRIVER_E1 (E1 plug-in driver socket)<br>USB (USB serial data) · USB Type-B (full size) | J12_POS (J12 +)<br>J12_NEG (J12 −) |
+| <a id="ele-drv-001-001"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-001](../parts/catalog.md#ele-drv-001)) | pins (Carrier pins) | — |
+| <a id="ele-drv-001-002"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-002](../parts/catalog.md#ele-drv-001)) | pins (Carrier pins) | — |
+| <a id="ele-drv-001-003"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-003](../parts/catalog.md#ele-drv-001)) | pins (Carrier pins) | — |
+| <a id="ele-drv-001-004"></a>Plug-in stepper-driver carrier ([ELE-DRV-001-004](../parts/catalog.md#ele-drv-001)) | pins (Carrier pins) | — |
+| <a id="ele-lgt-001-001"></a>Microscope ring light ([ELE-LGT-001-001](../parts/catalog.md#ele-lgt-001)) | — | — |
+| <a id="ele-lgt-002-001"></a>Line laser module ([ELE-LGT-002-001](../parts/catalog.md#ele-lgt-002)) | — | — |
+| <a id="ele-swi-001-001"></a>KCD4 mains rocker switch ([ELE-SWI-001-001](../parts/catalog.md#ele-swi-001)) | — | ?1<br>?2<br>?3<br>?4 |
+| <a id="ele-trm-001-001"></a>Three-position feed-through terminal strip ([ELE-TRM-001-001](../parts/catalog.md#ele-trm-001)) | — | A1 ↔ B1<br>A2 ↔ B2<br>A3 ↔ B3 |
 | Unidentified auxiliary power source (OAK-AUX-FEED) | — | — |
-| <a id="pwr-inl-001-001"></a>AC-14 mains inlet ([PWR-INL-001-001](../parts/catalog.md#pwr-inl-001-001)) | mains (Panel inlet) | ?1<br>?2<br>?3 |
-| <a id="pwr-psu-001-001"></a>JGY-360-12 12 V power supply ([PWR-PSU-001-001](../parts/catalog.md#pwr-psu-001-001)) | — | T1 (+V)<br>T2 (+V)<br>T3 (+V)<br>T4 (−V)<br>T5 (−V)<br>T6 (−V)<br>T7 (Earth)<br>T8 (N)<br>T9 (L) |
-| <a id="pwr-sup-001-001"></a>Dell 65 W USB-C GaN AC adapter (9430J) ([PWR-SUP-001-001](../parts/catalog.md#pwr-sup-001-001)) | AC (C6 inlet) · IEC 60320 C6 — L (Line), N (Neutral), PE (Protective earth)<br>out (USB-C output) | — |
-| <a id="sen-cam-001-001"></a>MakerBot Replicator Z18 camera, DMM-1118 V1.0 ([SEN-CAM-001-001](../parts/catalog.md#sen-cam-001-001)) | camera-plug (MakerBot 5-pin plug) · Keyed five-position connector — U1 (nominal +5 V), U2 (USB D−), U3 (USB D+), U4 (GND), U5 (Function unknown) | — |
-| <a id="sen-cam-002-001"></a>Luxonis OAK-D Pro autofocus, DM9098 enclosure ([SEN-CAM-002-001](../parts/catalog.md#sen-cam-002-001)) | USB (USB-C data and power) · USB Type-C | — |
-| <a id="sen-lim-001-001"></a>Lever home switch, 20 × 9.8 × 6 mm ([SEN-LIM-001-001](../parts/catalog.md#sen-lim-001-001)) | — | hinge_end (C · common)<br>middle (NO · normally open)<br>free_end (NC · normally closed) |
-| <a id="sen-lim-001-002"></a>Lever home switch, 20 × 9.8 × 6 mm ([SEN-LIM-001-002](../parts/catalog.md#sen-lim-001-002)) | — | hinge_end (C · common)<br>middle (NO · normally open)<br>free_end (NC · normally closed) |
-| <a id="str-ext-005-001"></a>T2020-C support rail, 420 mm ([STR-EXT-005-001](../parts/catalog.md#str-ext-005-001)) | — | PE (Bonding bolt) |
+| <a id="pwr-inl-001-001"></a>AC-14 mains inlet ([PWR-INL-001-001](../parts/catalog.md#pwr-inl-001)) | mains (Panel inlet) | ?1<br>?2<br>?3 |
+| <a id="pwr-psu-001-001"></a>JGY-360-12 12 V power supply ([PWR-PSU-001-001](../parts/catalog.md#pwr-psu-001)) | — | T1 (+V)<br>T2 (+V)<br>T3 (+V)<br>T4 (−V)<br>T5 (−V)<br>T6 (−V)<br>T7 (Earth)<br>T8 (N)<br>T9 (L) |
+| <a id="pwr-sup-001-001"></a>Dell 65 W USB-C GaN AC adapter (9430J) ([PWR-SUP-001-001](../parts/catalog.md#pwr-sup-001)) | AC (C6 inlet) · IEC 60320 C6 — L (Line), N (Neutral), PE (Protective earth)<br>out (USB-C output) | — |
+| <a id="sen-cam-001-001"></a>MakerBot Replicator Z18 camera, DMM-1118 V1.0 ([SEN-CAM-001-001](../parts/catalog.md#sen-cam-001)) | camera-plug (MakerBot 5-pin plug) · Keyed five-position connector — U1 (nominal +5 V), U2 (USB D−), U3 (USB D+), U4 (GND), U5 (Function unknown) | — |
+| <a id="sen-cam-002-001"></a>Luxonis OAK-D Pro autofocus, DM9098 enclosure ([SEN-CAM-002-001](../parts/catalog.md#sen-cam-002)) | USB (USB-C data and power) · USB Type-C | — |
+| <a id="sen-lim-001-001"></a>Lever home switch, 20 × 9.8 × 6 mm ([SEN-LIM-001-001](../parts/catalog.md#sen-lim-001)) | — | hinge_end (C · common)<br>middle (NO · normally open)<br>free_end (NC · normally closed) |
+| <a id="sen-lim-001-002"></a>Lever home switch, 20 × 9.8 × 6 mm ([SEN-LIM-001-002](../parts/catalog.md#sen-lim-001)) | — | hinge_end (C · common)<br>middle (NO · normally open)<br>free_end (NC · normally closed) |
+| <a id="str-ext-005-001"></a>T2020-C support rail, 420 mm ([STR-EXT-005-001](../parts/catalog.md#str-ext-005)) | — | PE (Bonding bolt) |
 | 230 V AC wall supply (WALL) | A (AC outlet)<br>B (AC outlet) | — |
 
 Generated with `just wiring` from the [wiring record](wiring.json), [model interfaces](../parts/interfaces.json) and [part names](../parts/parts-list.csv).

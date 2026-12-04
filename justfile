@@ -10,7 +10,15 @@ setup:
 
 # Run a file on a fresh simulator, or give a directory to choose a file interactively.
 simulate program="software/machine/examples/first-move.gcode":
-    @software/machine/.venv/bin/python software/machine/scripts/simulate-file.py "$1"
+    @software/machine/.venv/bin/python software/machine/scripts/simulate-file.py -- "$1"
+
+# Open the terminal interface on a private simulator with reservable cameras.
+tui directory="software/machine/examples":
+    @software/machine/.venv/bin/python software/machine/scripts/simulate-file.py --tui -- "$1"
+
+# Open the onboard computer's installed TUI over SSH with your operator account.
+tui-machine destination="frikkbot-machine":
+    @ssh -t -- "$1" /opt/rig-motion/.venv/bin/rig-motion tui
 
 # Exercise the shared service, drive calculations, firmware and hardware authoring tools.
 test:

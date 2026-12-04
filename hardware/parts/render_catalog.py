@@ -5,6 +5,7 @@ import io
 import json
 import os
 import re
+import struct
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -100,15 +101,32 @@ def local_link(label, path):
     return f"[{label}]({url}{'#' + quote(anchor) if anchor else ''})"
 
 
-def preview_image(row, preview_names, *, thumbnail=False):
+def read_preview_sizes(directory):
+    sizes = {}
+    for path in directory.glob("*.png"):
+        with path.open("rb") as stream:
+            header = stream.read(24)
+        if not header.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or len(header) != 24:
+            raise ValueError(f"Invalid PNG header in {path}")
+        sizes[path.name] = struct.unpack(">II", header[16:])
+        if 0 in sizes[path.name]:
+            raise ValueError(f"Invalid image dimensions in {path}")
+    return sizes
+
+
+def preview_image(row, preview_sizes, *, thumbnail=False):
     filename = f"{row['model_tag']}.png"
-    if filename not in preview_names:
+    if filename not in preview_sizes:
         return "—" if thumbnail else ""
     path = f"previews/{filename}"
     alt = escape(f"CAD view of {row['part']}")
+    source_width, source_height = preview_sizes[filename]
+    width = 65 if thumbnail else 240
+    height = max(1, round(width * source_height / source_width))
+    dimensions = f'width="{width}" height="{height}"'
     if thumbnail:
-        return f'[<img src="{path}" width="64" alt="Enlarge {table_cell(alt)}">]({path})'
-    return f'<img src="{path}" width="240" alt="{alt}">'
+        return f'[<img src="{path}" {dimensions} alt="Enlarge {table_cell(alt)}">]({path})'
+    return f'<img src="{path}" {dimensions} alt="{alt}">'
 
 
 def read_diagram_links(path):
@@ -122,8 +140,9 @@ def read_diagram_links(path):
     return by_model
 
 
-def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_names=(), diagram_links=None):
+def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_sizes=None, diagram_links=None):
     downloads = downloads or {}
+    preview_sizes = preview_sizes or {}
     diagram_links = diagram_links or {}
     references = defaultdict(list)
     for ref in read_rows(CAD / "standalone-references.csv"):
@@ -152,7 +171,7 @@ def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_n
         if row["scope"] in BUILD_SCOPES:
             tag = row["model_tag"]
             source = row["purchase_source"] or "—"
-            lines.append(f"| {preview_image(row, preview_names, thumbnail=True)} | [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | "
+            lines.append(f"| {preview_image(row, preview_sizes, thumbnail=True)} | [{tag}](#{tag.lower()}) | {table_cell(row['part'])} | "
                          f"{row['quantity'] or 'Unknown'} | {table_cell(row['how_to_obtain'])} | "
                          f"{table_cell(source)} |")
     lines += ["", "## Options, spares and earlier models", "",
@@ -161,28 +180,31 @@ def render_catalog(records, acquisitions, wiring_tags, downloads=None, preview_n
     for row in ordered:
         if row["scope"] not in BUILD_SCOPES:
             tag = row["model_tag"]
-            lines.append(f"| {preview_image(row, preview_names, thumbnail=True)} | [{tag}](#{tag.lower()}) | "
+            lines.append(f"| {preview_image(row, preview_sizes, thumbnail=True)} | [{tag}](#{tag.lower()}) | "
                          f"{table_cell(row['part'])} | {table_cell(row['scope'])} |")
     lines += ["", "## Model details", "", " · ".join(f"[{code}](#{code.lower()})" for code in groups), ""]
     for family, rows in groups.items():
         lines += [f"### {family}", ""]
         for row in rows:
             tag = row["model_tag"]
+            placements = row["used_in"].split()
+            if placements:
+                # Existing placement bookmarks should also open at the model heading.
+                lines += ["".join(f'<a name="{key.lower()}"></a>' for key in placements), ""]
             lines += [f"#### {tag}", "", f"**{row['part']}** · {row['assembly']} · {row['scope']}", ""]
-            if image := preview_image(row, preview_names):
+            if image := preview_image(row, preview_sizes):
                 lines += [image, ""]
             lines += [row["specification"], ""]
             if row["scope"] in BUILD_SCOPES:
                 basis = f" ({row['basis']})" if row["basis"] else ""
                 lines += [f"**Quantity per build** · {row['quantity'] or 'Unknown'}{basis}", ""]
             lines += [f"**How to obtain** · {row['how_to_obtain']}", ""]
-            placements = row["used_in"].split()
             if placements:
                 links = []
                 for key in placements:
                     index = "../wiring/connections.md" if key in wiring_tags else "../cad/placement-index.md"
                     anchor = key.lower()
-                    links.append(f'<a name="{anchor}"></a>[{key}]({index}#{anchor})')
+                    links.append(f'[{key}]({index}#{anchor})')
                 lines += ["**Used in** · " + " · ".join(links), ""]
             if tag in diagram_links:
                 lines += ["**Wiring diagram** · " + " · ".join(diagram_links[tag]), ""]
@@ -284,12 +306,12 @@ def refresh_catalog(check):
     if unknown:
         raise ValueError(f"acquiring.csv refers to unknown model tags: {sorted(unknown)}")
     downloads = builder_files()
-    preview_names = {p.name for p in (PARTS / "previews").glob("*.png") if p.is_file()}
+    preview_sizes = read_preview_sizes(PARTS / "previews")
     diagram_links = read_diagram_links(PARTS.parent / "wiring/diagram.svg")
     outputs = {
         parts_csv: refreshed_parts,
         PARTS / "catalog.md": render_catalog(models, acquisitions, {p["placement_tag"] for p in wiring_placements},
-                                             downloads, preview_names, diagram_links),
+                                             downloads, preview_sizes, diagram_links),
         PARTS / "downloads/README.md": render_downloads(models, downloads),
         CAD / "placement-index.md": render_placements(placements),
     }

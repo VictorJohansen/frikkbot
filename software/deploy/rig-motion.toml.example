@@ -34,7 +34,13 @@ lock_dir = "/run/rig-motion/locks"
 [cameras]
 # Cameras that can be reserved together with (or without) motion. Each name maps to a
 # lock file ("" = <lock_dir>/<name>.lock). rig-motion holds the lock while a
-# reservation holds the camera; point frikkbot's camera lock settings at the same files
-# so its preview/recording and scan3d never use a camera at the same time.
+# reservation holds the camera. Programs that access a camera directly must acquire
+# the same lock before opening it.
 oakd = ""
 usbcam = ""
+
+[resource_tags]
+# Installed positions in hardware/parts/catalog.md, keyed by service resource.
+motion = "ELE-CTL-001-001"
+oakd = "SEN-CAM-002-001"
+usbcam = "SEN-CAM-001-001"

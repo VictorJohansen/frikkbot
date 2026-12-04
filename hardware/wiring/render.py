@@ -200,9 +200,9 @@ def link_tag_labels(svg, devices, cables, *, background=None):
                     continue
                 tag = match[0]
                 use = ("device", tag)
-                model = tag.rsplit("-", 1)[0]
+                model = match[1]
             # Wrap just the positioned text so the route remains available for tracing.
-            link = ET.Element(f"{{{SVG}}}a", {"href": f"{CATALOG_URL}#{tag.lower()}"})
+            link = ET.Element(f"{{{SVG}}}a", {"href": f"{CATALOG_URL}#{model.lower()}"})
             if cable_id is not None:
                 ET.SubElement(link, f"{{{SVG}}}title").text = f"{cable_id} · {tag}"
             label.set("text-decoration", "underline")
@@ -296,8 +296,8 @@ def interface_table(circuit, drawing_anchors, drawing_references):
             else:
                 other.append(named(contact))
         name = cell(f"{component.label} ({key})")
-        if PLACEMENT_TAG.fullmatch(key):
-            catalog = f"../parts/catalog.md#{key.lower()}"
+        if match := PLACEMENT_TAG.fullmatch(key):
+            catalog = f"../parts/catalog.md#{match[1].lower()}"
             name = f'<a id="{key.lower()}"></a>{cell(component.label)} ([{key}]({catalog}))'
         values = [name, "<br>".join(ports) or "—", "<br>".join(other) or "—"]
         lines.append("| " + " | ".join(values) + " |")
@@ -315,8 +315,8 @@ def connection_guide(circuit, wiring):
         '  <img src="diagram.svg" alt="frikkbot wiring diagram showing devices, cables and terminal connections">',
         "</picture>", "",
         "Open the full-size SVG in [light](diagram.svg?raw=true) or [dark](diagram-dark.svg?raw=true).", "",
-        "In a browser, select an underlined device tag for its placement "
-        "or a cable name for its part model. The [cable table](#cables) and "
+        "In a browser, select an underlined device tag or cable name to open its model in the parts catalog. "
+        "The [cable table](#cables) and "
         "[component interface table](#component-interfaces) carry the same links.", "",
         "The diagram shows the configured wiring. Individual conductors run to their assigned terminals. "
         "Where only a plug is identified, the cable jacket ends at the plug.", "",

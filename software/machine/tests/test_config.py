@@ -13,12 +13,23 @@ def test_example_config_loads():
     assert config.socket_mode == 0o660
     assert config.home_axes == "XZ"
     assert config.console_idle_release_s == 60
+    catalog = (EXAMPLE.parents[2] / "hardware/parts/catalog.md").read_text()
+    assert set(config.resource_tags) == {"motion", *config.cameras}
+    for tag in config.resource_tags.values():
+        assert tag in catalog
 
 
 def test_unknown_setting_is_an_error(tmp_path):
     path = tmp_path / "bad.toml"
     path.write_text('[serial]\ndevise = "/dev/ttyUSB0"\n')
     with pytest.raises(ValueError, match="devise"):
+        Config.load(path)
+
+
+def test_tag_requires_a_configured_resource(tmp_path):
+    path = tmp_path / "rig.toml"
+    path.write_text('[resource_tags]\nwebcam = "SEN-CAM-001-001"\n')
+    with pytest.raises(ValueError, match="unknown resource"):
         Config.load(path)
 
 

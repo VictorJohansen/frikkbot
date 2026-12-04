@@ -7,16 +7,14 @@ so any project can vendor or install it.
 
     from rig_motion.client import RigClient
 
-    rig = RigClient(owner="scan3d")
-    print(rig.status()["holder"])        # who has the rig right now
+    rig = RigClient(owner="platter-test")
+    print(rig.status()["holder"])        # current motion reservation
     print(rig.position())                # {'X': .., 'Y': .., 'Z': .., 'A': ..}
 
-    with rig.reserve("scan of benchy") as job:      # waits in the queue if needed
+    with rig.reserve("rotate platter by 10 degrees") as job:
         job.send("G91")
-        for _ in range(36):
-            job.move(theta=10, feed=600)            # or job.send("G1 A10 F600")
-            job.wait()                              # M400: the turntable has stopped
-            ...capture...
+        job.move(theta=10, feed=600)                # G1 A10 F600
+        job.wait()                                  # M400 waits for motion to finish
     # leaving the block releases the rig (after an M400) for the next job in the queue
 
 Errors: RigError (with .code) for anything the service refuses; CommandRejected when
@@ -200,12 +198,14 @@ class RigClient:
 
 
 class Reservation:
-    def __init__(self, client, purpose, wait, timeout, mode, resources=("motion",)):
+    def __init__(self, client, purpose, wait, timeout, mode, resources=("motion",), *, _on_connect=None):
         self.client = client
         self.purpose = purpose
         self.resources = tuple(resources)
         self._conn = _Connection(client.socket_path, None)   # waiting in the queue may take long
         try:
+            if _on_connect is not None:
+                _on_connect(self._conn.sock)
             response = self._conn.call({"op": "acquire", "owner": client.owner, "purpose": purpose,
                                         "mode": mode, "wait": wait, "timeout": timeout,
                                         "resources": list(self.resources)})
@@ -213,6 +213,7 @@ class Reservation:
             self._conn.close()
             raise
         self.token = response["token"]
+        self.granted_at = response.get("holder", {}).get("granted_at")
         self.released = False
 
     def send(self, line, check=True):
