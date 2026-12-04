@@ -291,10 +291,14 @@ def cable_memberships(wiring, devices):
 
 def validate_wiring(doc, interfaces, placement_models, model_tags):
     """Check topology against previously validated model definitions."""
-    fields(doc, "wiring", {"schema_version", "devices", "boundaries", "cables", "wires", "splices", "plug_ins"},
+    fields(doc, "wiring", {"schema_version", "devices", "device_labels", "boundaries", "cables", "wires", "splices", "plug_ins"},
            {"devices"})
     version(doc, "wiring")
     devices = device_interfaces(doc["devices"], interfaces, placement_models, model_tags)
+    for tag, label in object_map(doc.get("device_labels", {}), "device_labels").items():
+        if tag not in devices:
+            raise ValueError(f"device_labels.{tag}: unknown installed device")
+        text(label, f"device_labels.{tag}")
     occupied = validate_plug_ins(doc.get("plug_ins", {}), devices)
     for key, boundary in object_map(doc.get("boundaries", {}), "boundaries").items():
         where = f"boundaries.{key}"

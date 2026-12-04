@@ -278,7 +278,7 @@ class RenderTests(unittest.TestCase):
         svg = linked_svg(circuit)
         self.assertIsNone(svg.find(".//*[@data-plug-in-id]"))
         socket = svg.find(".//*[@data-port-id='DRIVER_X']")
-        self.assertIn(f"{driver} fitted", list(socket.itertext()))
+        self.assertIn(f"Driver module · {driver}", list(socket.itertext()))
         self.assertEqual(svg.findall(".//" + target), [socket.find(target)])
         module_link = socket.find(target)
         self.assertEqual(module_link.get("data-part-model"), DRIVER)
@@ -356,6 +356,7 @@ class RenderTests(unittest.TestCase):
         wiring["devices"].append({"id": bench, "model": SWITCH, "label": "Legacy bench placement"})
         spare = SWITCH + "-004"
         wiring["devices"].append({"id": spare, "model": SWITCH})
+        wiring["device_labels"] = {RADIAL: "Limit Switch R", bench: "Bench | Switch"}
         wiring["splices"] = {"S1": {"label": "Solder joint"}}
         wiring["cables"].update({key: {"model": model} for key, model in ids.items()})
         wiring["cables"]["pigtail"]["colors"] = ["grey"]
@@ -401,10 +402,10 @@ class RenderTests(unittest.TestCase):
                     self.assertIsNotNone(svg.find(f".//*[@data-{attr}-id='{value}']"))
             guide = guide_path.read_text()
             self.assertIn("green/yellow", guide)
-            for tag in (RADIAL, bench, spare):
+            for tag, label in [(RADIAL, "Limit Switch R"), (bench, "Bench | Switch"), (spare, "Lever | switch")]:
                 component = svg.find(f".//*[@data-component-id='{tag}']")
-                self.assertIn("Lever | switch", [node.text for node in component.findall("{*}text")])
-                self.assertIn(f'<a id="{tag.lower()}"></a>Lever &#124; switch ([{tag}]', guide)
+                self.assertEqual(component.find("{*}text[@class='name']").text, label)
+                self.assertIn(f'<a id="{tag.lower()}"></a>{label.replace("|", "&#124;")} ([{tag}]', guide)
             for placement_note in ("R Switch", "Legacy bench placement"):
                 self.assertNotIn(placement_note, guide)
                 self.assertNotIn(placement_note, list(svg.getroot().itertext()))

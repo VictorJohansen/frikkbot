@@ -151,6 +151,14 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown terminal"):
             self.check()
 
+    def test_device_labels_require_an_installed_tag_and_a_name(self):
+        self.wiring["device_labels"] = {SWITCH: "Limit Switch R"}
+        with self.assertRaisesRegex(ValueError, "unknown installed device"):
+            self.check()
+        self.wiring["device_labels"] = {RADIAL: " "}
+        with self.assertRaisesRegex(ValueError, "nonblank text"):
+            self.check()
+
     def test_wire_end_can_identify_multiple_possible_terminals(self):
         end = {"component": RADIAL, "possible_terminals": ["outer", "middle"]}
         self.wiring["wires"] = {"return": {"ends": [end, {"component": CONTROL, "terminal": "X1"}]}}

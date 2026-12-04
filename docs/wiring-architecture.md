@@ -4,9 +4,9 @@ The wiring record defines the configured endpoints for this build. The diagram a
 
 | File | What belongs here |
 | --- | --- |
-| [Parts catalog source](../hardware/parts/parts-list.csv) | The `part` field names the hardware shown on each device in the diagram and connection tables. Use the product or part name here. The placement tag identifies the installed copy, and the connections show what it serves. |
+| [Parts catalog source](../hardware/parts/parts-list.csv) | The `part` field identifies the exact product or part model. Select a device tag in the diagram to open its catalog entry. |
 | [Model interfaces](../hardware/parts/interfaces.json) | Reusable terminal IDs, printed contact labels, ports, viewing direction and supplier pinouts. |
-| [Wiring record](../hardware/wiring/wiring.json) | Installed device IDs, plug-in modules, power boundaries, cable jackets, conductors, splices and their configured endpoints. |
+| [Wiring record](../hardware/wiring/wiring.json) | Installed device IDs and their short functional names in `device_labels`, plug-in modules, power boundaries, cable jackets, conductors, splices and their configured endpoints. |
 | [Connection tables](../hardware/wiring/connections.md) and [diagram](../hardware/wiring/diagram.svg) | Generated views of the wiring and device interfaces. |
 | [Machine evidence](../machine/evidence/README.md) | Dated records for modifications or corrections after the baseline is established. Each record identifies the affected tags or connection IDs. |
 

@@ -46,12 +46,13 @@ def untraced_landing(components, references, source):
 
 def atlas_circuit(wiring, interfaces, model_names):
     components = deepcopy(wiring.get("boundaries", {}))
+    device_labels = wiring.get("device_labels", {})
     for device in wiring["devices"]:
         tag = device if isinstance(device, str) else device["id"]
         model = tag.rsplit("-", 1)[0]
         interface = interfaces["models"][model]
         components[tag] = {k: deepcopy(v) for k, v in interface.items() if k != "sources"}
-        components[tag]["label"] = model_names[model]
+        components[tag]["label"] = device_labels.get(tag, model_names[model])
     topology = {}
     for kind in ("cables", "wires"):
         topology[kind] = {
@@ -116,7 +117,7 @@ def show_plug_ins(circuit, plug_ins):
         host = components[socket["component"]]
         port = host.ports[socket["port"]]
         ports = dict(host.ports)
-        ports[port.id] = replace(port, label=f"{module} fitted")
+        ports[port.id] = replace(port, label=f"{circuit.components[module].label} · {module}")
         components[host.id] = replace(host, ports=ports)
         if module not in keep_boxes:
             del components[module]

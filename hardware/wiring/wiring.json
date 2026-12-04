@@ -42,6 +42,30 @@
       "model": "ELE-ADP-001"
     }
   ],
+  "device_labels": {
+    "ACT-STP-001-001": "Stepper Motor H",
+    "ACT-STP-001-002": "Stepper Motor R",
+    "ACT-STP-001-003": "Stepper Motor Theta",
+    "ELE-ADP-001-001": "USB-C Splitter",
+    "ELE-CMP-001-001": "Onboard Computer",
+    "ELE-CTL-001-001": "Motion Controller",
+    "ELE-DRV-001-001": "Stepper Driver X",
+    "ELE-DRV-001-002": "Stepper Driver Y",
+    "ELE-DRV-001-003": "Stepper Driver Z",
+    "ELE-DRV-001-004": "Stepper Driver E0",
+    "ELE-LGT-001-001": "Lights",
+    "ELE-LGT-002-001": "Line Laser",
+    "ELE-SWI-001-001": "Power Switch",
+    "ELE-TRM-001-001": "Earth Terminal Strip",
+    "PWR-INL-001-001": "Mains Inlet",
+    "PWR-PSU-001-001": "Power Supply",
+    "PWR-SUP-001-001": "USB-C Power Adapter",
+    "SEN-CAM-001-001": "Overhead Camera",
+    "SEN-CAM-002-001": "Depth Camera",
+    "SEN-LIM-001-001": "Limit Switch H",
+    "SEN-LIM-001-002": "Limit Switch R",
+    "STR-EXT-005-001": "Bonded Frame Rail"
+  },
   "cables": {
     "CAM-PIGTAIL": {
       "model": "WIR-HAR-001",
