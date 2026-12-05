@@ -54,6 +54,14 @@
         "USB_C": {
           "label": "USB-C power",
           "connector_type": "USB Type-C receptacle"
+        },
+        "J8": {
+          "label": "40-pin header",
+          "connector_type": "40-pin GPIO header",
+          "terminals": [
+            "J8_2",
+            "J8_6"
+          ]
         }
       },
       "sources": [
@@ -71,6 +79,12 @@
         },
         "USB0_P2_4": {
           "label": "Pin 4 · GND"
+        },
+        "J8_2": {
+          "label": "Physical pin 2 · 5 V rail"
+        },
+        "J8_6": {
+          "label": "Physical pin 6 · ground"
         }
       }
     },
@@ -436,7 +450,60 @@
       ]
     },
     "ELE-LGT-002": {
-      "description": "Line laser module. Its electrical connector and supply rating are unknown."
+      "description": "Brass line laser with an integral red/black two-wire lead ending at a white two-position connector. Contact IDs refer to the observed lead colours. The module has no visible rating.",
+      "ports": {
+        "lead": {
+          "label": "White two-position connector",
+          "connector_type": "Two-position inline connector",
+          "terminals": [
+            "RED",
+            "BLACK"
+          ]
+        }
+      },
+      "terminals": {
+        "RED": {
+          "label": "Red lead to barrel"
+        },
+        "BLACK": {
+          "label": "Black lead to barrel"
+        }
+      }
+    },
+    "ELE-SWI-002": {
+      "description": "Keyes MOS Module marked 140C07. T1–T4 identify the four screw terminals from left to right with the Keyes lettering upright.",
+      "ports": {
+        "CONTROL": {
+          "label": "SIG / VCC / GND",
+          "connector_type": "Three-pin header",
+          "terminals": [
+            "SIG",
+            "VCC",
+            "GND"
+          ]
+        }
+      },
+      "terminals": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T4": {},
+        "SIG": {},
+        "VCC": {},
+        "GND": {}
+      }
+    },
+    "PWR-SUP-002": {
+      "description": "White plug-in mains adapter for the OAK camera. The fitted unit has a USB-C receptacle. Its model and output rating are unrecorded.",
+      "ports": {
+        "AC": {
+          "label": "Integral mains plug"
+        },
+        "USB_C": {
+          "label": "USB-C output",
+          "connector_type": "USB Type-C receptacle"
+        }
+      }
     }
   }
 }

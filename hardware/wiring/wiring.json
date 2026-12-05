@@ -31,6 +31,10 @@
     "STR-EXT-005-001",
     "ELE-LGT-001-001",
     "ELE-LGT-002-001",
+    {
+      "id": "ELE-SWI-002-001",
+      "model": "ELE-SWI-002"
+    },
     "SEN-CAM-001-001",
     "PWR-SUP-001-001",
     {
@@ -40,6 +44,10 @@
     {
       "id": "ELE-ADP-001-001",
       "model": "ELE-ADP-001"
+    },
+    {
+      "id": "PWR-SUP-002-001",
+      "model": "PWR-SUP-002"
     }
   ],
   "device_labels": {
@@ -64,18 +72,23 @@
     "SEN-CAM-002-001": "Depth Camera",
     "SEN-LIM-001-001": "Limit Switch H",
     "SEN-LIM-001-002": "Limit Switch R",
-    "STR-EXT-005-001": "Bonded Frame Rail"
+    "STR-EXT-005-001": "Bonded Frame Rail",
+    "PWR-SUP-002-001": "Camera USB-C Power Adapter",
+    "ELE-SWI-002-001": "Laser Power Switch"
   },
   "cables": {
     "CAM-PIGTAIL": {
+      "type": "5-pin pigtail",
       "model": "WIR-HAR-001",
       "note": "U1–U4 connect to the USB plug. The outermost black wire at U5 is isolated. Its function is unknown."
     },
     "CAM-USB-CABLE": {
+      "type": "USB 2.0 Type-A pigtail",
       "model": "WIR-HAR-001",
       "note": "USB-A host plug, shielded jacket marked 28AWG/2C+24AWG/2C. The host port is usb0 port 2 (Linux 1-2)."
     },
     "H-HOME-LEAD": {
+      "type": "2-core lead",
       "model": "WIR-HAR-003",
       "ends": [
         {
@@ -88,6 +101,7 @@
       ]
     },
     "H-MOTOR-LEAD": {
+      "type": "4-core lead",
       "model": "WIR-HAR-002",
       "ends": [
         {
@@ -101,6 +115,7 @@
       ]
     },
     "R-HOME-LEAD": {
+      "type": "2-core lead",
       "model": "WIR-HAR-003",
       "ends": [
         {
@@ -113,6 +128,7 @@
       ]
     },
     "R-MOTOR-LEAD": {
+      "type": "4-core lead",
       "model": "WIR-HAR-002",
       "ends": [
         {
@@ -126,6 +142,7 @@
       ]
     },
     "THETA-MOTOR-LEAD": {
+      "type": "4-core lead",
       "model": "WIR-HAR-002",
       "ends": [
         {
@@ -139,6 +156,7 @@
       ]
     },
     "USB-OAK": {
+      "type": "USB Type-A to Type-C",
       "model": "WIR-USB-001",
       "ends": [
         {
@@ -153,6 +171,7 @@
       "note": "Pi usb1 port 1 (Linux 3-1) to the data input on the camera’s Y adapter."
     },
     "USB-serial": {
+      "type": "USB Type-A to Type-B",
       "model": "WIR-USB-002",
       "ends": [
         {
@@ -167,6 +186,7 @@
       "note": "usb0 port 1 (Linux 1-1) to the controller USB-B receptacle."
     },
     "MACHINE-MAINS": {
+      "type": "IEC C13 cord",
       "ends": [
         {
           "component": "WALL",
@@ -180,6 +200,7 @@
       "model": "WIR-PWR-001"
     },
     "LIGHT-MAINS": {
+      "type": "Integral mains cord",
       "ends": [
         {
           "component": "WALL",
@@ -191,6 +212,7 @@
       ]
     },
     "DELL-MAINS": {
+      "type": "IEC C5 cord",
       "ends": [
         {
           "component": "PWR-PSU-001-001"
@@ -204,6 +226,7 @@
       "model": "WIR-PWR-002"
     },
     "PI-USB-C": {
+      "type": "USB Type-C lead",
       "ends": [
         {
           "component": "PWR-SUP-001-001",
@@ -216,18 +239,22 @@
       ]
     },
     "OAK-AUX-LEAD": {
+      "type": "USB Type-C to Type-C",
       "ends": [
         {
-          "component": "OAK-AUX-FEED"
+          "component": "PWR-SUP-002-001",
+          "port": "USB_C"
         },
         {
           "component": "ELE-ADP-001-001",
           "port": "AUX"
         }
       ],
-      "note": "An additional power lead supplies the splitter. Its source is unknown."
+      "note": "Detachable USB-C to USB-C cable from the white mains adapter to the lightning-marked auxiliary input on the OAK splitter.",
+      "model": "WIR-USB-003"
     },
     "OAK-CAMERA-LEAD": {
+      "type": "Captive USB Type-C lead",
       "ends": [
         {
           "component": "ELE-ADP-001-001"
@@ -252,6 +279,18 @@
     },
     "J-VBUS": {
       "label": "Adapter splice · nominal +5 V"
+    },
+    "JUMPER-5V": {
+      "label": "Inline jumper connection"
+    },
+    "SLEEVE-5V": {
+      "label": "Heat-shrink splice"
+    },
+    "JUMPER-GND": {
+      "label": "Inline jumper connection"
+    },
+    "SLEEVE-GND": {
+      "label": "Heat-shrink splice"
     }
   },
   "wires": {
@@ -598,6 +637,10 @@
           "side": "b"
         }
       ],
+      "colors": [
+        "green",
+        "yellow"
+      ],
       "note": "Rear wire jumper."
     },
     "PE-LINK-2": {
@@ -612,6 +655,10 @@
           "terminal": "3",
           "side": "b"
         }
+      ],
+      "colors": [
+        "green",
+        "yellow"
       ],
       "note": "Rear wire jumper."
     },
@@ -851,6 +898,118 @@
       "colors": [
         "red"
       ]
+    },
+    "LASER-PI-5V": {
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "terminal": "J8_2"
+        },
+        {
+          "splice": "JUMPER-5V"
+        }
+      ],
+      "colors": [
+        "teal"
+      ]
+    },
+    "LASER-PI-GND": {
+      "ends": [
+        {
+          "component": "ELE-CMP-001-001",
+          "terminal": "J8_6"
+        },
+        {
+          "splice": "JUMPER-GND"
+        }
+      ],
+      "colors": [
+        "brown"
+      ]
+    },
+    "LASER-MOS-T1": {
+      "ends": [
+        {
+          "splice": "SLEEVE-5V"
+        },
+        {
+          "component": "ELE-SWI-002-001",
+          "terminal": "T1"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "LASER-MOS-T2": {
+      "ends": [
+        {
+          "splice": "SLEEVE-GND"
+        },
+        {
+          "component": "ELE-SWI-002-001",
+          "terminal": "T2"
+        }
+      ],
+      "colors": [
+        "black"
+      ]
+    },
+    "LASER-MOS-T3": {
+      "ends": [
+        {
+          "component": "ELE-SWI-002-001",
+          "terminal": "T3"
+        },
+        {
+          "component": "ELE-LGT-002-001",
+          "terminal": "RED"
+        }
+      ],
+      "colors": [
+        "orange"
+      ]
+    },
+    "LASER-MOS-T4": {
+      "ends": [
+        {
+          "component": "ELE-SWI-002-001",
+          "terminal": "T4"
+        },
+        {
+          "component": "ELE-LGT-002-001",
+          "terminal": "BLACK"
+        }
+      ],
+      "colors": [
+        "white"
+      ]
+    },
+    "LASER-5V-EXTENSION": {
+      "ends": [
+        {
+          "splice": "JUMPER-5V"
+        },
+        {
+          "splice": "SLEEVE-5V"
+        }
+      ],
+      "colors": [
+        "red"
+      ]
+    },
+    "LASER-GND-EXTENSION": {
+      "ends": [
+        {
+          "splice": "JUMPER-GND"
+        },
+        {
+          "splice": "SLEEVE-GND"
+        }
+      ],
+      "colors": [
+        "brown"
+      ]
     }
   },
   "boundaries": {
@@ -862,11 +1021,11 @@
         },
         "B": {
           "label": "AC outlet"
+        },
+        "C": {
+          "label": "AC outlet"
         }
       }
-    },
-    "OAK-AUX-FEED": {
-      "label": "Unidentified auxiliary power source"
     }
   },
   "plug_ins": {
@@ -897,6 +1056,14 @@
         "component": "ELE-CTL-001-001",
         "port": "DRIVER_E0"
       }
+    },
+    "PWR-SUP-002-001": {
+      "plug": "AC",
+      "socket": {
+        "component": "WALL",
+        "port": "C"
+      },
+      "note": "The white camera adapter plugs directly into the mains strip. Its model and output rating have not been read."
     }
   }
 }

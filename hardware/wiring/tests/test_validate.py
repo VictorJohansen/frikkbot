@@ -141,6 +141,17 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown port"):
             self.check()
 
+    def test_optional_cable_type_is_nonblank_text(self):
+        cable = self.wiring["cables"]["harness"]
+        self.check()
+        cable["type"] = "2-core lead"
+        self.check()
+        for invalid in (" ", 2, None):
+            with self.subTest(value=invalid):
+                cable["type"] = invalid
+                with self.assertRaisesRegex(ValueError, r"cables\.harness\.type: expected nonblank text"):
+                    self.check()
+
     def test_invalid_wire_endpoint_and_port_mismatch(self):
         wire = conductor()
         self.wiring["wires"] = {"black": wire}
@@ -316,7 +327,7 @@ class ValidationTests(unittest.TestCase):
         valid_socket = {"component": CONTROL, "port": "X+"}
         for module, plug, socket, message in (
             ("WALL", "lead", valid_socket, "unknown device"),
-            (RADIAL, "lead", {"component": "WALL", "port": "lead"}, "unknown device"),
+            (RADIAL, "lead", {"component": "WALL", "port": "absent"}, "unknown port"),
             (RADIAL, "absent", valid_socket, "unknown port"),
             (RADIAL, "lead", {"component": CONTROL, "port": "missing"}, "unknown port"),
             (RADIAL, "lead", {"component": RADIAL, "port": "lead"}, "cannot plug into itself"),
@@ -328,6 +339,16 @@ class ValidationTests(unittest.TestCase):
         self.wiring["plug_ins"] = {RADIAL: {"plug": "lead", "socket": valid_socket,
                                           "evidence": [{"source": "test"}]}}
         with self.assertRaisesRegex(ValueError, "missing field.*scope"):
+            self.check()
+
+    def test_installed_device_reserves_boundary_socket(self):
+        self.wiring["boundaries"] = {"WALL": {"label": "Mains strip", "ports": {"outlet": {}}}}
+        socket = {"component": "WALL", "port": "outlet"}
+        self.interfaces["models"][BOARD]["ports"]["ac"] = {}
+        self.wiring["plug_ins"] = {CONTROL: {"plug": "ac", "socket": socket}}
+        self.check()
+        self.wiring["cables"]["harness"]["ends"][0] = socket
+        with self.assertRaisesRegex(ValueError, "already occupied"):
             self.check()
 
     def test_plug_in_chain_requires_distinct_ports_and_an_acyclic_mounting_order(self):

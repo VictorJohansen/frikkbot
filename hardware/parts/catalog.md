@@ -20,6 +20,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | — | [ELE-LGT-002](#ele-lgt-002) | Line laser module | 1 | To determine | — |
 | [<img src="previews/ELE-RFD-001.png" width="65" height="39" alt="Enlarge CAD view of NTAG215 circular tag insert">](previews/ELE-RFD-001.png) | [ELE-RFD-001](#ele-rfd-001) | NTAG215 circular tag insert | 1 | Source equivalent | AliExpress |
 | [<img src="previews/ELE-SWI-001.png" width="65" height="39" alt="Enlarge CAD view of KCD4 mains rocker switch">](previews/ELE-SWI-001.png) | [ELE-SWI-001](#ele-swi-001) | KCD4 mains rocker switch | 1 | Existing stock | — |
+| — | [ELE-SWI-002](#ele-swi-002) | Keyes MOS Module 140C07 | 1 | Source equivalent | — |
 | — | [ELE-TRM-001](#ele-trm-001) | Three-position feed-through terminal strip | 1 | Source equivalent | — |
 | [<img src="previews/FST-NUT-001.png" width="65" height="39" alt="Enlarge CAD view of M4 hex nut">](previews/FST-NUT-001.png) | [FST-NUT-001](#fst-nut-001) | M4 hex nut | 10 | Source equivalent | — |
 | [<img src="previews/FST-NUT-002.png" width="65" height="39" alt="Enlarge CAD view of M5 hex nut">](previews/FST-NUT-002.png) | [FST-NUT-002](#fst-nut-002) | M5 hex nut | 22 | Existing stock | — |
@@ -75,6 +76,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | [<img src="previews/PWR-INL-001.png" width="65" height="39" alt="Enlarge CAD view of AC-14 mains inlet">](previews/PWR-INL-001.png) | [PWR-INL-001](#pwr-inl-001) | AC-14 mains inlet | 1 | Existing stock | — |
 | [<img src="previews/PWR-PSU-001.png" width="65" height="39" alt="Enlarge CAD view of JGY-360-12 12 V power supply">](previews/PWR-PSU-001.png) | [PWR-PSU-001](#pwr-psu-001) | JGY-360-12 12 V power supply | 1 | Existing stock | — |
 | [<img src="previews/PWR-SUP-001.png" width="65" height="39" alt="Enlarge CAD view of Dell 65 W USB-C GaN AC adapter (9430J)">](previews/PWR-SUP-001.png) | [PWR-SUP-001](#pwr-sup-001) | Dell 65 W USB-C GaN AC adapter (9430J) | 1 | Buy | Dell |
+| — | [PWR-SUP-002](#pwr-sup-002) | White USB-C mains adapter for OAK camera | 1 | Existing stock | — |
 | [<img src="previews/SEN-CAM-001.png" width="65" height="39" alt="Enlarge CAD view of MakerBot Replicator Z18 camera, DMM-1118 V1.0">](previews/SEN-CAM-001.png) | [SEN-CAM-001](#sen-cam-001) | MakerBot Replicator Z18 camera, DMM-1118 V1.0 | 1 | Salvage | MakerBot Replicator Z18 donor |
 | [<img src="previews/SEN-CAM-002.png" width="65" height="39" alt="Enlarge CAD view of Luxonis OAK-D Pro autofocus, DM9098 enclosure">](previews/SEN-CAM-002.png) | [SEN-CAM-002](#sen-cam-002) | Luxonis OAK-D Pro autofocus, DM9098 enclosure | 1 | Source equivalent | — |
 | [<img src="previews/SEN-LIM-001.png" width="65" height="39" alt="Enlarge CAD view of Lever home switch, 20 × 9.8 × 6 mm">](previews/SEN-LIM-001.png) | [SEN-LIM-001](#sen-lim-001) | Lever home switch, 20 × 9.8 × 6 mm | 2 | Existing stock | — |
@@ -152,6 +154,7 @@ The build list gives the quantity to obtain for one machine. CAD placements supp
 | — | [WIR-PWR-002](#wir-pwr-002) | Three-core IEC C5 mains cord | 1 | Source equivalent | — |
 | — | [WIR-USB-001](#wir-usb-001) | USB-A to USB-C SuperSpeed data cable | 1 | Source equivalent | — |
 | — | [WIR-USB-002](#wir-usb-002) | USB-A to USB-B data cable | 1 | Source equivalent | — |
+| — | [WIR-USB-003](#wir-usb-003) | USB-C to USB-C camera power cable | 1 | Existing stock | — |
 
 ## Options, spares and earlier models
 
@@ -372,7 +375,7 @@ Editable Fusion v2 envelope of the microscope ring light, with a dark housing, s
 
 **Line laser module** · Electronics · Assembly model
 
-Installed module projects a vertical line onto the workpiece and points toward the tool head. Manufacturer, model, mounting details and supply are unidentified.
+Installed module projects a vertical line onto the workpiece and points toward the tool head. A Keyes MOS Module connects its two-wire lead to the onboard computer’s 5 V and ground header wiring. The laser model and rating are unknown.
 
 **Quantity per build** · 1 (CAD placements)
 
@@ -451,6 +454,26 @@ Rocker switch fitting reference. Retention clips and surface details are approxi
 Rocker switch fitting reference. Retention clips and surface details are approximate. · `models/library/ELE-SWI-001-library.step`
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
+
+<a name="ele-swi-002-001"></a>
+
+#### ELE-SWI-002
+
+**Keyes MOS Module 140C07** · Electronics · Physical build
+
+Board marked Keyes MOS Module 140C07. Four screw terminals and a separate SIG/VCC/GND header.
+
+**Quantity per build** · 1 (Installed configuration)
+
+**How to obtain** · Source equivalent
+
+**Used in** · [ELE-SWI-002-001](../wiring/connections.md#ele-swi-002-001)
+
+**Wiring diagram** · [ELE-SWI-002-001](../wiring/diagram.svg#locate-device-ELE-SWI-002-001)
+
+Standalone geometry unavailable.
+
+[machine/as-built.md#line-laser](../../machine/as-built.md#line-laser)
 
 ### ELE-TRM
 
@@ -1828,6 +1851,24 @@ Editable 130 × 50 × 30 mm approximate housing envelope from the installed adap
 Editable photo-proportioned envelope. External casing and rail location approximate. · `models/library/PWR-SUP-001-library.f3d`
 
 **Supplier or donor** · [Dell](https://www.dell.com/no-no/shop/clientpower/apd/dell-65-w-usb-c-gan-str%C3%B8madapter/ad226c_65w_euro/-)
+
+[hardware/wiring/wiring.json](../wiring/wiring.json)
+
+<a name="pwr-sup-002-001"></a>
+
+#### PWR-SUP-002
+
+**White USB-C mains adapter for OAK camera** · Electronics · Physical build
+
+Plugs directly into the mains socket strip. Its USB-C receptacle supplies the auxiliary branch of the OAK splitter. Manufacturer, model and output rating are unrecorded.
+
+**Quantity per build** · 1 (Installed configuration)
+
+**How to obtain** · Existing stock
+
+**Used in** · [PWR-SUP-002-001](../wiring/connections.md#pwr-sup-002-001)
+
+**Wiring diagram** · [PWR-SUP-002-001](../wiring/diagram.svg#locate-device-PWR-SUP-002-001)
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)
 
@@ -4147,5 +4188,19 @@ USB data link from Pi Type-A to the MKS controller’s full-size Type-B socket a
 **Wiring diagram** · [USB-serial](../wiring/diagram.svg#locate-cable-USB-serial)
 
 Standalone geometry unavailable.
+
+[hardware/wiring/wiring.json](../wiring/wiring.json)
+
+#### WIR-USB-003
+
+**USB-C to USB-C camera power cable** · Electronics · Physical build
+
+Detachable cable with a USB-C plug at each end, from the white mains adapter to the lightning-marked power input on the OAK splitter. Cable length and markings are unrecorded.
+
+**Quantity per build** · 1 (Installed configuration)
+
+**How to obtain** · Existing stock
+
+**Wiring diagram** · [OAK-AUX-LEAD](../wiring/diagram.svg#locate-cable-OAK-AUX-LEAD)
 
 [hardware/wiring/wiring.json](../wiring/wiring.json)

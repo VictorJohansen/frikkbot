@@ -6,7 +6,7 @@
 
 - [Change a CAD part](cad-changes.md)
 - [Register a part or extend the tag system](part-tags.md)
-- [Add an electrical interface or wire](../hardware/wiring/README.md#add-an-interface-or-connection)
+- [Add a cable, wire, or electrical interface](../hardware/wiring/README.md#add-an-interface-or-connection)
 - [Record a machine modification or correction](../machine/evidence/README.md)
 - [Change and test the shared software](../software/machine/README.md#work-on-the-service)
 - [Reproduce or change the controller firmware](../firmware/README.md)

@@ -170,8 +170,8 @@ def annotations(record, where):
             text(observation[name], f"{location}.{name}")
 
 
-def validate_plug_ins(records, devices):
-    """Return both occupied ports of each module seated directly in a host."""
+def validate_plug_ins(records, devices, hosts):
+    """Reserve each installed module's plug and its device or boundary socket."""
     occupied = {}
     mounting_order = TopologicalSorter()
     for module, record in object_map(records, "plug_ins").items():
@@ -180,7 +180,7 @@ def validate_plug_ins(records, devices):
         socket = record["socket"]
         fields(socket, f"{where}.socket", {"component", "port"}, {"component", "port"})
         plug = resolve_contact(module, record["plug"], "port", f"{where}.plug", devices)
-        receptacle = resolve_contact(socket["component"], socket["port"], "port", f"{where}.socket", devices)
+        receptacle = resolve_contact(socket["component"], socket["port"], "port", f"{where}.socket", hosts)
         if plug[0] == receptacle[0]:
             raise ValueError(f"{where}: a module cannot plug into itself")
         for contact in (plug, receptacle):
@@ -299,15 +299,16 @@ def validate_wiring(doc, interfaces, placement_models, model_tags):
         if tag not in devices:
             raise ValueError(f"device_labels.{tag}: unknown installed device")
         text(label, f"device_labels.{tag}")
-    occupied = validate_plug_ins(doc.get("plug_ins", {}), devices)
-    for key, boundary in object_map(doc.get("boundaries", {}), "boundaries").items():
+    boundaries = object_map(doc.get("boundaries", {}), "boundaries")
+    for key, boundary in boundaries.items():
         where = f"boundaries.{key}"
         if key in devices or key in placement_models:
             raise ValueError(f"{where}: boundary ID already identifies a device or placement")
         fields(boundary, where, {"label", "terminals", "ports"}, {"label"})
         text(boundary["label"], f"{where}.label")
         validate_contacts(boundary, where)
-        devices[key] = boundary
+    components = devices | boundaries
+    occupied = validate_plug_ins(doc.get("plug_ins", {}), devices, components)
 
     splices = object_map(doc.get("splices", {}), "splices")
     for key, splice in splices.items():
@@ -318,12 +319,14 @@ def validate_wiring(doc, interfaces, placement_models, model_tags):
     cables = object_map(doc.get("cables", {}), "cables")
     for key, cable in cables.items():
         where = f"cables.{key}"
-        fields(cable, where, {"model", "ends", "evidence", "colors", "note"})
+        fields(cable, where, {"type", "model", "ends", "evidence", "colors", "note"})
+        if "type" in cable:
+            text(cable["type"], f"{where}.type")
         if "model" in cable and text(cable["model"], f"{where}.model") not in model_tags:
             raise ValueError(f"{where}: unknown cable model {cable['model']!r}")
         annotations(cable, where)
         if "ends" in cable:
-            validate_ends(cable, where, "port", devices)
+            validate_ends(cable, where, "port", components)
             for end in cable["ends"]:
                 contact = (end["component"], end.get("port"))
                 if contact in occupied:
@@ -334,7 +337,7 @@ def validate_wiring(doc, interfaces, placement_models, model_tags):
         where = f"wires.{key}"
         fields(wire, where, {"ends", "cable", "core_id", "evidence", "colors", "note"}, {"ends"})
         annotations(wire, where)
-        validate_ends(wire, where, "terminal", devices, splices)
+        validate_ends(wire, where, "terminal", components, splices)
         if "cable" not in wire:
             if "core_id" in wire:
                 raise ValueError(f"{where}.core_id: a core marking requires a cable")
@@ -348,7 +351,7 @@ def validate_wiring(doc, interfaces, placement_models, model_tags):
                 raise ValueError(f"{where}: duplicate core {core[1]!r} on cable {cable!r}")
             cores.add(core)
 
-    cable_memberships(doc, devices)
+    cable_memberships(doc, components)
 
 
 def csv_index(path, key, *columns):

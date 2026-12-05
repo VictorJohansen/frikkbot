@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-import re
 from copy import deepcopy
 from dataclasses import replace
 from itertools import count
@@ -11,14 +10,15 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
-from wiring_atlas import Cable, Circuit, ComponentEndpoint, PortEndpoint, SpliceEndpoint, cable_rows, connection_rows, render_svg
+from wiring_atlas import Cable, Circuit, ComponentEndpoint, PortEndpoint, SpliceEndpoint, auto_route, cable_rows, connection_rows, render_svg
+
+from wiring_atlas.svg import _safe_id
 
 from validate import PLACEMENT_TAG, ROOT, cable_memberships, ordered_cable_ends, repository_inputs
 
 
 SVG = "http://www.w3.org/2000/svg"
 CATALOG_URL = "https://github.com/VictorJohansen/frikkbot/blob/main/hardware/parts/catalog.md"
-TAG_IN_LABEL = re.compile(r"(?<![\w-])" + PLACEMENT_TAG.pattern + r"(?![\w-])")
 
 
 def possible_terminal_label(ids):
@@ -56,7 +56,7 @@ def atlas_circuit(wiring, interfaces, model_names):
     topology = {}
     for kind in ("cables", "wires"):
         topology[kind] = {
-            key: {k: v for k, v in record.items() if k not in ("model", "evidence", "note")}
+            key: {k: v for k, v in record.items() if k not in ("model", "evidence", "note", "type")}
             for key, record in wiring.get(kind, {}).items()
         }
     # A core can stop at a declared cable end. Other port-level wire ends
@@ -124,9 +124,68 @@ def show_plug_ins(circuit, plug_ins):
     return replace(circuit, components=components)
 
 
-def render_plug_in_diagram(circuit, plug_ins, *, theme="light"):
+def render_route_labels(drawing, cable_types, *, theme, cutaway_ports):
+    """Route by stable IDs, then let Atlas size and place the physical captions."""
+    layout = auto_route(drawing)
+    # Atlas 0.6 uses a cable's ID as its caption. Give the display copy unique
+    # names, reserving room for each type even when several cables share it.
+    names = {}
+    cables = {}
+    for key, cable in drawing.cables.items():
+        caption = cable_types[key]
+        name = caption
+        suffix = count(2)
+        while name in cables:
+            name = f"{caption} ({next(suffix)})"
+        names[key] = name
+        cables[name] = replace(cable, id=name)
+    wires = {
+        key: replace(wire, cable=names[wire.cable] if wire.cable else None, core_id=None)
+        for key, wire in drawing.wires.items()
+    }
+    drawing = replace(drawing, cables=cables, wires=wires)
+
+    def named_ends(entries):
+        return {(names[key], end): pin for (key, end), pin in entries.items()}
+
+    layout = replace(
+        layout,
+        boxes={key: replace(box, cable_entries=named_ends(box.cable_entries))
+               for key, box in layout.boxes.items()},
+        cables={names[key]: path for key, path in layout.cables.items()},
+        port_leads={names[key]: paths for key, paths in layout.port_leads.items()},
+        port_attached_cables=frozenset(names[key] for key in layout.port_attached_cables),
+        jacket_landings=named_ends(layout.jacket_landings),
+    )
+    root = ET.fromstring(render_svg(drawing, layout, title="frikkbot wiring diagram",
+                                    theme=theme, cutaway_ports=cutaway_ports))
+    # Restore the record IDs used by the SVG fragments and the catalog links.
+    original = {name: key for key, name in names.items()}
+    for group in root.findall(".//*[@data-cable-id]"):
+        key = original[group.get("data-cable-id")]
+        group.set("data-cable-id", key)
+        group.set("id", _safe_id("cable", key))
+        group.find("{*}title").text = cable_types[key]
+        label = group.find("{*}text[@class='wire-label']")
+        if label is not None:
+            label.text = cable_types[key]
+    for group in root.findall(".//*[@data-wire-id]"):
+        colors = "/".join(drawing.wires[group.get("data-wire-id")].colors)
+        group.find("{*}title").text = colors or "Wire"
+        if not colors:
+            for item in group.findall("{*}text") + group.findall("{*}line[@class='label-leader']"):
+                group.remove(item)
+    for group in root.findall(".//*[@data-splice-id]"):
+        for item in group.findall("{*}text") + group.findall("{*}title"):
+            group.remove(item)
+        group.set("aria-label", "Wire splice")
+    return root
+
+
+def render_plug_in_diagram(circuit, plug_ins, *, cable_types=None, theme="light"):
     drawing = show_plug_ins(circuit, plug_ins)
     cables = dict(drawing.cables)
+    captions = {key: (cable_types or {}).get(key, "Cable") for key in cables}
     direct_fits = {}
     fitted_ports = set()
     numbers = count(1)
@@ -142,16 +201,18 @@ def render_plug_in_diagram(circuit, plug_ins, *, theme="light"):
             if label not in cables:
                 break
         cables[label] = Cable(label, ends=ends)
+        captions[label] = label
         direct_fits[label] = module
         fitted_ports.update(ends)
 
-    title = "frikkbot wiring diagram"
+    cable_ports = None
+    if direct_fits:
+        cable_ports = [PortEndpoint(key, port) for key, device in drawing.components.items()
+                       for port in device.ports if PortEndpoint(key, port) not in fitted_ports]
+    root = render_route_labels(replace(drawing, cables=cables), captions, theme=theme,
+                               cutaway_ports=cable_ports)
     if not direct_fits:
-        return render_svg(drawing, title=title, theme=theme)
-    cable_ports = [PortEndpoint(key, port) for key, device in drawing.components.items()
-                   for port in device.ports if PortEndpoint(key, port) not in fitted_ports]
-    svg = render_svg(replace(drawing, cables=cables), title=title, theme=theme, cutaway_ports=cable_ports)
-    root = ET.fromstring(svg)
+        return ET.tostring(root, encoding="unicode")
     for group in root.findall(".//*[@data-cable-id]"):
         label = group.get("data-cable-id")
         if label not in direct_fits:
@@ -177,47 +238,79 @@ def render_plug_in_diagram(circuit, plug_ins, *, theme="light"):
 
 
 def link_tag_labels(svg, devices, cables, *, background=None):
-    """Link catalog entries and their visible labels in both directions."""
+    """Prepare the drawing's visible labels and catalog links."""
     ET.register_namespace("", SVG)
     root = ET.fromstring(svg)
     root.set("role", "group")
     if background:
         root.set("style", f"background-color:{background}")
     targets = {}
+
+    def catalog_link(model):
+        return ET.Element(f"{{{SVG}}}a", {"href": f"{CATALOG_URL}#{model.lower()}"})
+
+    def link_placement(label, tag, model, prefix=""):
+        # Releasing a drag inside one SVG anchor can still follow its link.
+        # Two adjacent anchors let a drag across the tag select it without navigating.
+        family = tag.rsplit("-", 2)[0]
+        label.set("data-placement-tag", tag)
+        label.text = None
+        if prefix:
+            ET.SubElement(label, f"{{{SVG}}}tspan", {"class": "tag-prefix"}).text = prefix
+        first = catalog_link(model)
+        first.set("aria-label", f"{tag} in the parts catalog")
+        first.text = family
+        label.append(first)
+        second = catalog_link(model)
+        second.set("tabindex", "-1")
+        second.set("aria-hidden", "true")
+        second.text = tag[len(family):]
+        label.append(second)
+        return first
+
     for group in root.iter(f"{{{SVG}}}g"):
         cable_id = group.get("data-cable-id")
-        for index, label in enumerate(group):
-            if label.tag != f"{{{SVG}}}text":
-                continue
-            if cable_id is not None:
-                tag = cables[cable_id].get("model")
-                if not tag or label.get("class") != "wire-label":
+        if cable_id is not None:
+            model = cables[cable_id].get("model")
+            label = group.find("{*}text[@class='wire-label']")
+            if model and label is not None:
+                link = catalog_link(model)
+                ET.SubElement(link, f"{{{SVG}}}title").text = f"{label.text} · {model}"
+                group[list(group).index(label)] = link
+                link.append(label)
+                targets["cable", cable_id] = (link, model)
+            continue
+
+        tag = group.get("data-component-id")
+        if tag in devices and PLACEMENT_TAG.fullmatch(tag):
+            model = tag.rsplit("-", 1)[0]
+            code = group.find("{*}text[@class='code']")
+            link = link_placement(code, tag, model)
+            targets["device", tag] = (link, model)
+
+        if "data-port-id" in group.attrib:
+            for label in group.findall("{*}text[@class='label']"):
+                name, separator, tag = (label.text or "").rpartition(" · ")
+                if not separator or tag not in devices or not PLACEMENT_TAG.fullmatch(tag):
                     continue
-                use = ("cable", cable_id)
-                model = tag
-            else:
-                match = TAG_IN_LABEL.search(label.text or "")
-                if not match or match[0] not in devices:
-                    continue
-                tag = match[0]
-                use = ("device", tag)
-                model = match[1]
-            # Wrap just the positioned text so the route remains available for tracing.
-            link = ET.Element(f"{{{SVG}}}a", {"href": f"{CATALOG_URL}#{model.lower()}"})
-            if cable_id is not None:
-                ET.SubElement(link, f"{{{SVG}}}title").text = f"{cable_id} · {tag}"
-            label.set("text-decoration", "underline")
-            group[index] = link
-            link.append(label)
-            # A plug-in may appear both at its host socket and in a separately wired box.
-            if use not in targets or (group.get("data-component-id") == tag and label.get("class") == "code"):
-                targets[use] = (link, model)
+                # A fitted driver's name and tag share one positioned line of SVG text.
+                model = tag.rsplit("-", 1)[0]
+                link = link_placement(label, tag, model, name + separator)
+                # Prefer the component heading when this module also has its own box.
+                targets.setdefault(("device", tag), (link, model))
     for (kind, name), (link, model) in targets.items():
         link.set("id", f"locate-{kind}-{quote(name, safe='')}")
         link.set("data-part-model", model)
         link.set("data-part-use", name)
     ET.SubElement(root, f"{{{SVG}}}style").text = (
-        "a:target>text{fill:#172832;stroke:#ffdf78;stroke-width:5;stroke-linejoin:round;paint-order:stroke}"
+        "a,a>text{text-decoration:underline}"
+        "[data-component-id] .name,.tag-prefix{user-select:none;-webkit-user-select:none}"
+        "[data-placement-tag]{-webkit-user-select:text;user-select:text}"
+        # WebKit requires atomic selection in SVG text containing multiple links.
+        "@supports (font:-apple-system-body){[data-placement-tag]{-webkit-user-select:all;user-select:all}}"
+        "[data-placement-tag] a{-webkit-user-drag:none}"
+        "a:target,a:target>text,[data-placement-tag] a:target+a{fill:#172832;stroke:#ffdf78;"
+        "stroke-width:5;stroke-linejoin:round;paint-order:stroke}"
     )
     return ET.tostring(root, encoding="unicode")
 
@@ -237,7 +330,7 @@ def named(contact):
 def endpoint(circuit, end):
     if isinstance(end, SpliceEndpoint):
         splice = circuit.splices[end.splice]
-        return cell(f"Splice {splice.id}" + (f" ({splice.label})" if splice.label else ""))
+        return cell(f"{splice.label} ({splice.id})" if splice.label else f"Splice {splice.id}")
     component = circuit.components[end.component]
     device = cell(f"{component.label} ({component.id})")
     if isinstance(end, ComponentEndpoint):
@@ -316,7 +409,8 @@ def connection_guide(circuit, wiring):
         '  <img src="diagram.svg" alt="frikkbot wiring diagram showing devices, cables and terminal connections">',
         "</picture>", "",
         "Open the full-size SVG in [light](diagram.svg?raw=true) or [dark](diagram-dark.svg?raw=true).", "",
-        "In a browser, select an underlined device tag or cable name to open its model in the parts catalog. "
+        "Click a device tag or an underlined cable name to open its parts catalog entry. "
+        "To copy a tag, drag from its first character to its last and copy the selection. "
         "The [cable table](#cables) and "
         "[component interface table](#component-interfaces) carry the same links.", "",
         "The diagram shows the configured wiring. Individual conductors run to their assigned terminals. "
@@ -325,8 +419,8 @@ def connection_guide(circuit, wiring):
         "[Connector views and wiring baseline](README.md#connector-views)", "",
         "## Cables", "",
         "Each row identifies a cable or a jacketed section. Individual conductor landings appear in the wire table.", "",
-        "| Cable | Endpoints | Jacket color | Part model | Notes |",
-        "| --- | --- | --- | --- | --- |",
+        "| Cable ID | Type | Endpoints | Jacket color | Part model | Notes |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     port_pairs = {row.cable_id: row.ends for row in cable_rows(circuit)}
     members = {wire.cable for wire in circuit.wires.values() if wire.cable}
@@ -340,7 +434,7 @@ def connection_guide(circuit, wiring):
             ends = "Cable endpoints unrecorded"
         model = record.get("model")
         model_link = f"[{model}](../parts/catalog.md#{model.lower()})" if model else "—"
-        values = [cell(key), ends, cell("/".join(cable.colors)) or "—",
+        values = [cell(key), cell(record.get("type", "Cable")), ends, cell("/".join(cable.colors)) or "—",
                   model_link, connection_note(record, observations)]
         lines.append("| " + " | ".join(values) + " |")
     lines.extend(["", "## Individual wire segments", ""])
@@ -403,8 +497,9 @@ def render(root, *, check=False):
     wiring, interfaces, model_names = repository_inputs(root)
     circuit = atlas_circuit(wiring, interfaces, model_names)
     outputs = {}
+    cable_types = {key: record.get("type", "Cable") for key, record in wiring.get("cables", {}).items()}
     for theme, name, background in (("light", "diagram.svg", None), ("dark", "diagram-dark.svg", "#0d1117")):
-        svg = render_plug_in_diagram(circuit, wiring.get("plug_ins", {}), theme=theme)
+        svg = render_plug_in_diagram(circuit, wiring.get("plug_ins", {}), cable_types=cable_types, theme=theme)
         linked = link_tag_labels(svg, circuit.components, wiring.get("cables", {}), background=background)
         outputs[name] = linked + "\n"
     outputs["connections.md"] = connection_guide(circuit, wiring)

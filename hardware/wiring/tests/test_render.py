@@ -14,8 +14,8 @@ from test_validate import BOARD, CONTROL, DRIVER, LEAD, MODEL_NAMES, RADIAL, SWI
 
 @unittest.skipUnless(importlib.util.find_spec("wiring_atlas"), "requires the pinned wiring environment")
 class RenderTests(unittest.TestCase):
-    def test_visible_placement_tags_open_their_model_headings(self):
-        from render import CATALOG_URL, ROOT, TAG_IN_LABEL
+    def test_visible_placement_tags_link_to_their_catalog_model(self):
+        from render import CATALOG_URL, ROOT
 
         folder = ROOT / "hardware/wiring"
         wiring = json.loads((folder / "wiring.json").read_text())
@@ -23,22 +23,20 @@ class RenderTests(unittest.TestCase):
         headings = (ROOT / "hardware/parts/catalog.md").read_text().splitlines()
         guide = (folder / "connections.md").read_text()
         svg = ElementTree.parse(folder / "diagram.svg")
-        parents = {child: node for node in svg.iter() for child in node}
         linked = set()
-        for label in svg.findall(".//{*}text"):
-            text = "".join(label.itertext())
-            tags = [m[0] for m in TAG_IN_LABEL.finditer(text) if m[0] in devices]
-            parent = parents[label]
-            if parent.tag.endswith("}a") and "data-cable-id" in parents[parent].attrib:
-                continue
-            self.assertEqual(parent.tag.endswith("}a"), bool(tags))
-            for tag in tags:
-                model = tag.rsplit("-", 1)[0]
-                self.assertEqual(parent.get("href"), f"{CATALOG_URL}#{model.lower()}")
-                self.assertEqual(headings.count(f"#### {model}"), 1)
-                self.assertIn(f"[{tag}](../parts/catalog.md#{model.lower()})", guide)
-                self.assertIn(f'<a id="{tag.lower()}"></a>', guide)
-                linked.add(tag)
+        for label in svg.findall(".//*[@data-placement-tag]"):
+            tag = label.get("data-placement-tag")
+            model = tag.rsplit("-", 1)[0]
+            links = label.findall("{*}a")
+            self.assertEqual("".join(link.text for link in links), tag)
+            self.assertEqual({link.get("href") for link in links}, {f"{CATALOG_URL}#{model.lower()}"})
+            focusable = [link for link in links if link.get("tabindex") != "-1"]
+            self.assertEqual(len(focusable), 1)
+            self.assertIn(tag, focusable[0].get("aria-label"))
+            self.assertEqual(headings.count(f"#### {model}"), 1)
+            self.assertIn(f"[{tag}](../parts/catalog.md#{model.lower()})", guide)
+            self.assertIn(f'<a id="{tag.lower()}"></a>', guide)
+            linked.add(tag)
         self.assertEqual(linked, devices)
 
     def test_cable_label_and_table_open_the_model_for_each_installed_cable(self):
@@ -56,14 +54,18 @@ class RenderTests(unittest.TestCase):
                 model = cable.get("model")
                 links = groups[key].findall("./{*}a")
                 row = next(line for line in guide if line.startswith(f"| {key} |"))
-                model_cell = row.split("|")[4].strip()
+                cable_type = cable.get("type", "Cable")
+                self.assertEqual(row.split("|")[2].strip(), cable_type)
+                model_cell = row.split("|")[5].strip()
+                label = groups[key].find(".//{*}text[@class='wire-label']")
+                self.assertEqual(label.text, cable_type)
                 if model is None:
                     self.assertEqual(links, [])
                     self.assertEqual(model_cell, "—")
                     continue
                 self.assertEqual(len(links), 1)
                 self.assertEqual(links[0].get("href"), f"{CATALOG_URL}#{model.lower()}")
-                self.assertEqual(links[0].find("{*}text").text.split(" · ")[0], key)
+                self.assertIs(links[0].find("{*}text"), label)
                 self.assertEqual(model_cell, f"[{model}](../parts/catalog.md#{model.lower()})")
                 self.assertEqual(headings.count(f"#### {model}"), 1)
 
@@ -109,6 +111,7 @@ class RenderTests(unittest.TestCase):
         interfaces, wiring = fixture()
         model_names = {**MODEL_NAMES, BOARD: "Supply", SWITCH: "Charger"}
         cable = wiring["cables"]["harness"]
+        cable.pop("type", None)
         cable["colors"] = ["black"]
         for destination, expected_end, style in [
             ({"component": RADIAL, "port": "lead"}, PortEndpoint(RADIAL, "lead"), "plug"),
@@ -137,7 +140,7 @@ class RenderTests(unittest.TestCase):
                     guide = (folder / "connections.md").read_text()
                 jacket = svg.find(".//*[@data-cable-id='harness']/{*}a/{*}text")
                 self.assertIsNotNone(jacket)
-                self.assertEqual(jacket.text, "harness · black jacket")
+                self.assertEqual(jacket.text, "Cable")
                 styles = {
                     (component.get("data-component-id"), port.get("data-port-id")):
                         port.get("data-port-style")
@@ -278,9 +281,9 @@ class RenderTests(unittest.TestCase):
         svg = linked_svg(circuit)
         self.assertIsNone(svg.find(".//*[@data-plug-in-id]"))
         socket = svg.find(".//*[@data-port-id='DRIVER_X']")
-        self.assertIn(f"Driver module · {driver}", list(socket.itertext()))
-        self.assertEqual(svg.findall(".//" + target), [socket.find(target)])
-        module_link = socket.find(target)
+        self.assertIn(f"Driver module · {driver}", "".join(socket.itertext()))
+        module_link = socket.find(".//" + target)
+        self.assertEqual(svg.findall(".//" + target), [module_link])
         self.assertEqual(module_link.get("data-part-model"), DRIVER)
         self.assertEqual(module_link.get("data-part-use"), driver)
         self.assertNotIn(driver, drawing.components)
@@ -293,7 +296,10 @@ class RenderTests(unittest.TestCase):
                                                {"component": CONTROL, "terminal": "X1"}]}}
         wired = atlas_circuit(wiring, interfaces, MODEL_NAMES)
         svg = linked_svg(wired)
-        self.assertIsNotNone(svg.find(".//*[@data-wire-id='signal']"))
+        signal = svg.find(".//*[@data-wire-id='signal']")
+        self.assertIsNotNone(signal)
+        self.assertIsNone(signal.find(".//{*}text"))
+        self.assertIsNone(signal.find(".//*[@class='label-leader']"))
         fit = svg.find(f".//*[@data-plug-in-id='{driver}']")
         self.assertEqual(fit.find("{*}desc").text, f"{driver} / plug — {CONTROL} / DRIVER_X")
         self.assertTrue(fit.find("{*}path").get("stroke-dasharray"))
@@ -301,7 +307,24 @@ class RenderTests(unittest.TestCase):
         self.assertEqual({g.get("data-cable-id") for g in svg.findall(".//*[@data-cable-id]")},
                          set(wiring["cables"]))
         driver_box = svg.find(f".//*[@data-component-id='{driver}']")
-        self.assertEqual(svg.findall(".//" + target), [driver_box.find(target)])
+        self.assertEqual(svg.findall(".//" + target), [driver_box.find(".//" + target)])
+
+    def test_wired_device_plugs_directly_into_boundary_socket(self):
+        from render import atlas_circuit, connection_guide, render_plug_in_diagram
+
+        interfaces, wiring = fixture()
+        interfaces["models"][BOARD]["ports"]["ac"] = {"label": "Mains plug"}
+        wiring["boundaries"] = {"WALL": {"label": "Mains strip", "ports": {"outlet": {}}}}
+        wiring["plug_ins"] = {CONTROL: {"plug": "ac", "socket": {"component": "WALL", "port": "outlet"}}}
+        circuit = atlas_circuit(wiring, interfaces, MODEL_NAMES)
+        guide = connection_guide(circuit, wiring)
+        self.assertIn(f"| Board ({CONTROL})<br>ac (Mains plug) | Mains strip (WALL)<br>outlet |", guide)
+        for theme in ("light", "dark"):
+            with self.subTest(theme=theme):
+                svg = ElementTree.fromstring(render_plug_in_diagram(circuit, wiring["plug_ins"], theme=theme))
+                fit = svg.find(f".//*[@data-plug-in-id='{CONTROL}']")
+                self.assertEqual(fit.find("{*}desc").text, f"{CONTROL} / ac — WALL / outlet")
+                self.assertEqual([g.get("data-cable-id") for g in svg.findall(".//*[@data-cable-id]")], ["harness"])
 
     def test_native_bundled_endpoint_and_loose_wire_anchors_share_a_port(self):
         from render import atlas_circuit, connection_guide, render_svg
@@ -358,14 +381,14 @@ class RenderTests(unittest.TestCase):
         wiring["devices"].append({"id": spare, "model": SWITCH})
         wiring["device_labels"] = {RADIAL: "Limit Switch R", bench: "Bench | Switch"}
         wiring["splices"] = {"S1": {"label": "Solder joint"}}
-        wiring["cables"].update({key: {"model": model} for key, model in ids.items()})
+        wiring["cables"].update({key: {"model": model, "type": "Four-core cable"} for key, model in ids.items()})
         wiring["cables"]["pigtail"]["colors"] = ["grey"]
         wiring["cables"]["pigtail"]["note"] = "Cavities are numbered from the wire-entry side."
         wiring["wires"] = {
             "marked": {"cable": "board lead", "core_id": "7", "colors": ["green", "yellow"],
                        "ends": [{"component": CONTROL, "terminal": "X1"}, {"splice": "S1"}],
                        "evidence": [{"scope": "Continuity checked.", "source": "machine/check.md"}]},
-            "lead": {"cable": "pigtail",
+            "lead": {"cable": "pigtail", "core_id": "8",
                      "ends": [{"splice": "S1"}, {"component": bench, "terminal": "outer"}]},
         }
         with tempfile.TemporaryDirectory() as temp:
@@ -391,7 +414,7 @@ class RenderTests(unittest.TestCase):
                 self.assertIsNotNone(target)
                 self.assertEqual(target.get("data-part-model"), LEAD)
                 self.assertEqual(target.get("data-part-use"), key)
-                self.assertTrue(target.find("{*}text").text.startswith(key))
+                self.assertEqual(target.find("{*}text").text, "Four-core cable")
             all_ids = [node.get("id") for node in svg.findall(".//*[@id]")]
             self.assertEqual(len(all_ids), len(set(all_ids)))
             for attr, values in [
@@ -410,14 +433,29 @@ class RenderTests(unittest.TestCase):
                 self.assertNotIn(placement_note, guide)
                 self.assertNotIn(placement_note, list(svg.getroot().itertext()))
             self.assertIn("middle", guide)  # unused contact
-            self.assertIn("Splice S1 (Solder joint)", guide)
-            self.assertIn("| pigtail | See individual wire segments below | grey |", guide)
+            self.assertIn("Solder joint (S1)", guide)
+            self.assertIn("| pigtail | Four-core cable | See individual wire segments below | grey |", guide)
             self.assertIn("Cavities are numbered from the wire-entry side.", guide)
             self.assertIn("| board lead | 7 | green/yellow |", guide)
+            self.assertIn("| pigtail | 8 | — |", guide)
             self.assertIn("Continuity checked. [Source](<../../machine/check.md>)", guide)
             render(root, check=True)
             dark_path = hardware / "wiring/diagram-dark.svg"
             dark = ElementTree.parse(dark_path)
+            for diagram in (svg, dark):
+                marked = diagram.find(".//*[@data-wire-id='marked']")
+                captions = [label.text for label in marked.findall(".//{*}text[@class='wire-label']")]
+                self.assertTrue(captions)
+                self.assertEqual(set(captions), {"green/yellow"})
+                wire = diagram.find(".//*[@data-wire-id='lead']")
+                self.assertIsNotNone(wire)
+                self.assertIsNone(wire.find(".//{*}text"))
+                self.assertIsNone(wire.find(".//*[@class='label-leader']"))
+                splice = diagram.find(".//*[@data-splice-id='S1']")
+                self.assertIsNotNone(splice.find("{*}rect"))
+                self.assertIsNone(splice.find(".//{*}text"))
+                self.assertIsNone(splice.find("{*}title"))
+                self.assertEqual(splice.get("aria-label"), "Wire splice")
             self.assertIn('media="(prefers-color-scheme: dark)" srcset="diagram-dark.svg"', guide)
             self.assertNotEqual(svg.find(".//{*}style").text, dark.find(".//{*}style").text)
             self.assertEqual(
